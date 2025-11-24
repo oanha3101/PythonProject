@@ -1,99 +1,3 @@
-{% extends 'dashboard/dashboard_base.html' %}
-{% block title %}Quản Lý Menu{% endblock %}
-
-{% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h3 class="mb-0">Quản Lý Menu</h3>
-    <div>
-        <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#categoryModal">
-            <i class="bi bi-tags-fill me-2"></i>Quản Lý Danh Mục
-        </button>
-        <button class="btn btn-primary btn-sm" id="add-new-item-btn">
-            <i class="bi bi-plus-circle-fill me-2"></i>Thêm Món Mới
-        </button>
-    </div>
-</div>
-
-<div id="menu-items-container">
-    <div class="text-center p-5"><div class="spinner-border"></div></div>
-</div>
-
-<!-- Modal Thêm/Sửa Món -->
-<div class="modal fade" id="itemModal" tabindex="-1" style="--bs-modal-width: 800px;">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form id="itemForm">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="itemModalLabel">Thêm Món Mới</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="itemId">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Tên món</label>
-                            <input type="text" id="itemName" class="form-control" required>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Đơn giá (VNĐ)</label>
-                            <input type="number" id="itemPrice" class="form-control" required>
-                        </div>
-                    </div>
-                    <div class="row">
-                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Danh mục</label>
-                            <select id="itemCategory" class="form-select" required></select>
-                        </div>
-                        <div class="col-md-6 mb-3 d-flex align-items-end">
-                             <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" role="switch" id="itemIsAvailable" checked>
-                                <label class="form-check-label" for="itemIsAvailable">Đang bán</label>
-                            </div>
-                        </div>
-                    </div>
-                    <hr>
-                    <h6>Định Lượng Nguyên Liệu</h6>
-                    <div id="dinhLuongContainer">
-                        <!-- Các dòng định lượng sẽ được thêm vào đây bằng JS -->
-                    </div>
-                    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="add-dinh-luong-row">
-                        <i class="bi bi-plus"></i> Thêm Nguyên Liệu
-                    </button>
-                </div>
-                <div class="modal-footer">
-                <button type="button" class="btn btn-danger me-auto" id="deleteItemBtn" style="display: none;">Xóa Món</button>
-                    <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<!-- Modal Quản Lý Danh Mục -->
-<div class="modal fade" id="categoryModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Quản Lý Danh Mục</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <h6>Thêm Danh Mục Mới</h6>
-                <form id="categoryForm" class="d-flex gap-2">
-                    <input type="text" id="newCategoryName" class="form-control" placeholder="Tên danh mục mới" required>
-                    <button type="submit" class="btn btn-primary">Thêm</button>
-                </form>
-                <hr>
-                <h6>Danh Sách Hiện Có</h6>
-                <div id="category-list-container">
-                    <div class="text-center"><div class="spinner-border spinner-border-sm"></div></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endblock %}
-
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -106,16 +10,54 @@ document.addEventListener('DOMContentLoaded', function() {
     const deleteItemBtn = document.getElementById('deleteItemBtn');
     const addDinhLuongBtn = document.getElementById('add-dinh-luong-row');
     const dinhLuongContainer = document.getElementById('dinhLuongContainer');
+    
+    // Biến cho Ảnh
+    const itemImageInput = document.getElementById('itemImage');
+    const imagePreviewContainer = document.getElementById('image-preview-container');
+    const imagePreview = document.getElementById('image-preview');
+
+    // Biến cho Danh mục
     const categoryModalEl = document.getElementById('categoryModal');
     const categoryModal = new bootstrap.Modal(categoryModalEl);
     const categoryForm = document.getElementById('categoryForm');
     const categoryListContainer = document.getElementById('category-list-container');
 
-    // Biến toàn cục để lưu trữ dữ liệu
+    // State
     let allMenuItems = [];
     let allCategories = [];
     let allIngredients = [];
     let currentEditingItemId = null;
+
+    // --- CÁC HÀM HỖ TRỢ ---
+    function getCookie(name) {
+        let cV = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const c = cookies[i].trim();
+                if (c.substring(0, name.length + 1) === (name + '=')) {
+                    cV = decodeURIComponent(c.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cV;
+    }
+
+    // Xử lý xem trước ảnh khi chọn file
+    itemImageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreviewContainer.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        } else {
+            if (!currentEditingItemId) imagePreviewContainer.style.display = 'none';
+        }
+    });
 
     // --- CÁC HÀM GỌI API ---
     async function loadInitialData() {
@@ -136,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // --- CÁC HÀM RENDER GIAO DIỆN ---
+    // --- CÁC HÀM RENDER GIAO DIỆN (Đã sửa phần hiển thị ảnh) ---
     function renderMenuItems() {
         menuContainer.innerHTML = '';
         if (allMenuItems.length === 0) {
@@ -154,16 +96,31 @@ document.addEventListener('DOMContentLoaded', function() {
         const sortedCategories = Object.keys(itemsByCat).sort();
 
         for (const category of sortedCategories) {
-            let categoryHtml = `<h4 class="mt-4 mb-3">${category}</h4><div class="row g-3">`;
+            let categoryHtml = `<h4 class="mt-4 mb-3 border-bottom pb-2">${category}</h4><div class="row g-3">`;
             itemsByCat[category].forEach(item => {
+                
+                // --- LOGIC HIỂN THỊ ẢNH TRONG DASHBOARD ---
+                let imgHtml = '';
+                if (item.hinh_anh) {
+                    imgHtml = `<img src="${item.hinh_anh}" class="card-img-top" alt="${item.ten_mon}" style="height: 160px; object-fit: cover;">`;
+                } else {
+                    imgHtml = `<div class="card-img-top bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center" style="height: 160px;">
+                                    <i class="bi bi-image text-secondary fs-1 opacity-50"></i>
+                               </div>`;
+                }
+                // ------------------------------------------
+
                 categoryHtml += `
-                    <div class="col-md-4">
-                        <div class="card h-100">
+                    <div class="col-md-4 col-lg-3">
+                        <div class="card h-100 shadow-sm border-0">
+                            ${imgHtml}
                             <div class="card-body d-flex flex-column">
-                                <h5 class="card-title">${item.ten_mon}</h5>
-                                <p class="card-text text-primary fw-bold">${parseFloat(item.don_gia).toLocaleString('vi-VN')} VNĐ</p>
-                                <div class="mt-auto pt-2">
-                                    <button class="btn btn-sm btn-outline-primary edit-item-btn" data-id="${item.id}">Chỉnh sửa</button>
+                                <h6 class="card-title fw-bold text-dark mb-1">${item.ten_mon}</h6>
+                                <p class="card-text text-primary fw-bold mb-3">${parseFloat(item.don_gia).toLocaleString('vi-VN')} VNĐ</p>
+                                <div class="mt-auto">
+                                    <button class="btn btn-sm btn-outline-primary w-100 edit-item-btn" data-id="${item.id}">
+                                        <i class="bi bi-pencil-square me-1"></i> Chỉnh sửa
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -183,18 +140,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 <select class="form-select form-select-sm nguyen-lieu-select"></select>
             </div>
             <div class="col-3">
-                <input type="number" step="0.01" class="form-control form-control-sm so-luong-input" placeholder="Số lượng" value="${data.so_luong_can || ''}">
+                <input type="number" step="0.01" class="form-control form-control-sm so-luong-input" placeholder="SL" value="${data.so_luong_can || ''}">
             </div>
             <div class="col-2">
-                <span class="don-vi-tinh text-muted">${data.nguyen_lieu_don_vi || ''}</span>
+                <span class="don-vi-tinh text-muted small">${data.nguyen_lieu_don_vi || ''}</span>
             </div>
             <div class="col-1">
-                <button type="button" class="btn btn-sm btn-outline-danger remove-dinh-luong-btn">X</button>
+                <button type="button" class="btn btn-sm btn-outline-danger remove-dinh-luong-btn"><i class="bi bi-x"></i></button>
             </div>
         `;
         
         const select = row.querySelector('.nguyen-lieu-select');
-        select.innerHTML = '<option value="" selected disabled>-- Chọn nguyên liệu --</option>';
+        select.innerHTML = '<option value="" selected disabled>-- Chọn NL --</option>';
         allIngredients.forEach(ing => {
             select.innerHTML += `<option value="${ing.id}" data-unit="${ing.don_vi_tinh}" ${ing.id == data.nguyen_lieu ? 'selected' : ''}>${ing.ten_nguyen_lieu}</option>`;
         });
@@ -216,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
             listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
             listItem.innerHTML = `
                 <span>${cat.ten_danh_muc}</span>
-                <button class="btn btn-sm btn-outline-danger delete-cat-btn" data-id="${cat.id}">Xóa</button>
+                <button class="btn btn-sm btn-outline-danger delete-cat-btn" data-id="${cat.id}"><i class="bi bi-trash"></i></button>
             `;
             list.appendChild(listItem);
         });
@@ -229,6 +186,11 @@ document.addEventListener('DOMContentLoaded', function() {
         itemForm.reset();
         document.getElementById('itemModalLabel').textContent = 'Thêm Món Mới';
         deleteItemBtn.style.display = 'none';
+
+        // Reset ảnh
+        itemImageInput.value = '';
+        imagePreview.src = '';
+        imagePreviewContainer.style.display = 'none';
 
         const categorySelect = document.getElementById('itemCategory');
         categorySelect.innerHTML = '';
@@ -254,6 +216,16 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('itemName').value = item.ten_mon;
             document.getElementById('itemPrice').value = parseFloat(item.don_gia);
             document.getElementById('itemIsAvailable').checked = item.is_available;
+            
+            // Xử lý hiển thị ảnh cũ trong Modal
+            itemImageInput.value = ''; 
+            if (item.hinh_anh) {
+                imagePreview.src = item.hinh_anh;
+                imagePreviewContainer.style.display = 'block';
+            } else {
+                imagePreview.src = '';
+                imagePreviewContainer.style.display = 'none';
+            }
             
             const categorySelect = document.getElementById('itemCategory');
             categorySelect.innerHTML = '';
@@ -282,11 +254,18 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // --- XỬ LÝ SUBMIT (LOGIC 2 BƯỚC: JSON -> ẢNH) ---
     itemForm.addEventListener('submit', async e => {
         e.preventDefault();
+        const submitBtn = itemForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang lưu...";
+
         const url = currentEditingItemId ? `/api/dashboard/menu/items/${currentEditingItemId}/` : '/api/dashboard/menu/items/';
         const method = currentEditingItemId ? 'PUT' : 'POST';
 
+        // 1. Lấy dữ liệu định lượng
         const dinhLuongPayload = [];
         document.querySelectorAll('.dinh-luong-row').forEach(row => {
             const nguyenLieuId = row.querySelector('.nguyen-lieu-select').value;
@@ -299,6 +278,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
+        // 2. Payload JSON cơ bản
         const payload = {
             ten_mon: document.getElementById('itemName').value,
             don_gia: document.getElementById('itemPrice').value,
@@ -308,35 +288,55 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         try {
-            await apiClient(url, { method: method, body: JSON.stringify(payload) });
+            // BƯỚC 1: Lưu thông tin cơ bản + định lượng (JSON)
+            const savedItem = await apiClient(url, { method: method, body: JSON.stringify(payload) });
+            const itemIdToUpload = savedItem.id;
+
+            // BƯỚC 2: Upload ảnh (nếu người dùng chọn ảnh mới)
+            if (itemImageInput.files.length > 0) {
+                submitBtn.textContent = "Đang tải ảnh lên...";
+                const formData = new FormData();
+                formData.append('hinh_anh', itemImageInput.files[0]);
+
+                // Dùng fetch thuần (không qua apiClient) để gửi FormData
+                await fetch(`/api/dashboard/menu/items/${itemIdToUpload}/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: formData
+                });
+            }
+
             itemModal.hide();
-            await loadInitialData();
+            await loadInitialData(); // Tải lại danh sách để cập nhật ảnh mới
+            
         } catch (error) {
             alert(`Lỗi: ${error.message}`);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
         }
     });
     
-   
-deleteItemBtn.addEventListener('click', async () => {
-    // <<< LOGIC PHÂN QUYỀN MỚI >>>
-    if (!USER_ROLE_CONTEXT.is_admin) {
-        alert('Chỉ Quản lý cấp cao (Admin) mới có quyền xóa món.');
-        return;
-    }
-    // <<< END LOGIC PHÂN QUYỀN MỚI >>>
-
-    if (!currentEditingItemId) return;
-    if (confirm('Bạn có chắc muốn xóa món này không?')) {
-        try {
-            await apiClient(`/api/dashboard/menu/items/${currentEditingItemId}/`, { method: 'DELETE' });
-            itemModal.hide();
-            await loadInitialData();
-        } catch (error) {
-            alert(`Lỗi khi xóa: ${error.message}`);
+    deleteItemBtn.addEventListener('click', async () => {
+        if (!USER_ROLE_CONTEXT.is_admin) {
+            alert('Chỉ Admin mới có quyền xóa món.');
+            return;
         }
-    }
-});
+        if (!currentEditingItemId) return;
+        if (confirm('Bạn có chắc muốn xóa món này không?')) {
+            try {
+                await apiClient(`/api/dashboard/menu/items/${currentEditingItemId}/`, { method: 'DELETE' });
+                itemModal.hide();
+                await loadInitialData();
+            } catch (error) {
+                alert(`Lỗi khi xóa: ${error.message}`);
+            }
+        }
+    });
 
+    // Xử lý danh mục
     categoryModalEl.addEventListener('shown.bs.modal', () => {
         renderCategories();
         document.getElementById('newCategoryName').focus();
@@ -353,11 +353,9 @@ deleteItemBtn.addEventListener('click', async () => {
                 method: 'POST',
                 body: JSON.stringify({ ten_danh_muc: newName })
             });
-            
             allCategories.push(newCategory);
             allCategories.sort((a, b) => a.ten_danh_muc.localeCompare(b.ten_danh_muc));
             renderCategories();
-            
             newNameInput.value = '';
         } catch (error) {
             alert(`Lỗi: ${error.message}`);
@@ -368,17 +366,13 @@ deleteItemBtn.addEventListener('click', async () => {
         const deleteBtn = e.target.closest('.delete-cat-btn');
         if (deleteBtn) {
             const catId = deleteBtn.dataset.id;
-            const category = allCategories.find(c => c.id == catId);
-            if (!category) return;
-            
-            if (confirm(`Bạn có chắc muốn xóa danh mục "${category.ten_danh_muc}"?\nHành động này có thể thất bại nếu vẫn còn món ăn thuộc danh mục này.`)) {
+            if (confirm(`Xóa danh mục này?`)) {
                 try {
                     await apiClient(`/api/dashboard/menu/categories/${catId}/`, { method: 'DELETE' });
-                    
                     allCategories = allCategories.filter(c => c.id != catId);
                     renderCategories();
                 } catch (error) {
-                    alert(`Lỗi khi xóa: ${error.message}\n(Có thể do vẫn còn món ăn thuộc danh mục này)`);
+                    alert(`Lỗi: Có thể danh mục đang chứa món ăn.`);
                 }
             }
         }

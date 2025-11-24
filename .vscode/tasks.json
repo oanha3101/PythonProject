@@ -1,5 +1,4 @@
 {
-    // .vscode/tasks.json
     "version": "2.0.0",
     "tasks": [
         {
@@ -9,7 +8,7 @@
             "group": "build",
             "isBackground": true,
             "presentation": {
-                "reveal": "never",
+                "reveal": "always",
                 "panel": "dedicated"
             },
             "options": {
@@ -18,9 +17,9 @@
             "problemMatcher": []
         },
         {
-            "label": "2. Run Django Runserver (Autoreload)",
+            "label": "2. Run Django Server",
             "type": "shell",
-            "command": "python manage.py runserver 9000",
+            "command": "${workspaceFolder}/venv/Scripts/python.exe manage.py runserver 9000",
             "group": "build",
             "isBackground": true,
             "presentation": {
@@ -35,10 +34,11 @@
         {
             "label": "3. Run Daphne (ASGI/WebSockets)",
             "type": "shell",
-            "command": "daphne quanlynet.asgi:application -b 127.0.0.1 -p 8000",
+            "command": "${workspaceFolder}/venv/Scripts/daphne.exe quanlynet.asgi:application -b 127.0.0.1 -p 8000",
             "group": "build",
             "dependsOn": [
-                "1. Run Redis Server"
+                "1. Run Redis Server",
+                "2. Run Django Server"
             ],
             "isBackground": true,
             "presentation": {
@@ -51,19 +51,19 @@
             "problemMatcher": []
         },
         {
-            "label": "4. Run Auto-Shutdown Worker",
+            "label": "4. Run Worker",
             "type": "shell",
-            // Lệnh runworker để chạy Worker Consumer của bạn
-            "command": "python manage.py runworker quanly.routing.worker_urlpatterns --threads 1", 
+            "command": "powershell -Command \"Start-Sleep -Seconds 2; ${workspaceFolder}/venv/Scripts/python.exe manage.py runworker quanly.routing.worker_urlpatterns\"",
             "group": "build",
             "dependsOn": [
-                "1. Run Redis Server"
+                "1. Run Redis Server",
+                "2. Run Django Server"
             ],
             "isBackground": true,
             "presentation": {
                 "reveal": "always",
                 "panel": "dedicated",
-                "focus": false // Không cần focus, chỉ cần chạy
+                "focus": false
             },
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -71,12 +71,12 @@
             "problemMatcher": []
         },
         {
-            "label": "Start All Services (Redis + Daphne + Django + Worker)",
+            "label": "Start All Services",
             "dependsOn": [
                 "1. Run Redis Server",
-                "2. Run Django Runserver (Autoreload)",
+                "2. Run Django Server",
                 "3. Run Daphne (ASGI/WebSockets)",
-                "4. Run Auto-Shutdown Worker" // <<< THÊM WORKER VÀO DEPENDS ON
+                "4. Run Worker"
             ],
             "group": {
                 "kind": "build",
@@ -85,5 +85,7 @@
             "problemMatcher": []
         }
     ]
-    
 }
+// python -m daphne quanlynet.asgi:application -b 127.0.0.1 -p 8000
+//python manage.py runworker quanly.routing.worker_urlpatterns
+//venv\Scripts\activate

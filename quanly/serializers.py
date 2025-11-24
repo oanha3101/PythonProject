@@ -113,7 +113,7 @@ class MenuItemSerializer(serializers.ModelSerializer):
     danh_muc = serializers.StringRelatedField()
     class Meta:
         model = MenuItem
-        fields = ['id', 'ten_mon', 'don_gia', 'danh_muc', 'is_available']
+        fields = ['id', 'ten_mon', 'don_gia', 'danh_muc', 'is_available', 'hinh_anh']
 
 class ChiTietDonHangSerializer(serializers.ModelSerializer):
     mon = MenuItemSerializer(read_only=True)

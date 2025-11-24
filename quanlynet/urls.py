@@ -1,19 +1,27 @@
 # quanlynet/urls.py
+
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+# 👇 Thêm dòng này để dùng tính năng chuyển hướng
+from django.views.generic import RedirectView 
 
 urlpatterns = [
-    # URL gốc / sẽ xử lý login, logout, home của accounts
-    path('', include('accounts.urls')), 
-    
     path('admin/', admin.site.urls),
-    path('pos/', include('quanly.urls')), 
+
+    # 👇 SỬA DÒNG NÀY: Thêm 'accounts/' vào đằng trước
+    path('accounts/', include('accounts.urls')), 
+    
+    # 👇 THÊM DÒNG NÀY: Để khi vào trang chủ (http://127.0.0.1:9000/) 
+    # nó tự nhảy sang /accounts/login/ thay vì báo lỗi 404
+    path('', RedirectView.as_view(url='/accounts/login/', permanent=False)),
+
     path('dashboard/', include('dashboard.urls')),
     path('api/dashboard/', include('dashboard.api_urls')),
-    
-    # ✅ Thêm dòng này để bật toàn bộ POS API
-    path('api/', include('quanly.api_urls')),  
-    
-    # GIỮ LẠI PATH ACCOUNTS ĐỂ XỬ LÝ /accounts/login, /accounts/logout, v.v.
-    path('accounts/', include('accounts.urls')), 
+    path('pos/', include('quanly.urls')), 
+    path('api/', include('quanly.api_urls')), 
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

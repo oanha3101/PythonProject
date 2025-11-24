@@ -61,6 +61,7 @@ class MenuItem(models.Model):
     ten_mon = models.CharField(max_length=100, unique=True, verbose_name="Tên món")
     danh_muc = models.ForeignKey(DanhMucMenu, on_delete=models.PROTECT, verbose_name="Danh mục")
     don_gia = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Đơn giá bán")
+    hinh_anh = models.ImageField(upload_to='menu_images/', null=True, blank=True, verbose_name="Hình ảnh")
     nguyen_lieu_thanh_phan = models.ManyToManyField(
         NguyenLieu,
         through='DinhLuong',
