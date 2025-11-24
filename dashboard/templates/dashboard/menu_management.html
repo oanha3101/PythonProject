@@ -1,3 +1,109 @@
+{% extends 'dashboard/dashboard_base.html' %}
+{% block title %}Quản Lý Menu{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Quản Lý Menu</h3>
+    <div>
+        <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#categoryModal">
+            <i class="bi bi-tags-fill me-2"></i>Quản Lý Danh Mục
+        </button>
+        <button class="btn btn-primary btn-sm" id="add-new-item-btn">
+            <i class="bi bi-plus-circle-fill me-2"></i>Thêm Món Mới
+        </button>
+    </div>
+</div>
+
+<div id="menu-items-container">
+    <div class="text-center p-5"><div class="spinner-border"></div></div>
+</div>
+
+<!-- Modal Thêm/Sửa Món -->
+<div class="modal fade" id="itemModal" tabindex="-1" style="--bs-modal-width: 800px;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="itemForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="itemModalLabel">Thêm Món Mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="itemId">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tên món</label>
+                            <input type="text" id="itemName" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Đơn giá (VNĐ)</label>
+                            <input type="number" id="itemPrice" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-md-6 mb-3">
+                            <label class="form-label">Danh mục</label>
+                            <select id="itemCategory" class="form-select" required></select>
+                        </div>
+                        <div class="col-md-6 mb-3 d-flex align-items-end">
+                             <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="itemIsAvailable" checked>
+                                <label class="form-check-label" for="itemIsAvailable">Đang bán</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- HÀNG 3 (MỚI): Chọn Ảnh -->
+    <div class="mb-3">
+        <label class="form-label">Hình ảnh mô tả</label>
+        <input class="form-control" type="file" id="itemImage" accept="image/*">
+        <!-- Khung xem trước ảnh -->
+        <div class="mt-2 text-center p-2 bg-light border rounded" id="image-preview-container" style="display: none;">
+            <img id="image-preview" src="" alt="Preview" style="max-height: 150px; max-width: 100%; object-fit: contain;">
+        </div>
+    </div>
+                    <hr>
+                    <h6>Định Lượng Nguyên Liệu</h6>
+                    <div id="dinhLuongContainer">
+                        <!-- Các dòng định lượng sẽ được thêm vào đây bằng JS -->
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="add-dinh-luong-row">
+                        <i class="bi bi-plus"></i> Thêm Nguyên Liệu
+                    </button>
+                </div>
+                <div class="modal-footer">
+                <button type="button" class="btn btn-danger me-auto" id="deleteItemBtn" style="display: none;">Xóa Món</button>
+                    <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Quản Lý Danh Mục -->
+<div class="modal fade" id="categoryModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Quản Lý Danh Mục</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Thêm Danh Mục Mới</h6>
+                <form id="categoryForm" class="d-flex gap-2">
+                    <input type="text" id="newCategoryName" class="form-control" placeholder="Tên danh mục mới" required>
+                    <button type="submit" class="btn btn-primary">Thêm</button>
+                </form>
+                <hr>
+                <h6>Danh Sách Hiện Có</h6>
+                <div id="category-list-container">
+                    <div class="text-center"><div class="spinner-border spinner-border-sm"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -55,6 +161,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             reader.readAsDataURL(file);
         } else {
+            // Nếu đang edit và có ảnh cũ thì giữ nguyên ảnh cũ, không thì ẩn
             if (!currentEditingItemId) imagePreviewContainer.style.display = 'none';
         }
     });
@@ -78,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // --- CÁC HÀM RENDER GIAO DIỆN (Đã sửa phần hiển thị ảnh) ---
+    // --- CÁC HÀM RENDER GIAO DIỆN ---
     function renderMenuItems() {
         menuContainer.innerHTML = '';
         if (allMenuItems.length === 0) {
@@ -98,26 +205,24 @@ document.addEventListener('DOMContentLoaded', function() {
         for (const category of sortedCategories) {
             let categoryHtml = `<h4 class="mt-4 mb-3 border-bottom pb-2">${category}</h4><div class="row g-3">`;
             itemsByCat[category].forEach(item => {
-                
-                // --- LOGIC HIỂN THỊ ẢNH TRONG DASHBOARD ---
+                // Logic hiển thị ảnh
                 let imgHtml = '';
                 if (item.hinh_anh) {
-                    imgHtml = `<img src="${item.hinh_anh}" class="card-img-top" alt="${item.ten_mon}" style="height: 160px; object-fit: cover;">`;
+                    imgHtml = `<img src="${item.hinh_anh}" class="card-img-top" alt="${item.ten_mon}" style="height: 150px; object-fit: cover;">`;
                 } else {
-                    imgHtml = `<div class="card-img-top bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center" style="height: 160px;">
-                                    <i class="bi bi-image text-secondary fs-1 opacity-50"></i>
+                    imgHtml = `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 150px;">
+                                    <i class="bi bi-image text-secondary fs-1"></i>
                                </div>`;
                 }
-                // ------------------------------------------
 
                 categoryHtml += `
                     <div class="col-md-4 col-lg-3">
-                        <div class="card h-100 shadow-sm border-0">
+                        <div class="card h-100 shadow-sm">
                             ${imgHtml}
                             <div class="card-body d-flex flex-column">
-                                <h6 class="card-title fw-bold text-dark mb-1">${item.ten_mon}</h6>
-                                <p class="card-text text-primary fw-bold mb-3">${parseFloat(item.don_gia).toLocaleString('vi-VN')} VNĐ</p>
-                                <div class="mt-auto">
+                                <h6 class="card-title fw-bold">${item.ten_mon}</h6>
+                                <p class="card-text text-primary fw-bold mb-2">${parseFloat(item.don_gia).toLocaleString('vi-VN')} VNĐ</p>
+                                <div class="mt-auto pt-2">
                                     <button class="btn btn-sm btn-outline-primary w-100 edit-item-btn" data-id="${item.id}">
                                         <i class="bi bi-pencil-square me-1"></i> Chỉnh sửa
                                     </button>
@@ -217,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('itemPrice').value = parseFloat(item.don_gia);
             document.getElementById('itemIsAvailable').checked = item.is_available;
             
-            // Xử lý hiển thị ảnh cũ trong Modal
+            // Xử lý hiển thị ảnh cũ
             itemImageInput.value = ''; 
             if (item.hinh_anh) {
                 imagePreview.src = item.hinh_anh;

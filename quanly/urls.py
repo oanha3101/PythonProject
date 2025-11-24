@@ -35,6 +35,8 @@ urlpatterns = [
     path('customers/', views.customer_management_view, name='customer-management-view'),
     path('api/', include('quanly.api_urls')),
     path('reports/', views.reports_view, name='reports-view'),
+    # 👇 THÊM DÒNG NÀY
+    path('client/<int:pk>/', views.client_machine_view, name='client-machine-view'),
 
     
 ]

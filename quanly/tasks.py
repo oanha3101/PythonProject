@@ -97,7 +97,18 @@ def auto_shutdown_prepaid_sessions():
                         may.trang_thai = May.TrangThai.TRONG
                         may.save(update_fields=["trang_thai"])
                         phien.save(update_fields=["thoi_gian_ket_thuc", "trang_thai"])
-
+                        
+                        
+                        # 👇 THÊM ĐOẠN NÀY 👇
+                        channel_layer = get_channel_layer()
+                        async_to_sync(channel_layer.group_send)(
+                            f"machine_{may.id}",
+                            {
+                                "type": "machine_signal",
+                                "data": {"action": "LOCK", "reason": "Hết tiền tài khoản"}
+                            }
+                        )
+                        # 👆 KẾT THÚC THÊM 👆
                         # 2️⃣ TẠO HÓA ĐƠN
                         tong_tien_giam_gia = (
                             don_hang_chua_tt.aggregate(total=Sum("tien_giam_gia"))["total"]

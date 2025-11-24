@@ -1,0 +1,504 @@
+<!-- quanly/templates/quanly/client_screen.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ may.ten_may }} - Client Interface</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* --- RESET & FONT --- */
+        body, html { height: 100%; margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+        
+        /* --- MÀN HÌNH KHÓA (Overlay) --- */
+        #lock-screen {
+            position: absolute; inset: 0; z-index: 9999;
+            background: url('https://wallpapers.com/images/hd/cyberpunk-city-aesthetic-1920x1080-v06p2.jpg') no-repeat center center/cover;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .lock-card { background: rgba(0, 0, 0, 0.85); padding: 40px; border-radius: 20px; text-align: center; border: 2px solid #00f2ff; box-shadow: 0 0 50px rgba(0, 242, 255, 0.3); backdrop-filter: blur(10px); min-width: 400px; }
+        
+        /* --- MÀN HÌNH CHÍNH (Desktop) --- */
+        #desktop-screen {
+            position: absolute; inset: 0; z-index: 1;
+            background: url('https://images.hdqwalls.com/wallpapers/windows-11-abstract-dark-4k-v2.jpg') no-repeat center center/cover;
+            display: flex; flex-direction: column;
+        }
+
+        /* Sidebar Thông Tin (Bên phải) */
+        .sidebar-info {
+            position: absolute; top: 0; right: 0; bottom: 0; width: 340px;
+            background: rgba(15, 23, 42, 0.95); border-left: 1px solid #334155;
+            padding: 25px; display: flex; flex-direction: column; gap: 25px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.6); z-index: 100;
+        }
+        
+        /* Card User */
+        .user-card { 
+            background: linear-gradient(135deg, #2563eb, #1d4ed8); 
+            padding: 20px; border-radius: 16px; text-align: center; 
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .user-avatar { 
+            width: 80px; height: 80px; border-radius: 50%; background: #fff; margin: 0 auto 12px; 
+            display: flex; align-items: center; justify-content: center; font-size: 40px; color: #2563eb; 
+            border: 4px solid rgba(255,255,255,0.2); 
+        }
+        
+        /* Info Rows */
+        .info-box { background: rgba(30, 41, 59, 0.5); border-radius: 12px; padding: 15px; border: 1px solid #334155; }
+        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); font-size: 0.95rem; }
+        .info-row:last-child { border-bottom: none; }
+        
+        /* Desktop Icons */
+        .desktop-area { flex: 1; padding: 40px; display: grid; grid-template-columns: repeat(auto-fill, 110px); grid-template-rows: repeat(auto-fill, 130px); gap: 20px; align-content: start; }
+        .app-icon { text-align: center; cursor: pointer; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); transition: transform 0.2s; }
+        .app-icon img { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        .app-icon:hover { transform: scale(1.05); }
+
+        /* Nút Gọi Món Nổi */
+        .floating-btn {
+            width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.5px;
+            background: linear-gradient(45deg, #f59e0b, #d97706); border: none; color: #fff;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); transition: all 0.2s;
+        }
+        .floating-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6); }
+        
+        /* ================= MENU MODAL STYLE ================= */
+        .menu-modal .modal-content { background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 16px; overflow: hidden; }
+        .menu-modal .modal-header { border-bottom: 1px solid #1e293b; background: #1e293b; padding: 20px 25px; }
+        .menu-modal .modal-body { padding: 0; display: flex; height: 75vh; } /* Flex layout cho body */
+        
+        /* Sidebar Danh Mục */
+        .category-sidebar {
+            width: 220px; background: #1e293b; border-right: 1px solid #334155;
+            padding: 15px; overflow-y: auto;
+        }
+        .cat-btn {
+            display: block; width: 100%; padding: 12px 15px; margin-bottom: 8px;
+            text-align: left; background: transparent; border: none; color: #94a3b8;
+            border-radius: 8px; font-weight: 600; transition: all 0.2s;
+        }
+        .cat-btn:hover { background: #334155; color: #fff; }
+        .cat-btn.active { background: #3b82f6; color: #fff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+        .cat-btn i { margin-right: 10px; width: 20px; text-align: center; }
+
+        /* Khu vực Món Ăn */
+        .menu-area { flex: 1; padding: 20px; overflow-y: auto; background: #0f172a; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+        
+        .menu-item { 
+            background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden; 
+            cursor: pointer; transition: all 0.2s; position: relative;
+        }
+        .menu-item:hover { transform: translateY(-5px); border-color: #3b82f6; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .menu-img { height: 120px; width: 100%; object-fit: cover; background: #020617; }
+        .menu-info { padding: 12px; text-align: center; }
+        .menu-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; color: #e2e8f0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.7em; }
+        .menu-price { color: #fbbf24; font-weight: 700; font-size: 1rem; }
+        .add-icon { 
+            position: absolute; top: 10px; right: 10px; background: rgba(59, 130, 246, 0.9); 
+            color: white; width: 30px; height: 30px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; 
+        }
+        .menu-item:hover .add-icon { opacity: 1; }
+
+        /* Khu vực Giỏ Hàng (Bên phải Modal) */
+        .cart-sidebar {
+            width: 320px; background: #1e293b; border-left: 1px solid #334155;
+            display: flex; flex-direction: column;
+        }
+        .cart-header { padding: 15px 20px; border-bottom: 1px solid #334155; font-weight: 700; font-size: 1.1rem; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 15px; }
+        .cart-item { 
+            background: #0f172a; border-radius: 8px; padding: 10px; margin-bottom: 10px; 
+            display: flex; justify-content: space-between; align-items: center; border: 1px solid #334155;
+        }
+        .cart-footer { padding: 20px; border-top: 1px solid #334155; background: #0f172a; }
+        
+        /* Nút tăng giảm SL */
+        .qty-btn { 
+            width: 24px; height: 24px; background: #334155; border: none; color: #fff; border-radius: 4px; 
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .qty-btn:hover { background: #475569; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= MÀN HÌNH KHÓA ================= -->
+    <div id="lock-screen">
+        <div class="lock-card">
+            <h1 class="display-4 fw-bold text-info mb-2">{{ may.ten_may }}</h1>
+            <h5 class="text-muted mb-4">HỆ THỐNG ĐANG KHÓA</h5>
+            <div class="spinner-grow text-info mb-4" style="width: 3rem; height: 3rem;" role="status"></div>
+            <p class="lead text-light">Vui lòng liên hệ thu ngân để mở máy</p>
+            <small class="text-secondary">Quản Net Pro System v2.0</small>
+        </div>
+    </div>
+
+    <!-- ================= MÀN HÌNH CHÍNH ================= -->
+    <div id="desktop-screen">
+        <!-- Icon Game -->
+        <div class="desktop-area">
+            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/2/23/League_of_Legends_Icon.png"><p>Liên Minh</p></div>
+            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"><p>Steam</p></div>
+            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg"><p>Chrome</p></div>
+            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Discord_Logo_sans_text.svg"><p>Discord</p></div>
+        </div>
+
+        <!-- Sidebar Thông Tin -->
+        <div class="sidebar-info">
+            <div class="user-card">
+                <div class="user-avatar"><i class="bi bi-person-fill"></i></div>
+                <h5 class="fw-bold mb-1" id="user-name">Khách Vãng Lai</h5>
+                <span class="badge bg-white text-primary rounded-pill px-3" id="user-type">Thường</span>
+            </div>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span class="text-gray-400">Trạng thái</span>
+                    <span class="text-emerald-400 fw-bold" style="color: #34d399;">● Đang hoạt động</span>
+                </div>
+                <div class="info-row">
+                    <span class="text-gray-400">Bắt đầu lúc</span>
+                    <span id="start-time" class="fw-bold text-white">--:--</span>
+                </div>
+                <div class="info-row">
+                    <span class="text-gray-400">Thời gian dùng</span>
+                    <span class="text-warning fw-bold" id="duration">00:00</span>
+                </div>
+                <div class="info-row" id="balance-row">
+                    <span class="text-gray-400">Số dư TK</span>
+                    <span class="text-info fw-bold" id="balance">0 VNĐ</span>
+                </div>
+            </div>
+
+            <button class="floating-btn" data-bs-toggle="modal" data-bs-target="#orderModal">
+                <i class="bi bi-cup-straw me-2"></i> GỌI MÓN NGAY
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL MENU ORDER (Thiết kế mới) ================= -->
+    <div class="modal fade menu-modal" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" style="max-width: 1200px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fs-4 fw-bold"><i class="bi bi-shop-window me-2 text-warning"></i>Thực Đơn Quán</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    
+                    <!-- 1. Sidebar Danh Mục -->
+                    <div class="category-sidebar" id="category-sidebar">
+                        <button class="cat-btn active" onclick="filterMenu('all')"><i class="bi bi-grid-fill"></i> Tất Cả</button>
+                        <!-- Các danh mục sẽ được render thêm vào đây -->
+                    </div>
+
+                    <!-- 2. Khu vực Món Ăn -->
+                    <div class="menu-area">
+                        <!-- Thanh tìm kiếm -->
+                        <div class="input-group mb-4">
+                            <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+                            <input type="text" id="search-menu" class="form-control bg-dark text-white border-secondary" placeholder="Tìm món ăn, nước uống...">
+                        </div>
+                        
+                        <div class="menu-grid" id="menu-grid-container">
+                            <div class="text-center w-100 py-5"><div class="spinner-border text-primary"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Giỏ hàng -->
+                    <div class="cart-sidebar">
+                        <div class="cart-header bg-primary text-white">
+                            <i class="bi bi-cart3 me-2"></i> Giỏ Hàng (<span id="cart-count">0</span>)
+                        </div>
+                        <div class="cart-items" id="current-cart">
+                            <div class="text-center mt-5 text-muted">
+                                <i class="bi bi-basket2 fs-1 opacity-50"></i>
+                                <p class="mt-2">Chưa có món nào</p>
+                            </div>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="d-flex justify-content-between mb-3 fs-5 fw-bold">
+                                <span>Tổng tiền:</span>
+                                <span class="text-warning" id="cart-total">0 VNĐ</span>
+                            </div>
+                            <button class="btn btn-success w-100 py-3 fw-bold text-uppercase" id="btn-send-order">
+                                <i class="bi bi-send-fill me-2"></i> Gửi Yêu Cầu
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- CONFIG & DATA ---
+        const machineId = {{ may.id }};
+        const initialState = "{{ may.trang_thai }}";
+        const API_BASE_URL = '/pos/api';
+        
+        // Dữ liệu phiên từ server (Fix lỗi F5)
+        const currentPhienId = {{ phien_id|default:"null" }};
+        const currentCustomerName = "{{ khach_hang_ten|default:'Khách Vãng Lai' }}";
+        const currentStartTime = "{{ thoi_gian_bat_dau|default:'' }}";
+
+        // --- STATE ---
+        let sessionData = {
+            startTime: currentStartTime ? new Date(currentStartTime) : null,
+            phienId: currentPhienId
+        };
+        let cart = {};
+        let menuItems = [];
+        let categories = new Set();
+
+        // --- DOM ELEMENTS ---
+        const lockScreen = document.getElementById('lock-screen');
+        const userNameEl = document.getElementById('user-name');
+        const startTimeEl = document.getElementById('start-time');
+        const menuGrid = document.getElementById('menu-grid-container');
+        const catSidebar = document.getElementById('category-sidebar');
+        const currentCartEl = document.getElementById('current-cart');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartCountEl = document.getElementById('cart-count');
+        const searchInput = document.getElementById('search-menu');
+
+        // --- HELPER ---
+        const formatCurrency = (v) => parseInt(v).toLocaleString('vi-VN') + ' VNĐ';
+        const formatTime = (date) => date ? date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'}) : '--:--';
+
+        // --- INIT VIEW ---
+        function updateLockState(isLocked) {
+            if (isLocked) {
+                lockScreen.style.transform = "translateY(0)";
+                document.title = "MÁY ĐANG KHÓA";
+            } else {
+                lockScreen.style.transform = "translateY(-100%)";
+                document.title = "Máy Trạm - Đang hoạt động";
+                // Cập nhật giờ bắt đầu
+                if(sessionData.startTime) startTimeEl.textContent = formatTime(sessionData.startTime);
+            }
+        }
+
+        if (initialState === 'DANG_SU_DUNG') {
+            userNameEl.textContent = currentCustomerName;
+            updateLockState(false);
+        }
+
+        // --- WEBSOCKET ---
+        const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+        const wsUrl = wsProtocol + window.location.host + "/ws/client/" + machineId + "/";
+        const socket = new WebSocket(wsUrl);
+
+        socket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            if (data.action === 'UNLOCK') {
+                userNameEl.textContent = data.customer;
+                sessionData.startTime = new Date();
+                sessionData.phienId = data.phien_id;
+                startTimeEl.textContent = formatTime(sessionData.startTime);
+                updateLockState(false);
+                new Audio('https://freesound.org/data/previews/171/171671_2437358-lq.mp3').play().catch(()=>{});
+            } 
+            else if (data.action === 'LOCK') {
+                updateLockState(true);
+                sessionData = { startTime: null, phienId: null };
+                cart = {}; updateCartUI();
+                if(data.reason) alert(data.reason);
+            }
+        };
+
+        // --- MENU LOGIC ---
+        async function loadMenu() {
+            try {
+                let res = await fetch('/api/menu/');
+                if(res.status === 404) res = await fetch('/pos/api/menu/');
+                if(!res.ok) throw new Error("Lỗi tải menu");
+                
+                menuItems = await res.json();
+                
+                // 1. Render Categories
+                categories = new Set(menuItems.map(i => i.danh_muc));
+                renderCategories();
+                
+                // 2. Render All Items
+                renderMenu(menuItems);
+                
+            } catch (e) {
+                menuGrid.innerHTML = '<p class="text-danger text-center pt-5">Lỗi kết nối máy chủ.</p>';
+            }
+        }
+
+        function renderCategories() {
+            let html = `<button class="cat-btn active" onclick="filterMenu('all', this)"><i class="bi bi-grid-fill"></i> Tất Cả</button>`;
+            categories.forEach(cat => {
+                // Chọn icon ngẫu nhiên cho sinh động
+                let icon = 'bi-tag-fill';
+                if(cat.toLowerCase().includes('nước')) icon = 'bi-cup-straw';
+                if(cat.toLowerCase().includes('ăn')) icon = 'bi-egg-fried';
+                if(cat.toLowerCase().includes('combo')) icon = 'bi-box-seam';
+                
+                html += `<button class="cat-btn" onclick="filterMenu('${cat}', this)"><i class="bi ${icon}"></i> ${cat}</button>`;
+            });
+            catSidebar.innerHTML = html;
+        }
+
+        window.filterMenu = function(cat, btn) {
+            // Active button style
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+
+            // Filter data
+            const filtered = (cat === 'all') ? menuItems : menuItems.filter(i => i.danh_muc === cat);
+            renderMenu(filtered);
+        }
+
+        function renderMenu(items) {
+            menuGrid.innerHTML = '';
+            if(items.length === 0) {
+                menuGrid.innerHTML = '<p class="text-muted text-center col-span-full pt-5">Không tìm thấy món.</p>';
+                return;
+            }
+
+            items.forEach(item => {
+                let img = item.hinh_anh || 'https://placehold.co/300x200/1e293b/FFFFFF?text=Món+Ngon';
+                menuGrid.innerHTML += `
+                    <div class="menu-item" onclick="addToCart(${item.id})">
+                        <div class="add-icon"><i class="bi bi-plus"></i></div>
+                        <img src="${img}" class="menu-img" loading="lazy">
+                        <div class="menu-info">
+                            <div class="menu-name" title="${item.ten_mon}">${item.ten_mon}</div>
+                            <div class="menu-price">${formatCurrency(item.don_gia)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- CART LOGIC ---
+        window.addToCart = function(id) {
+            if (!cart[id]) {
+                const item = menuItems.find(i => i.id === id);
+                cart[id] = { ...item, qty: 1 };
+            } else {
+                cart[id].qty++;
+            }
+            updateCartUI();
+        };
+
+        window.changeQty = function(id, delta) {
+            if(cart[id]) {
+                cart[id].qty += delta;
+                if(cart[id].qty <= 0) delete cart[id];
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            currentCartEl.innerHTML = '';
+            let total = 0;
+            let count = 0;
+            
+            Object.values(cart).forEach(item => {
+                total += item.don_gia * item.qty;
+                count += item.qty;
+                currentCartEl.innerHTML += `
+                    <div class="cart-item">
+                        <div style="flex:1">
+                            <div class="fw-bold text-white">${item.ten_mon}</div>
+                            <div class="text-warning small">${formatCurrency(item.don_gia)}</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <span class="fw-bold text-white" style="width:20px; text-align:center">${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if(count === 0) {
+                currentCartEl.innerHTML = `
+                    <div class="text-center mt-5 text-muted">
+                        <i class="bi bi-basket2 fs-1 opacity-50"></i>
+                        <p class="mt-2">Chưa có món nào</p>
+                    </div>`;
+            }
+
+            cartTotalEl.textContent = formatCurrency(total);
+            cartCountEl.textContent = count;
+        }
+
+        // --- EVENTS ---
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = menuItems.filter(i => i.ten_mon.toLowerCase().includes(term));
+            renderMenu(filtered);
+        });
+
+        // Load menu khi mở modal
+        document.getElementById('orderModal').addEventListener('show.bs.modal', loadMenu);
+
+        // Gửi Order
+        document.getElementById('btn-send-order').addEventListener('click', async function() {
+            if (Object.keys(cart).length === 0) return alert("Giỏ hàng trống!");
+            if (!sessionData.phienId) return alert("Lỗi phiên! Hãy F5 lại trang hoặc gọi nhân viên.");
+
+            const btn = this;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Đang gửi...';
+
+            try {
+                // Hàm lấy CSRF Token (Copy từ source cũ)
+                function getCookie(name) { let c=null; if(document.cookie){ const a=document.cookie.split(';'); for(let i=0;i<a.length;i++){ const k=a[i].trim(); if(k.substring(0,name.length+1)===(name+'=')){ c=decodeURIComponent(k.substring(name.length+1));break;}}} return c;}
+
+                const res = await fetch('/api/order/tao-moi/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({
+                        items: Object.values(cart).map(i => ({ id: i.id, so_luong: i.qty })),
+                        loai_don_hang: 'GHI_NO',
+                        phien_id: sessionData.phienId
+                    })
+                });
+                
+                const data = await res.json();
+                if(!res.ok) throw new Error(data.error || "Lỗi gửi đơn");
+
+                alert("✅ Đã gửi yêu cầu thành công!");
+                cart = {}; 
+                updateCartUI();
+                bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
+
+            } catch (e) {
+                alert("❌ " + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-send-fill me-2"></i> Gửi Yêu Cầu';
+            }
+        });
+
+        // Đồng hồ đếm giờ
+        setInterval(() => {
+            if (sessionData.startTime) {
+                const diff = Math.floor((new Date() - sessionData.startTime) / 1000);
+                const h = Math.floor(diff / 3600).toString().padStart(2, '0');
+                const m = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');
+                document.getElementById('duration').textContent = `${h}:${m}`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

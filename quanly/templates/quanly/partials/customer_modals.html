@@ -1,48 +1,105 @@
-<!-- Add Customer Modal -->
-<div class="modal fade" id="addCustomerModal" tabindex="-1">
-    <div class="modal-dialog">
+<!-- quanly/templates/quanly/customer_management.html -->
+
+<!-- ... (Phần nội dung bên trên giữ nguyên) ... -->
+
+<!-- =================== MODAL AREA (ĐẶT Ở CUỐI FILE) =================== -->
+
+<!-- 1. Modal Thêm Khách Hàng -->
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <form id="addCustomerForm" onsubmit="return false;">
-                <div class="modal-header"><h5 class="modal-title">Thêm Khách Hàng Mới</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body">
-                    <div class="mb-3"><label class="form-label">Tên đăng nhập</label><input type="text" id="new-username" class="form-control" required></div>
-                    <div class="mb-3"><label class="form-label">Mật khẩu</label><input type="password" id="new-password" class="form-control" required></div>
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-person-plus-fill me-2"></i>Thêm Khách Hàng Mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addCustomerForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên đăng nhập</label>
+                        <input type="text" id="new-username" class="form-control" placeholder="Ví dụ: khachvip01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mật khẩu</label>
+                        <input type="password" id="new-password" class="form-control" placeholder="******" required>
+                    </div>
                     <div id="add-customer-error" class="alert alert-danger d-none"></div>
-                </div>
-                <div class="modal-footer"><button type="submit" class="btn btn-primary">Tạo Tài Khoản</button></div>
-            </form>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Tạo Tài Khoản</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Deposit Modal -->
-<div class="modal fade" id="depositModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form id="depositForm" onsubmit="return false;">
-                <div class="modal-header"><h5 class="modal-title">Nạp Tiền cho <span id="deposit-customer-name" class="text-primary"></span></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body">
-                    <div class="mb-3"><label class="form-label">Số tiền cần nạp</label><input type="number" id="deposit-amount" class="form-control" min="1000" step="1000" required></div>
+<!-- 2. Modal Nạp Tiền (ĐÃ SỬA GIAO DIỆN) -->
+<div class="modal fade" id="depositModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <!-- Header màu xanh lá -->
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-cash-coin me-2"></i>Nạp Tiền Tài Khoản</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="depositForm">
+                    <div class="text-center mb-4">
+                        <p class="text-muted mb-1">Khách hàng</p>
+                        <h3 class="fw-bold text-primary" id="deposit-customer-name">...</h3>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Số tiền muốn nạp</label>
+                        <div class="input-group input-group-lg">
+                            <input type="number" id="deposit-amount" class="form-control fw-bold text-success" placeholder="0" min="1000" step="1000" required>
+                            <span class="input-group-text fw-bold">VNĐ</span>
+                        </div>
+                        <div class="form-text">Nhập số tiền (VD: 50000)</div>
+                    </div>
+
+                    <!-- Gợi ý nhanh -->
+                    <div class="d-flex gap-2 mb-4 justify-content-center">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=10000">10k</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=20000">20k</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=50000">50k</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=100000">100k</button>
+                    </div>
+
                     <div id="deposit-error" class="alert alert-danger d-none"></div>
-                </div>
-                <div class="modal-footer"><button type="submit" class="btn btn-primary">Xác Nhận Nạp Tiền</button></div>
-            </form>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg fw-bold">
+                            <i class="bi bi-check-circle-fill me-2"></i>Xác Nhận Nạp Tiền
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Change Password Modal -->
-<div class="modal fade" id="changePasswordModal" tabindex="-1">
-    <div class="modal-dialog">
+<!-- 3. Modal Đổi Mật Khẩu -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <form id="changePasswordForm" onsubmit="return false;">
-                <div class="modal-header"><h5 class="modal-title">Đổi Mật Khẩu cho <span id="change-password-customer-name" class="text-primary"></span></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body">
-                    <div class="mb-3"><label class="form-label">Mật khẩu mới</label><input type="password" id="change-password-new" class="form-control" required></div>
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="bi bi-key-fill me-2"></i>Đổi Mật Khẩu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <p class="text-center">Đổi mật khẩu cho: <strong id="change-password-customer-name"></strong></p>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mật khẩu mới</label>
+                        <input type="password" id="change-password-new" class="form-control" required>
+                    </div>
                     <div id="change-password-error" class="alert alert-danger d-none"></div>
-                </div>
-                <div class="modal-footer"><button type="submit" class="btn btn-primary">Lưu Mật Khẩu</button></div>
-            </form>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning fw-bold">Lưu Thay Đổi</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
+

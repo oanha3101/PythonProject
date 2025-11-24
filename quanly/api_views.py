@@ -19,6 +19,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.authentication import SessionAuthentication, BasicAuthentication
 from asgiref.sync import async_to_sync, sync_to_async
+from rest_framework.permissions import AllowAny 
 
 # Imports từ các app khác
 from accounts import models
@@ -271,7 +272,7 @@ class DanhSachLoaiCaAPIView(generics.ListAPIView):
     serializer_class = LoaiCaSerializer
 
 class MenuAPIView(generics.ListAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     queryset = MenuItem.objects.filter(is_available=True).select_related('danh_muc').order_by('danh_muc__ten_danh_muc', 'ten_mon')
     serializer_class = MenuItemSerializer
 
@@ -353,7 +354,8 @@ class MoMayAPIView(APIView):
                 except KhachHang.DoesNotExist:
                     return Response({'error': 'Không tìm thấy tài khoản khách hàng này.'}, status=status.HTTP_404_NOT_FOUND)
 
-            PhienSuDung.objects.create(
+            # 1. TẠO PHIÊN VÀ GÁN VÀO BIẾN phien_moi ĐỂ LẤY ID
+            phien_moi = PhienSuDung.objects.create(
                 may=may,
                 nhan_vien_mo_phien=nhan_vien,
                 ca_lam_viec=ca_hien_tai,
@@ -361,6 +363,7 @@ class MoMayAPIView(APIView):
                 hinh_thuc=hinh_thuc
             )
 
+            # 2. CẬP NHẬT TRẠNG THÁI MÁY
             may.trang_thai = May.TrangThai.DANG_SU_DUNG
             may.save()
 
@@ -368,13 +371,29 @@ class MoMayAPIView(APIView):
             if khach_hang:
                 message = f"Đã mở máy {may.ten_may} cho khách hàng \"{khach_hang.username}\"."
             
-            # Logic WebSockets
+            # 3. GỬI TÍN HIỆU CẬP NHẬT DASHBOARD (ADMIN)
             channel_layer = get_channel_layer()
             new_summary_data = DashboardSummaryAPIView().calculate_summary() 
             async_to_sync(channel_layer.group_send)(
                 "dashboard_summary",
                 {"type": "send_summary_update", "data": new_summary_data},
             )
+
+            # 4. 👇 GỬI TÍN HIỆU MỞ KHÓA CHO MÁY TRẠM (CLIENT) 👇
+            # Gửi kèm phien_id để máy trạm biết đường order món
+            async_to_sync(channel_layer.group_send)(
+                f"machine_{may.id}", 
+                {
+                    "type": "machine_signal",
+                    "data": {
+                        "action": "UNLOCK",
+                        "customer": khach_hang.username if khach_hang else "Khách Vãng Lai",
+                        "phien_id": phien_moi.id,  # <<< QUAN TRỌNG: ID PHIÊN VỪA TẠO
+                        "start_time": str(timezone.now())
+                    }
+                }
+            )
+            # 👆 KẾT THÚC PHẦN THÊM MỚI 👆
             
             return Response({'success': message})
             
@@ -453,6 +472,17 @@ class KetThucPhienAPIView(APIView):
             phien.may.save()
             phien.trang_thai = PhienSuDung.TrangThai.DA_KET_THUC
             phien.save()
+            
+            # 👇 THÊM ĐOẠN NÀY ĐỂ BÁO MÁY TRẠM KHÓA LẠI 👇
+            channel_layer = get_channel_layer()
+            async_to_sync(channel_layer.group_send)(
+                f"machine_{phien.may.id}",
+                {
+                    "type": "machine_signal",
+                    "data": {"action": "LOCK"}
+                }
+            )
+            # 👆 KẾT THÚC THÊM 👆
 
             # Logic WebSockets
             channel_layer = get_channel_layer()
@@ -646,10 +676,7 @@ class TaoDonHangAPIView(APIView):
             chi_tiet.don_hang = don_hang
         ChiTietDonHang.objects.bulk_create(chi_tiet_don_hang_list)
         
-        # <<< GỌI HÀM TÍNH TỔNG TIỀN MỚI TẠI ĐÂY >>>
         don_hang.calculate_total() 
-        
-        # Lấy lại giá trị sau khi tính toán
         final_order_amount = don_hang.tong_tien
         
         # 5. XỬ LÝ GIAO DỊCH THANH TOÁN (CHỈ CHO BÁN LẺ THUẦN TÚY)
@@ -669,15 +696,28 @@ class TaoDonHangAPIView(APIView):
             )
 
         
-        # 6. GỬI TÍN HIỆU WEBSOCKET
+        # 👇 CẬP NHẬT ĐOẠN GỬI WEBSOCKET NÀY 👇
         channel_layer = get_channel_layer()
-        new_summary_data = DashboardSummaryAPIView().calculate_summary() 
+        
+        # Lấy tên máy hoặc "Khách lẻ"
+        ten_nguon = "Khách lẻ (Mang về)"
+        if phien_su_dung:
+            ten_nguon = f"{phien_su_dung.may.ten_may}"
 
+        # Gửi tín hiệu đặc biệt 'NEW_ORDER'
         async_to_sync(channel_layer.group_send)(
             "dashboard_summary",
-            {"type": "send_summary_update", "data": new_summary_data},
+            {
+                "type": "send_summary_update",
+                "data": {
+                    "signal_type": "NEW_ORDER",  # Đánh dấu đây là tin nhắn Order
+                    "message": f"Có đơn mới từ {ten_nguon}",
+                    "amount": f"{final_order_amount:,.0f} VNĐ",
+                    "order_id": don_hang.id
+                }
+            },
         )
-        
+        # 👆 KẾT THÚC CẬP NHẬT 👆
         # 7. TRẢ VỀ KẾT QUẢ
         return Response({
             'success': 'Tạo đơn hàng thành công!', 
@@ -758,10 +798,11 @@ class ThanhToanNoDichVuAPIView(APIView):
         don_hang.da_thanh_toan = True
         don_hang.save(update_fields=['da_thanh_toan'])
         
-        # ✅ CẬP NHẬT TỔNG THU CỦA CA HIỆN TẠI (SỬ DỤNG TÊN TRƯỜNG MODEL CHÍNH XÁC)
+        
         CaLamViec.objects.filter(pk=ca_hien_tai.pk).update(
-                tong_doanh_thu_he_thong=F('tong_doanh_thu_he_thuc') + thanh_tien_da_thu # Sửa tên field
-            )
+    # 👇 Sửa chữ 'thuc' thành 'thong' bên trong F(...)
+    tong_doanh_thu_he_thong=F('tong_doanh_thu_he_thong') + thanh_tien_da_thu
+)
         
         # 4. GỬI TÍN HIỆU WEBSOCKET
         channel_layer = get_channel_layer()
