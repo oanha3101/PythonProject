@@ -2,7 +2,7 @@
 # Cần cho Channels (FIXED)
 from asgiref.sync import async_to_sync, sync_to_async
 from channels.layers import get_channel_layer # <<< DÒNG NÀY PHẢI ĐƯỢC THÊM
-
+from django.contrib.auth import authenticate
 # Cần cho Django Forms (hoặc DRF Validation)
 from django.forms import ValidationError # <<< DÒNG NÀY PHẢI ĐƯỢC THÊM
 from datetime import datetime, timedelta
@@ -1317,3 +1317,186 @@ class NhanVienNoDichVuListAPIView(generics.ListAPIView):
             da_thanh_toan=False
         ).select_related('phien_su_dung__may', 'khuyen_mai')
 
+# quanly/api_views.py
+
+class ClientLoginAPIView(APIView):
+    """
+    API để khách hàng tự đăng nhập tại máy trạm.
+    """
+    permission_classes = [AllowAny] # Không cần đăng nhập trước, vì đang đứng ở màn hình khóa
+
+    @transaction.atomic
+    def post(self, request, pk, format=None): # pk là ID của máy
+        username = request.data.get('username')
+        password = request.data.get('password')
+        
+        # 1. Xác thực tài khoản
+        user = authenticate(username=username, password=password)
+        if not user:
+            return Response({'error': 'Tên đăng nhập hoặc mật khẩu không đúng.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        # 2. Kiểm tra có phải Khách hàng không
+        if not hasattr(user, 'khachhang'):
+            return Response({'error': 'Tài khoản này không phải là tài khoản hội viên.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        khach_hang = user.khachhang
+        
+        # 3. Kiểm tra số dư và Máy
+        try:
+            may = May.objects.select_for_update().get(pk=pk)
+        except May.DoesNotExist:
+            return Response({'error': 'Máy không tồn tại.'}, status=status.HTTP_404_NOT_FOUND)
+
+        if may.trang_thai != May.TrangThai.TRONG:
+            return Response({'error': 'Máy này đang được sử dụng hoặc bị hỏng.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if khach_hang.so_du <= 0:
+            return Response({'error': 'Tài khoản đã hết tiền. Vui lòng nạp thêm.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # 4. Lấy nhân viên mặc định để gán vào 'người mở' (Vì hệ thống yêu cầu trường này)
+        # Lấy nhân viên đầu tiên tìm thấy hoặc Admin
+        nhan_vien_auto = NhanVien.objects.first() 
+        if not nhan_vien_auto:
+             return Response({'error': 'Lỗi hệ thống: Chưa cấu hình nhân viên quản trị.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+        # 5. TẠO PHIÊN
+        current_shift = CaLamViec.objects.filter(trang_thai=CaLamViec.TrangThai.DANG_DIEN_RA).first()
+        # Nếu không có ca nào đang chạy, vẫn cho mở nhưng gán vào ca tạm hoặc null (tuỳ logic, ở đây ta bắt buộc phải có ca)
+        if not current_shift:
+             return Response({'error': 'Phòng máy chưa bắt đầu ca làm việc.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        phien_moi = PhienSuDung.objects.create(
+            may=may,
+            nhan_vien_mo_phien=nhan_vien_auto, # Gán tạm cho nhân viên đại diện
+            ca_lam_viec=current_shift,
+            khach_hang=khach_hang,
+            hinh_thuc=PhienSuDung.HinhThuc.TRA_TRUOC # Khách tự đăng nhập mặc định là Trả Trước (trừ dần tiền)
+        )
+
+        # 6. Cập nhật trạng thái máy
+        may.trang_thai = May.TrangThai.DANG_SU_DUNG
+        may.save()
+
+        # 7. Gửi WebSocket cho Admin (để chuyển máy thành màu xanh)
+        channel_layer = get_channel_layer()
+        new_summary_data = DashboardSummaryAPIView().calculate_summary() 
+        async_to_sync(channel_layer.group_send)(
+            "dashboard_summary",
+            {"type": "send_summary_update", "data": new_summary_data},
+        )
+
+        # 8. Gửi WebSocket chính máy này (để Client tự mở khóa - Đề phòng lag mạng API return chậm)
+        async_to_sync(channel_layer.group_send)(
+            f"machine_{may.id}", 
+            {
+                "type": "machine_signal",
+                "data": {
+                    "action": "UNLOCK",
+                    "customer": khach_hang.username,
+                    "phien_id": phien_moi.id,
+                    "start_time": str(timezone.now())
+                }
+            }
+        )
+
+        return Response({'success': 'Đăng nhập thành công!', 'phien_id': phien_moi.id})
+    
+    
+class ClientLogoutAPIView(APIView):
+    """
+    API để máy trạm tự yêu cầu kết thúc phiên (Đăng xuất / Trả máy).
+    """
+    permission_classes = [AllowAny]
+
+    @transaction.atomic
+    def post(self, request, pk, format=None): # pk là ID máy
+        try:
+            # 1. Tìm máy và phiên đang chạy
+            may = May.objects.select_for_update().get(pk=pk)
+            phien = PhienSuDung.objects.select_for_update().filter(
+                may=may, 
+                trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA
+            ).first()
+
+            if not phien:
+                return Response({'error': 'Máy này không có phiên nào đang hoạt động.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            # 2. Tính toán tiền nong (Giống hệt logic kết thúc phiên của Admin)
+            phien.thoi_gian_ket_thuc = timezone.now()
+            duration_seconds = (phien.thoi_gian_ket_thuc - phien.thoi_gian_bat_dau).total_seconds()
+            duration_hours = Decimal(duration_seconds) / Decimal(3600)
+            
+            tien_gio = duration_hours * may.loai_may.don_gia_gio
+            
+            don_hang_chua_tt = phien.cac_don_hang.filter(da_thanh_toan=False)
+            tien_dich_vu = don_hang_chua_tt.aggregate(total=Sum('tong_tien'))['total'] or Decimal('0.00')
+            tong_tien_giam_gia = don_hang_chua_tt.aggregate(total=Sum('tien_giam_gia'))['total'] or Decimal('0.00')
+            
+            tong_cong = tien_gio + tien_dich_vu
+
+            # 3. Tạo Hóa Đơn
+            # Lấy ca hiện tại (nếu có), nếu không thì để null (tránh lỗi)
+            ca_hien_tai = CaLamViec.objects.filter(trang_thai=CaLamViec.TrangThai.DANG_DIEN_RA).first()
+
+            hoa_don = HoaDon.objects.create(
+                phien_su_dung=phien,
+                ca_lam_viec=ca_hien_tai, # Có thể null nếu hệ thống auto
+                tong_tien_gio=tien_gio,
+                tong_tien_dich_vu=tien_dich_vu,
+                tien_giam_gia=tong_tien_giam_gia,
+                tong_cong=tong_cong,
+                da_thanh_toan=True # Giả định là kết thúc phiên là chốt sổ luôn
+            )
+
+            # 4. Xử lý trừ tiền (Nếu là Hội viên)
+            khach_hang = phien.khach_hang
+            if khach_hang:
+                # Trừ tiền trong tài khoản
+                KhachHang.objects.filter(pk=khach_hang.pk).update(so_du=F('so_du') - tong_cong)
+                
+                # Tạo giao dịch trừ tiền
+                if ca_hien_tai:
+                    GiaoDichTaiChinh.objects.create(
+                        ca_lam_viec=ca_hien_tai, hoa_don=hoa_don, khach_hang=khach_hang,
+                        loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
+                        so_tien=tong_cong
+                    )
+            else:
+                # Nếu là khách vãng lai -> Tạo giao dịch tiền mặt (Admin sẽ thu sau)
+                if ca_hien_tai:
+                    GiaoDichTaiChinh.objects.create(
+                        ca_lam_viec=ca_hien_tai, hoa_don=hoa_don,
+                        loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
+                        so_tien=tong_cong
+                    )
+
+            # 5. Cập nhật trạng thái
+            don_hang_chua_tt.update(da_thanh_toan=True)
+            may.trang_thai = May.TrangThai.TRONG
+            may.save()
+            phien.trang_thai = PhienSuDung.TrangThai.DA_KET_THUC
+            phien.save()
+
+            # 6. Gửi WebSocket
+            channel_layer = get_channel_layer()
+            
+            # Báo Admin cập nhật dashboard
+            new_summary_data = DashboardSummaryAPIView().calculate_summary() 
+            async_to_sync(channel_layer.group_send)(
+                "dashboard_summary",
+                {"type": "send_summary_update", "data": new_summary_data},
+            )
+
+            # Báo Máy trạm khóa màn hình
+            async_to_sync(channel_layer.group_send)(
+                f"machine_{may.id}",
+                {
+                    "type": "machine_signal",
+                    "data": {"action": "LOCK", "reason": "Đã đăng xuất thành công."}
+                }
+            )
+
+            return Response({'success': 'Đăng xuất thành công.'})
+
+        except Exception as e:
+            return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

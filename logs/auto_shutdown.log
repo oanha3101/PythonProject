@@ -9747,3 +9747,878 @@ ValueError: No handler for message type new_notification_signal
 2025-11-25 03:52:55,183 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:25 +07)" executed successfully
 2025-11-25 03:52:55,197 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
 2025-11-25 03:52:55,197 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:53:11,876 [INFO] [mHTTP GET /api/may/ 200 [0.02, 127.0.0.1:65341][0m
+2025-11-25 03:53:11,877 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.02, 127.0.0.1:57313][0m
+2025-11-25 03:53:25,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:55 +07)" (scheduled at 2025-11-25 03:53:25.160519+07:00)
+2025-11-25 03:53:25,171 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:55 +07)" (scheduled at 2025-11-25 03:53:25.160519+07:00)
+2025-11-25 03:53:25,172 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:55 +07)" (scheduled at 2025-11-25 03:53:25.160519+07:00)
+2025-11-25 03:53:25,176 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:55 +07)" executed successfully
+2025-11-25 03:53:25,178 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:55 +07)" executed successfully
+2025-11-25 03:53:25,178 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:53:55 +07)" executed successfully
+2025-11-25 03:53:25,194 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:53:41,877 [INFO] [mHTTP GET /api/may/ 200 [0.02, 127.0.0.1:57313][0m
+2025-11-25 03:53:41,877 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.02, 127.0.0.1:65341][0m
+2025-11-25 03:53:41,879 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:53:41,894 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.01, 127.0.0.1:63994][0m
+2025-11-25 03:53:55,165 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:25 +07)" (scheduled at 2025-11-25 03:53:55.160519+07:00)
+2025-11-25 03:53:55,166 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:25 +07)" (scheduled at 2025-11-25 03:53:55.160519+07:00)
+2025-11-25 03:53:55,166 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:25 +07)" (scheduled at 2025-11-25 03:53:55.160519+07:00)
+2025-11-25 03:53:55,169 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:25 +07)" executed successfully
+2025-11-25 03:53:55,169 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:25 +07)" executed successfully
+2025-11-25 03:53:55,171 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:25 +07)" executed successfully
+2025-11-25 03:53:55,186 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:54:11,888 [INFO] [mHTTP GET /api/may/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:54:11,890 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.02, 127.0.0.1:65341][0m
+2025-11-25 03:54:25,171 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:55 +07)" (scheduled at 2025-11-25 03:54:25.160519+07:00)
+2025-11-25 03:54:25,172 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:55 +07)" (scheduled at 2025-11-25 03:54:25.160519+07:00)
+2025-11-25 03:54:25,172 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:55 +07)" (scheduled at 2025-11-25 03:54:25.160519+07:00)
+2025-11-25 03:54:25,176 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:55 +07)" executed successfully
+2025-11-25 03:54:25,177 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:55 +07)" executed successfully
+2025-11-25 03:54:25,177 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:54:55 +07)" executed successfully
+2025-11-25 03:54:25,192 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:54:41,907 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:65341][0m
+2025-11-25 03:54:41,909 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 03:54:41,914 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:57313][0m
+2025-11-25 03:54:41,947 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:54:55,177 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:25 +07)" (scheduled at 2025-11-25 03:54:55.160519+07:00)
+2025-11-25 03:54:55,178 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:25 +07)" (scheduled at 2025-11-25 03:54:55.160519+07:00)
+2025-11-25 03:54:55,185 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:25 +07)" executed successfully
+2025-11-25 03:54:55,187 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:25 +07)" executed successfully
+2025-11-25 03:54:55,187 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:25 +07)" executed successfully
+2025-11-25 03:54:55,196 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:55:11,891 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 03:55:11,893 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:57313][0m
+2025-11-25 03:55:25,167 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:55 +07)" (scheduled at 2025-11-25 03:55:25.160519+07:00)
+2025-11-25 03:55:25,167 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:55 +07)" (scheduled at 2025-11-25 03:55:25.160519+07:00)
+2025-11-25 03:55:25,167 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:55 +07)" (scheduled at 2025-11-25 03:55:25.160519+07:00)
+2025-11-25 03:55:25,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:55 +07)" executed successfully
+2025-11-25 03:55:25,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:55 +07)" executed successfully
+2025-11-25 03:55:25,179 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:55:55 +07)" executed successfully
+2025-11-25 03:55:25,193 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:55:25,193 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:55:41,907 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:63994][0m
+2025-11-25 03:55:41,912 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:65341][0m
+2025-11-25 03:55:41,916 [INFO] [mHTTP GET /api/may/ 200 [0.06, 127.0.0.1:57313][0m
+2025-11-25 03:55:41,948 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:65341][0m
+2025-11-25 03:55:46,542 [INFO] [mHTTP GET /pos/inventory/ 200 [0.02, 127.0.0.1:65341][0m
+2025-11-25 03:55:47,010 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:60823]
+2025-11-25 03:55:47,023 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:49382]
+2025-11-25 03:55:47,041 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:49382]
+2025-11-25 03:55:47,068 [INFO] [mHTTP GET /pos/api/kho/nguyen-lieu/ 200 [0.05, 127.0.0.1:65341][0m
+2025-11-25 03:55:47,075 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:57313][0m
+2025-11-25 03:55:48,257 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:55:48,290 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:55:48,770 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:57313][0m
+2025-11-25 03:55:48,870 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:58705]
+2025-11-25 03:55:48,887 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:58705]
+2025-11-25 03:55:48,922 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.06, 127.0.0.1:65341][0m
+2025-11-25 03:55:48,929 [INFO] [mHTTP GET /api/may/ 200 [0.06, 127.0.0.1:57313][0m
+2025-11-25 03:55:48,940 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:63994][0m
+2025-11-25 03:55:49,026 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:49382]
+2025-11-25 03:55:49,063 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:55:49,098 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:55:52,844 [INFO] [mHTTP GET /pos/reports/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:55:52,927 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:61235]
+2025-11-25 03:55:52,949 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:61235]
+2025-11-25 03:55:52,959 [INFO] [mHTTP GET /pos/api/bao-cao/lich-su-ca/? 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 03:55:52,987 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:57313][0m
+2025-11-25 03:55:53,131 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:58705]
+2025-11-25 03:55:53,164 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:55:53,199 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:55:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:25 +07)" (scheduled at 2025-11-25 03:55:55.160519+07:00)
+2025-11-25 03:55:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:25 +07)" (scheduled at 2025-11-25 03:55:55.160519+07:00)
+2025-11-25 03:55:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:25 +07)" (scheduled at 2025-11-25 03:55:55.160519+07:00)
+2025-11-25 03:55:55,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:25 +07)" executed successfully
+2025-11-25 03:55:55,175 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:25 +07)" executed successfully
+2025-11-25 03:55:55,176 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:25 +07)" executed successfully
+2025-11-25 03:55:55,188 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:55:55,188 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:55:55,842 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:55:55,904 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:59839]
+2025-11-25 03:55:55,918 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:59839]
+2025-11-25 03:55:55,969 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.07, 127.0.0.1:63994][0m
+2025-11-25 03:55:55,971 [INFO] [mHTTP GET /api/may/ 200 [0.07, 127.0.0.1:57313][0m
+2025-11-25 03:55:55,978 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:65341][0m
+2025-11-25 03:55:56,113 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:61235]
+2025-11-25 03:55:56,159 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:65341][0m
+2025-11-25 03:55:56,195 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:65341][0m
+2025-11-25 03:55:57,077 [INFO] [mHTTP GET /pos/customers/ 200 [0.02, 127.0.0.1:65341][0m
+2025-11-25 03:55:57,150 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:61800]
+2025-11-25 03:55:57,165 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:61800]
+2025-11-25 03:55:57,199 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.05, 127.0.0.1:65341][0m
+2025-11-25 03:55:57,206 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:57313][0m
+2025-11-25 03:55:57,363 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:59839]
+2025-11-25 03:55:57,394 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:57313][0m
+2025-11-25 03:55:57,430 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:57313][0m
+2025-11-25 03:56:00,216 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.01, 127.0.0.1:57313][0m
+2025-11-25 03:56:00,286 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:56089]
+2025-11-25 03:56:00,302 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:56089]
+2025-11-25 03:56:00,350 [INFO] [mHTTP GET /api/may/ 200 [0.07, 127.0.0.1:57313][0m
+2025-11-25 03:56:00,354 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.07, 127.0.0.1:65341][0m
+2025-11-25 03:56:00,357 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:63994][0m
+2025-11-25 03:56:00,472 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:61800]
+2025-11-25 03:56:00,508 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:56:00,543 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:56:01,405 [INFO] [mHTTP GET /pos/ 200 [0.07, 127.0.0.1:63994][0m
+2025-11-25 03:56:01,523 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:50816]
+2025-11-25 03:56:01,535 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:50816]
+2025-11-25 03:56:01,561 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 03:56:01,690 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:56089]
+2025-11-25 03:56:01,724 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:56:01,763 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:56:02,991 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:56:25,172 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:55 +07)" (scheduled at 2025-11-25 03:56:25.160519+07:00)
+2025-11-25 03:56:25,174 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:55 +07)" (scheduled at 2025-11-25 03:56:25.160519+07:00)
+2025-11-25 03:56:25,174 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:55 +07)" (scheduled at 2025-11-25 03:56:25.160519+07:00)
+2025-11-25 03:56:25,176 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:55 +07)" executed successfully
+2025-11-25 03:56:25,178 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:55 +07)" executed successfully
+2025-11-25 03:56:25,182 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:56:55 +07)" executed successfully
+2025-11-25 03:56:25,191 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:56:25,192 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:56:25,192 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:56:55,176 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:25 +07)" (scheduled at 2025-11-25 03:56:55.160519+07:00)
+2025-11-25 03:56:55,176 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:25 +07)" (scheduled at 2025-11-25 03:56:55.160519+07:00)
+2025-11-25 03:56:55,176 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:25 +07)" (scheduled at 2025-11-25 03:56:55.160519+07:00)
+2025-11-25 03:56:55,179 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:25 +07)" executed successfully
+2025-11-25 03:56:55,180 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:25 +07)" executed successfully
+2025-11-25 03:56:55,180 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:25 +07)" executed successfully
+2025-11-25 03:56:55,184 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:57:01,897 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 03:57:01,936 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 03:57:25,169 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:55 +07)" (scheduled at 2025-11-25 03:57:25.160519+07:00)
+2025-11-25 03:57:25,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:55 +07)" executed successfully
+2025-11-25 03:57:25,175 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:55 +07)" executed successfully
+2025-11-25 03:57:25,175 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:57:55 +07)" executed successfully
+2025-11-25 03:57:25,192 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:57:55,167 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:25 +07)" (scheduled at 2025-11-25 03:57:55.160519+07:00)
+2025-11-25 03:57:55,169 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:25 +07)" (scheduled at 2025-11-25 03:57:55.160519+07:00)
+2025-11-25 03:57:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:25 +07)" (scheduled at 2025-11-25 03:57:55.160519+07:00)
+2025-11-25 03:57:55,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:25 +07)" executed successfully
+2025-11-25 03:57:55,175 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:25 +07)" executed successfully
+2025-11-25 03:57:55,175 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:25 +07)" executed successfully
+2025-11-25 03:57:55,188 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:57:55,188 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:58:01,886 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:58:01,917 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:58:25,172 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:55 +07)" (scheduled at 2025-11-25 03:58:25.160519+07:00)
+2025-11-25 03:58:25,173 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:55 +07)" (scheduled at 2025-11-25 03:58:25.160519+07:00)
+2025-11-25 03:58:25,173 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:55 +07)" (scheduled at 2025-11-25 03:58:25.160519+07:00)
+2025-11-25 03:58:25,179 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:55 +07)" executed successfully
+2025-11-25 03:58:25,180 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:55 +07)" executed successfully
+2025-11-25 03:58:25,180 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:58:55 +07)" executed successfully
+2025-11-25 03:58:25,193 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:58:25,193 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:58:55,166 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:25 +07)" (scheduled at 2025-11-25 03:58:55.160519+07:00)
+2025-11-25 03:58:55,168 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:25 +07)" (scheduled at 2025-11-25 03:58:55.160519+07:00)
+2025-11-25 03:58:55,172 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:25 +07)" executed successfully
+2025-11-25 03:58:55,173 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:25 +07)" executed successfully
+2025-11-25 03:58:55,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:25 +07)" executed successfully
+2025-11-25 03:58:55,181 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 03:59:01,887 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:59:01,916 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:59:09,905 [INFO] [mHTTP GET /pos/client/5/ 200 [0.09, 127.0.0.1:63994][0m
+2025-11-25 03:59:09,913 [INFO] WebSocket DISCONNECT /ws/client/5/ [127.0.0.1:61098]
+2025-11-25 03:59:10,265 [INFO] WebSocket HANDSHAKING /ws/client/5/ [127.0.0.1:50296]
+2025-11-25 03:59:10,272 [INFO] WebSocket CONNECT /ws/client/5/ [127.0.0.1:50296]
+2025-11-25 03:59:16,155 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 03:59:16,326 [INFO] [36mHTTP GET /media/menu_images/%E1%BA%A2nh_ch%E1%BB%A5p_m%C3%A0n_h%C3%ACnh_2025-11-25_021600.png 304 [0.01, 127.0.0.1:63994][0m
+2025-11-25 03:59:23,092 [INFO] [mHTTP POST /api/order/tao-moi/ 201 [0.06, 127.0.0.1:63994][0m
+2025-11-25 03:59:23,120 [WARNING] Not Found: /favicon.ico
+2025-11-25 03:59:23,126 [WARNING] [33mHTTP GET /favicon.ico 404 [0.03, 127.0.0.1:50734][0m
+2025-11-25 03:59:23,138 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.05, 127.0.0.1:61312][0m
+2025-11-25 03:59:23,181 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:61312][0m
+2025-11-25 03:59:25,167 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:55 +07)" (scheduled at 2025-11-25 03:59:25.160519+07:00)
+2025-11-25 03:59:25,172 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:55 +07)" (scheduled at 2025-11-25 03:59:25.160519+07:00)
+2025-11-25 03:59:25,174 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:55 +07)" executed successfully
+2025-11-25 03:59:25,179 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 03:59:55 +07)" executed successfully
+2025-11-25 03:59:30,898 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:61312][0m
+2025-11-25 03:59:38,104 [INFO] [mHTTP POST /pos/api/order/68/pay-debt/ 200 [0.07, 127.0.0.1:61312][0m
+2025-11-25 03:59:38,107 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:50734][0m
+2025-11-25 03:59:38,147 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 03:59:39,435 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.05, 127.0.0.1:50734][0m
+2025-11-25 03:59:39,438 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:61312][0m
+2025-11-25 03:59:39,473 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:61312][0m
+2025-11-25 03:59:49,192 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:61312][0m
+2025-11-25 03:59:55,165 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:25 +07)" (scheduled at 2025-11-25 03:59:55.160519+07:00)
+2025-11-25 03:59:55,165 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:25 +07)" (scheduled at 2025-11-25 03:59:55.160519+07:00)
+2025-11-25 03:59:55,166 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:25 +07)" (scheduled at 2025-11-25 03:59:55.160519+07:00)
+2025-11-25 03:59:55,170 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:25 +07)" executed successfully
+2025-11-25 03:59:55,171 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:25 +07)" executed successfully
+2025-11-25 03:59:55,171 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:25 +07)" executed successfully
+2025-11-25 03:59:55,201 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:00:01,564 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.03, 127.0.0.1:61312][0m
+2025-11-25 04:00:01,606 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:61312][0m
+2025-11-25 04:00:02,503 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:61312][0m
+2025-11-25 04:00:02,980 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:62297]
+2025-11-25 04:00:02,990 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:61312][0m
+2025-11-25 04:00:02,992 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:00:02,996 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:62297]
+2025-11-25 04:00:03,017 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:00:04,690 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:50816]
+2025-11-25 04:00:04,724 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 04:00:04,757 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 04:00:10,485 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 04:00:21,252 [INFO] [mHTTP GET /pos/client/8/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 04:00:21,703 [INFO] WebSocket HANDSHAKING /ws/client/8/ [127.0.0.1:62761]
+2025-11-25 04:00:21,712 [INFO] WebSocket CONNECT /ws/client/8/ [127.0.0.1:62761]
+2025-11-25 04:00:25,163 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:55 +07)" (scheduled at 2025-11-25 04:00:25.160519+07:00)
+2025-11-25 04:00:25,163 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:55 +07)" (scheduled at 2025-11-25 04:00:25.160519+07:00)
+2025-11-25 04:00:25,164 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:55 +07)" (scheduled at 2025-11-25 04:00:25.160519+07:00)
+2025-11-25 04:00:25,336 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:55 +07)" executed successfully
+2025-11-25 04:00:25,336 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:55 +07)" executed successfully
+2025-11-25 04:00:25,337 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:00:55 +07)" executed successfully
+2025-11-25 04:00:25,351 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:00:25,351 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:00:30,856 [INFO] [mHTTP GET /api/phien/31/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:00:32,324 [INFO] [mHTTP GET /api/phien/30/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 04:00:32,962 [INFO] [mHTTP GET /api/phien/33/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 04:00:33,009 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:00:33,015 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:50734][0m
+2025-11-25 04:00:33,049 [INFO] [mHTTP GET /api/phien/33/ 200 [0.03, 127.0.0.1:50734][0m
+2025-11-25 04:00:41,381 [INFO] [32mHTTP GET /pos/client/9 301 [0.03, 127.0.0.1:50734][0m
+2025-11-25 04:00:41,424 [WARNING] Not Found: /pos/client/9/
+2025-11-25 04:00:41,426 [WARNING] [33mHTTP GET /pos/client/9/ 404 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:00:44,428 [INFO] [32mHTTP GET /pos/client/2 301 [0.02, 127.0.0.1:50734][0m
+2025-11-25 04:00:44,450 [INFO] [mHTTP GET /pos/client/2/ 200 [0.02, 127.0.0.1:50734][0m
+2025-11-25 04:00:44,522 [INFO] WebSocket HANDSHAKING /ws/client/2/ [127.0.0.1:61487]
+2025-11-25 04:00:44,530 [INFO] WebSocket CONNECT /ws/client/2/ [127.0.0.1:61487]
+2025-11-25 04:00:55,171 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:25 +07)" (scheduled at 2025-11-25 04:00:55.160519+07:00)
+2025-11-25 04:00:55,173 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:25 +07)" (scheduled at 2025-11-25 04:00:55.160519+07:00)
+2025-11-25 04:00:55,175 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:25 +07)" (scheduled at 2025-11-25 04:00:55.160519+07:00)
+2025-11-25 04:00:55,179 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:25 +07)" executed successfully
+2025-11-25 04:00:55,181 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:25 +07)" executed successfully
+2025-11-25 04:00:55,182 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:25 +07)" executed successfully
+2025-11-25 04:00:56,274 [INFO] [mHTTP POST /api/may/2/mo-may/ 200 [0.05, 127.0.0.1:50734][0m
+2025-11-25 04:00:56,302 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:00:57,536 [INFO] [mHTTP GET /api/may/ 200 [0.05, 127.0.0.1:63994][0m
+2025-11-25 04:00:57,539 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:50734][0m
+2025-11-25 04:00:57,583 [INFO] [mHTTP GET /api/phien/34/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:01:03,910 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:01:03,911 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:01:03,915 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:58931][0m
+2025-11-25 04:01:03,954 [INFO] [mHTTP GET /api/phien/34/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:01:03,960 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:58931][0m
+2025-11-25 04:01:25,162 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:55 +07)" (scheduled at 2025-11-25 04:01:25.160519+07:00)
+2025-11-25 04:01:25,163 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:55 +07)" (scheduled at 2025-11-25 04:01:25.160519+07:00)
+2025-11-25 04:01:25,163 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:55 +07)" (scheduled at 2025-11-25 04:01:25.160519+07:00)
+2025-11-25 04:01:25,182 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:55 +07)" executed successfully
+2025-11-25 04:01:25,186 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:01:55 +07)" executed successfully
+2025-11-25 04:01:33,911 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:50734][0m
+2025-11-25 04:01:33,912 [INFO] [mHTTP GET /api/may/ 200 [0.05, 127.0.0.1:58931][0m
+2025-11-25 04:01:33,960 [INFO] [mHTTP GET /api/phien/34/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:01:55,175 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:25 +07)" (scheduled at 2025-11-25 04:01:55.160519+07:00)
+2025-11-25 04:01:55,175 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:25 +07)" (scheduled at 2025-11-25 04:01:55.160519+07:00)
+2025-11-25 04:01:55,175 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:25 +07)" (scheduled at 2025-11-25 04:01:55.160519+07:00)
+2025-11-25 04:01:55,193 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:01:55,198 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:25 +07)" executed successfully
+2025-11-25 04:01:55,206 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:25 +07)" executed successfully
+2025-11-25 04:01:55,212 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:25 +07)" executed successfully
+2025-11-25 04:01:56,681 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:50734][0m
+2025-11-25 04:02:03,898 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:58931][0m
+2025-11-25 04:02:03,903 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:02:03,906 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:02:03,941 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:50734][0m
+2025-11-25 04:02:03,943 [INFO] [mHTTP GET /api/phien/34/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 04:02:25,189 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:55 +07)" (scheduled at 2025-11-25 04:02:25.160519+07:00)
+2025-11-25 04:02:25,189 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:55 +07)" (scheduled at 2025-11-25 04:02:25.160519+07:00)
+2025-11-25 04:02:25,192 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:55 +07)" (scheduled at 2025-11-25 04:02:25.160519+07:00)
+2025-11-25 04:02:25,208 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:55 +07)" executed successfully
+2025-11-25 04:02:25,211 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:55 +07)" executed successfully
+2025-11-25 04:02:25,216 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:02:55 +07)" executed successfully
+2025-11-25 04:02:31,722 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:63994][0m
+2025-11-25 04:02:33,891 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:50734][0m
+2025-11-25 04:02:33,894 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:02:33,943 [INFO] [mHTTP GET /api/phien/34/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:02:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:25 +07)" (scheduled at 2025-11-25 04:02:55.160519+07:00)
+2025-11-25 04:02:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:25 +07)" (scheduled at 2025-11-25 04:02:55.160519+07:00)
+2025-11-25 04:02:55,170 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:25 +07)" (scheduled at 2025-11-25 04:02:55.160519+07:00)
+2025-11-25 04:02:55,191 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:25 +07)" executed successfully
+2025-11-25 04:02:55,192 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:25 +07)" executed successfully
+2025-11-25 04:02:55,208 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:25 +07)" executed successfully
+2025-11-25 04:03:03,926 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:50734][0m
+2025-11-25 04:03:03,929 [INFO] [mHTTP GET /api/may/ 200 [0.06, 127.0.0.1:63994][0m
+2025-11-25 04:03:03,932 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:58931][0m
+2025-11-25 04:03:03,978 [INFO] [mHTTP GET /api/phien/34/ 200 [0.04, 127.0.0.1:58931][0m
+2025-11-25 04:03:03,981 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:63994][0m
+2025-11-25 04:03:25,179 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:55 +07)" (scheduled at 2025-11-25 04:03:25.160519+07:00)
+2025-11-25 04:03:25,180 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:55 +07)" (scheduled at 2025-11-25 04:03:25.160519+07:00)
+2025-11-25 04:03:25,181 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:55 +07)" (scheduled at 2025-11-25 04:03:25.160519+07:00)
+2025-11-25 04:03:25,214 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:03:25,215 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:03:25,217 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:03:25,221 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:55 +07)" executed successfully
+2025-11-25 04:03:25,230 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:55 +07)" executed successfully
+2025-11-25 04:03:25,236 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:03:55 +07)" executed successfully
+2025-11-25 04:03:33,899 [INFO] [mHTTP GET /api/may/ 200 [0.03, 127.0.0.1:63994][0m
+2025-11-25 04:03:33,900 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.03, 127.0.0.1:58931][0m
+2025-11-25 04:03:33,918 [INFO] [mHTTP GET /api/phien/34/ 200 [0.01, 127.0.0.1:58931][0m
+2025-11-25 04:03:36,416 [INFO] E:\1_Projects\Python_NET\quanly\api_views.py changed, reloading.
+2025-11-25 04:03:36,431 [INFO] Scheduler has been shut down
+2025-11-25 04:03:39,141 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-11-25 04:03:39,150 [INFO] Added job "auto_shutdown_prepaid_sessions" to job store "default"
+2025-11-25 04:03:39,150 [INFO] Scheduler started
+2025-11-25 04:03:39,190 [INFO] Watching for file changes with StatReloader
+2025-11-25 04:03:39,413 [INFO] HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2025-11-25 04:03:39,414 [INFO] Configuring endpoint tcp:port=9000:interface=127.0.0.1
+2025-11-25 04:03:39,415 [INFO] Listening on TCP address 127.0.0.1:9000
+2025-11-25 04:03:53,314 [INFO] E:\1_Projects\Python_NET\quanly\api_views.py changed, reloading.
+2025-11-25 04:03:53,318 [INFO] Scheduler has been shut down
+2025-11-25 04:03:56,296 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-11-25 04:03:56,321 [INFO] Added job "auto_shutdown_prepaid_sessions" to job store "default"
+2025-11-25 04:03:56,321 [INFO] Scheduler started
+2025-11-25 04:03:56,363 [INFO] Watching for file changes with StatReloader
+2025-11-25 04:03:56,571 [INFO] HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2025-11-25 04:03:56,572 [INFO] Configuring endpoint tcp:port=9000:interface=127.0.0.1
+2025-11-25 04:03:56,573 [INFO] Listening on TCP address 127.0.0.1:9000
+2025-11-25 04:04:03,937 [INFO] [mHTTP GET /api/may/ 200 [0.08, 127.0.0.1:56091][0m
+2025-11-25 04:04:03,941 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.08, 127.0.0.1:57709][0m
+2025-11-25 04:04:03,949 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.09, 127.0.0.1:62903][0m
+2025-11-25 04:04:03,983 [INFO] [mHTTP GET /api/phien/34/ 200 [0.03, 127.0.0.1:57709][0m
+2025-11-25 04:04:03,987 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:62903][0m
+2025-11-25 04:04:07,670 [INFO] E:\1_Projects\Python_NET\quanly\api_urls.py changed, reloading.
+2025-11-25 04:04:07,673 [INFO] Scheduler has been shut down
+2025-11-25 04:04:09,638 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-11-25 04:04:09,652 [INFO] Added job "auto_shutdown_prepaid_sessions" to job store "default"
+2025-11-25 04:04:09,653 [INFO] Scheduler started
+2025-11-25 04:04:09,693 [INFO] Watching for file changes with StatReloader
+2025-11-25 04:04:09,897 [INFO] HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2025-11-25 04:04:09,897 [INFO] Configuring endpoint tcp:port=9000:interface=127.0.0.1
+2025-11-25 04:04:09,898 [INFO] Listening on TCP address 127.0.0.1:9000
+2025-11-25 04:04:39,656 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:09 +07)" (scheduled at 2025-11-25 04:04:39.638850+07:00)
+2025-11-25 04:04:39,659 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:04:39 +07)" (scheduled at 2025-11-25 04:04:39.638850+07:00)
+2025-11-25 04:04:39,660 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:09 +07)" (scheduled at 2025-11-25 04:04:39.638850+07:00)
+2025-11-25 04:04:39,688 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:09 +07)" executed successfully
+2025-11-25 04:04:39,697 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:09 +07)" executed successfully
+2025-11-25 04:04:39,711 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:09 +07)" executed successfully
+2025-11-25 04:05:03,891 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.02, 127.0.0.1:55064][0m
+2025-11-25 04:05:03,913 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:55064][0m
+2025-11-25 04:05:09,645 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:39 +07)" (scheduled at 2025-11-25 04:05:09.638850+07:00)
+2025-11-25 04:05:09,645 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:39 +07)" (scheduled at 2025-11-25 04:05:09.638850+07:00)
+2025-11-25 04:05:09,646 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:39 +07)" (scheduled at 2025-11-25 04:05:09.638850+07:00)
+2025-11-25 04:05:09,668 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:39 +07)" executed successfully
+2025-11-25 04:05:09,674 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:39 +07)" executed successfully
+2025-11-25 04:05:09,681 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:05:39 +07)" executed successfully
+2025-11-25 04:05:29,919 [INFO] [mHTTP GET /api/may/ 200 [0.05, 127.0.0.1:55064][0m
+2025-11-25 04:05:29,920 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:61634][0m
+2025-11-25 04:05:29,952 [INFO] [mHTTP GET /api/phien/34/ 200 [0.03, 127.0.0.1:61634][0m
+2025-11-25 04:05:39,652 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:09 +07)" (scheduled at 2025-11-25 04:05:39.638850+07:00)
+2025-11-25 04:05:39,653 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:09 +07)" (scheduled at 2025-11-25 04:05:39.638850+07:00)
+2025-11-25 04:05:39,653 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:09 +07)" (scheduled at 2025-11-25 04:05:39.638850+07:00)
+2025-11-25 04:05:39,666 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:05:39,672 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:09 +07)" executed successfully
+2025-11-25 04:05:39,679 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:09 +07)" executed successfully
+2025-11-25 04:05:39,687 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:09 +07)" executed successfully
+2025-11-25 04:05:54,275 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:61634][0m
+2025-11-25 04:05:54,278 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:55064][0m
+2025-11-25 04:05:54,327 [INFO] [mHTTP GET /api/phien/34/ 200 [0.04, 127.0.0.1:55064][0m
+2025-11-25 04:05:56,829 [INFO] [mHTTP GET /pos/client/8/ 200 [0.12, 127.0.0.1:55064][0m
+2025-11-25 04:05:56,893 [INFO] WebSocket HANDSHAKING /ws/client/8/ [127.0.0.1:57558]
+2025-11-25 04:05:57,045 [INFO] WebSocket CONNECT /ws/client/8/ [127.0.0.1:57558]
+2025-11-25 04:06:01,268 [INFO] [mHTTP GET /pos/client/1/ 200 [0.02, 127.0.0.1:55064][0m
+2025-11-25 04:06:01,656 [INFO] WebSocket HANDSHAKING /ws/client/1/ [127.0.0.1:50060]
+2025-11-25 04:06:01,663 [INFO] WebSocket CONNECT /ws/client/1/ [127.0.0.1:50060]
+2025-11-25 04:06:03,909 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.04, 127.0.0.1:61634][0m
+2025-11-25 04:06:03,913 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:55064][0m
+2025-11-25 04:06:03,924 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:53218][0m
+2025-11-25 04:06:03,966 [INFO] [mHTTP GET /api/phien/34/ 200 [0.03, 127.0.0.1:53218][0m
+2025-11-25 04:06:03,977 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:55064][0m
+2025-11-25 04:06:06,892 [INFO] [mHTTP GET /api/phien/30/ 200 [0.03, 127.0.0.1:55064][0m
+2025-11-25 04:06:08,981 [INFO] [mHTTP POST /api/phien/30/ket-thuc/ 200 [0.06, 127.0.0.1:55064][0m
+2025-11-25 04:06:09,389 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.06, 127.0.0.1:55064][0m
+2025-11-25 04:06:09,650 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:39 +07)" (scheduled at 2025-11-25 04:06:09.638850+07:00)
+2025-11-25 04:06:09,650 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:39 +07)" (scheduled at 2025-11-25 04:06:09.638850+07:00)
+2025-11-25 04:06:09,650 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:39 +07)" (scheduled at 2025-11-25 04:06:09.638850+07:00)
+2025-11-25 04:06:09,672 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:39 +07)" executed successfully
+2025-11-25 04:06:09,678 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:39 +07)" executed successfully
+2025-11-25 04:06:09,683 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:06:39 +07)" executed successfully
+2025-11-25 04:06:09,759 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:50062]
+2025-11-25 04:06:09,777 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:50062]
+2025-11-25 04:06:09,793 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:53218][0m
+2025-11-25 04:06:09,797 [INFO] [mHTTP GET /api/may/ 200 [0.05, 127.0.0.1:55064][0m
+2025-11-25 04:06:09,820 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:61634][0m
+2025-11-25 04:06:10,964 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:06:10,992 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:61634][0m
+2025-11-25 04:06:14,772 [INFO] [mHTTP GET /api/phien/33/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:06:19,455 [INFO] [mHTTP GET /api/phien/33/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:06:26,475 [INFO] [mHTTP GET /api/phien/34/ 200 [0.03, 127.0.0.1:61634][0m
+2025-11-25 04:06:28,779 [INFO] [mHTTP GET /api/phien/31/ 200 [0.04, 127.0.0.1:61634][0m
+2025-11-25 04:06:31,939 [INFO] [mHTTP POST /api/phien/31/ket-thuc/ 200 [0.05, 127.0.0.1:61634][0m
+2025-11-25 04:06:31,963 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:55064][0m
+2025-11-25 04:06:32,124 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:55064][0m
+2025-11-25 04:06:32,137 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:50062]
+2025-11-25 04:06:32,184 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:64202]
+2025-11-25 04:06:32,200 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:64202]
+2025-11-25 04:06:32,242 [INFO] [mHTTP GET /api/may/ 200 [0.06, 127.0.0.1:55064][0m
+2025-11-25 04:06:32,244 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.07, 127.0.0.1:61634][0m
+2025-11-25 04:06:32,255 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:53218][0m
+2025-11-25 04:06:32,362 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:53218][0m
+2025-11-25 04:06:32,388 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:53218][0m
+2025-11-25 04:06:35,719 [INFO] [mHTTP GET /pos/client/1/ 200 [0.02, 127.0.0.1:53218][0m
+2025-11-25 04:06:35,733 [INFO] WebSocket DISCONNECT /ws/client/1/ [127.0.0.1:50060]
+2025-11-25 04:06:35,787 [INFO] WebSocket HANDSHAKING /ws/client/1/ [127.0.0.1:55063]
+2025-11-25 04:06:35,795 [INFO] WebSocket CONNECT /ws/client/1/ [127.0.0.1:55063]
+2025-11-25 04:06:39,652 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:09 +07)" (scheduled at 2025-11-25 04:06:39.638850+07:00)
+2025-11-25 04:06:39,652 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:09 +07)" (scheduled at 2025-11-25 04:06:39.638850+07:00)
+2025-11-25 04:06:39,652 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:09 +07)" (scheduled at 2025-11-25 04:06:39.638850+07:00)
+2025-11-25 04:06:39,665 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:09 +07)" executed successfully
+2025-11-25 04:06:39,665 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:06:39,673 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:09 +07)" executed successfully
+2025-11-25 04:06:39,689 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:09 +07)" executed successfully
+2025-11-25 04:06:58,010 [INFO] [mHTTP GET /pos/customers/ 200 [0.01, 127.0.0.1:53218][0m
+2025-11-25 04:06:58,128 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:57661]
+2025-11-25 04:06:58,143 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:57661]
+2025-11-25 04:06:58,172 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.05, 127.0.0.1:53218][0m
+2025-11-25 04:06:58,181 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:61634][0m
+2025-11-25 04:06:58,332 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:64202]
+2025-11-25 04:06:58,360 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:06:58,384 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:07:07,587 [WARNING] Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-11-25 04:07:07,588 [WARNING] [33mHTTP GET /.well-known/appspecific/com.chrome.devtools.json 404 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:07:09,654 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:39 +07)" (scheduled at 2025-11-25 04:07:09.638850+07:00)
+2025-11-25 04:07:09,656 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:39 +07)" (scheduled at 2025-11-25 04:07:09.638850+07:00)
+2025-11-25 04:07:09,656 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:39 +07)" (scheduled at 2025-11-25 04:07:09.638850+07:00)
+2025-11-25 04:07:09,685 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:39 +07)" executed successfully
+2025-11-25 04:07:09,696 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:39 +07)" executed successfully
+2025-11-25 04:07:09,713 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:07:39 +07)" executed successfully
+2025-11-25 04:07:39,644 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:09 +07)" (scheduled at 2025-11-25 04:07:39.638850+07:00)
+2025-11-25 04:07:39,645 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:09 +07)" (scheduled at 2025-11-25 04:07:39.638850+07:00)
+2025-11-25 04:07:39,659 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:09 +07)" executed successfully
+2025-11-25 04:07:39,669 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:09 +07)" executed successfully
+2025-11-25 04:07:39,678 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:09 +07)" executed successfully
+2025-11-25 04:07:58,917 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:61634][0m
+2025-11-25 04:07:58,961 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:61634][0m
+2025-11-25 04:08:09,642 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:39 +07)" (scheduled at 2025-11-25 04:08:09.638850+07:00)
+2025-11-25 04:08:09,643 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:39 +07)" (scheduled at 2025-11-25 04:08:09.638850+07:00)
+2025-11-25 04:08:09,654 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:08:09,655 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:39 +07)" executed successfully
+2025-11-25 04:08:09,677 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:08:39 +07)" executed successfully
+2025-11-25 04:08:31,455 [INFO] [mHTTP PATCH /pos/api/khach-hang/8/ 200 [0.81, 127.0.0.1:61634][0m
+2025-11-25 04:08:38,517 [INFO] [mHTTP POST /pos/api/khach-hang/8/nap-tien/ 200 [0.06, 127.0.0.1:61634][0m
+2025-11-25 04:08:38,520 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:56118][0m
+2025-11-25 04:08:38,539 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:08:39,654 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:09 +07)" (scheduled at 2025-11-25 04:08:39.638850+07:00)
+2025-11-25 04:08:39,654 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:09 +07)" (scheduled at 2025-11-25 04:08:39.638850+07:00)
+2025-11-25 04:08:39,655 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:09 +07)" (scheduled at 2025-11-25 04:08:39.638850+07:00)
+2025-11-25 04:08:39,675 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:08:39,675 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:08:39,677 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:08:39,690 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:09 +07)" executed successfully
+2025-11-25 04:08:39,702 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:09 +07)" executed successfully
+2025-11-25 04:08:39,716 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:09 +07)" executed successfully
+2025-11-25 04:08:42,920 [INFO] [mHTTP POST /pos/api/khach-hang/8/nap-tien/ 200 [0.05, 127.0.0.1:61634][0m
+2025-11-25 04:08:42,926 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:56118][0m
+2025-11-25 04:08:42,941 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:08:58,884 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.03, 127.0.0.1:61634][0m
+2025-11-25 04:08:58,908 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:61634][0m
+2025-11-25 04:09:09,641 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:39 +07)" (scheduled at 2025-11-25 04:09:09.638850+07:00)
+2025-11-25 04:09:09,641 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:39 +07)" (scheduled at 2025-11-25 04:09:09.638850+07:00)
+2025-11-25 04:09:09,642 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:39 +07)" (scheduled at 2025-11-25 04:09:09.638850+07:00)
+2025-11-25 04:09:09,660 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:09:09,668 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:39 +07)" executed successfully
+2025-11-25 04:09:09,675 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:39 +07)" executed successfully
+2025-11-25 04:09:09,686 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:09:39 +07)" executed successfully
+2025-11-25 04:09:37,629 [INFO] E:\1_Projects\Python_NET\quanly\api_views.py changed, reloading.
+2025-11-25 04:09:37,638 [INFO] Scheduler has been shut down
+2025-11-25 04:09:39,643 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:09 +07)" (scheduled at 2025-11-25 04:09:39.638850+07:00)
+2025-11-25 04:09:39,643 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:09 +07)" (scheduled at 2025-11-25 04:09:39.638850+07:00)
+2025-11-25 04:09:39,704 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:09 +07)" executed successfully
+2025-11-25 04:09:39,716 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:09 +07)" executed successfully
+2025-11-25 04:09:42,591 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-11-25 04:09:42,622 [INFO] Added job "auto_shutdown_prepaid_sessions" to job store "default"
+2025-11-25 04:09:42,623 [INFO] Scheduler started
+2025-11-25 04:09:42,709 [INFO] Watching for file changes with StatReloader
+2025-11-25 04:09:43,045 [INFO] HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2025-11-25 04:09:43,046 [INFO] Configuring endpoint tcp:port=9000:interface=127.0.0.1
+2025-11-25 04:09:43,049 [INFO] Listening on TCP address 127.0.0.1:9000
+2025-11-25 04:09:51,956 [INFO] E:\1_Projects\Python_NET\quanly\api_urls.py changed, reloading.
+2025-11-25 04:09:51,958 [INFO] Scheduler has been shut down
+2025-11-25 04:09:55,421 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-11-25 04:09:55,449 [INFO] Added job "auto_shutdown_prepaid_sessions" to job store "default"
+2025-11-25 04:09:55,449 [INFO] Scheduler started
+2025-11-25 04:09:55,502 [INFO] Watching for file changes with StatReloader
+2025-11-25 04:09:55,951 [INFO] HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2025-11-25 04:09:55,953 [INFO] Configuring endpoint tcp:port=9000:interface=127.0.0.1
+2025-11-25 04:09:55,955 [INFO] Listening on TCP address 127.0.0.1:9000
+2025-11-25 04:09:58,939 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:51193][0m
+2025-11-25 04:09:58,993 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:10:25,423 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:55 +07)" (scheduled at 2025-11-25 04:10:25.421097+07:00)
+2025-11-25 04:10:25,445 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:55 +07)" executed successfully
+2025-11-25 04:10:55,433 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:25 +07)" (scheduled at 2025-11-25 04:10:55.421097+07:00)
+2025-11-25 04:10:55,433 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:25 +07)" (scheduled at 2025-11-25 04:10:55.421097+07:00)
+2025-11-25 04:10:55,433 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:10:55 +07)" (scheduled at 2025-11-25 04:10:55.421097+07:00)
+2025-11-25 04:10:55,467 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:25 +07)" executed successfully
+2025-11-25 04:10:55,483 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:25 +07)" executed successfully
+2025-11-25 04:10:55,496 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:25 +07)" executed successfully
+2025-11-25 04:10:58,898 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:10:58,924 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:11:10,778 [INFO] [mHTTP GET /pos/client/1/ 200 [0.07, 127.0.0.1:51193][0m
+2025-11-25 04:11:11,191 [INFO] WebSocket HANDSHAKING /ws/client/1/ [127.0.0.1:54699]
+2025-11-25 04:11:11,341 [INFO] WebSocket CONNECT /ws/client/1/ [127.0.0.1:54699]
+2025-11-25 04:11:16,646 [INFO] [mHTTP POST /pos/api/client/1/login/ 200 [0.92, 127.0.0.1:51193][0m
+2025-11-25 04:11:16,665 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:11:18,210 [WARNING] Not Found: /favicon.ico
+2025-11-25 04:11:18,212 [WARNING] [33mHTTP GET /favicon.ico 404 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:11:23,761 [INFO] [mHTTP POST /pos/api/client/1/logout/ 200 [0.08, 127.0.0.1:49666][0m
+2025-11-25 04:11:25,436 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:55 +07)" (scheduled at 2025-11-25 04:11:25.421097+07:00)
+2025-11-25 04:11:25,436 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:55 +07)" (scheduled at 2025-11-25 04:11:25.421097+07:00)
+2025-11-25 04:11:25,459 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:55 +07)" executed successfully
+2025-11-25 04:11:25,470 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:55 +07)" executed successfully
+2025-11-25 04:11:25,475 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:11:55 +07)" executed successfully
+2025-11-25 04:11:31,243 [INFO] [mHTTP POST /pos/api/client/1/login/ 200 [0.87, 127.0.0.1:49666][0m
+2025-11-25 04:11:31,253 [INFO] [mHTTP GET /api/menu/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:11:47,802 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:11:47,969 [INFO] [36mHTTP GET /media/menu_images/%E1%BA%A2nh_ch%E1%BB%A5p_m%C3%A0n_h%C3%ACnh_2025-11-25_021600.png 304 [0.01, 127.0.0.1:51193][0m
+2025-11-25 04:11:50,463 [INFO] [mHTTP POST /api/order/tao-moi/ 201 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:11:54,919 [INFO] [mHTTP GET /pos/customers/ 200 [0.06, 127.0.0.1:51193][0m
+2025-11-25 04:11:55,310 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:53877]
+2025-11-25 04:11:55,346 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:53877]
+2025-11-25 04:11:55,348 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:11:55,371 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:49666][0m
+2025-11-25 04:11:55,437 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:25 +07)" (scheduled at 2025-11-25 04:11:55.421097+07:00)
+2025-11-25 04:11:55,437 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:25 +07)" (scheduled at 2025-11-25 04:11:55.421097+07:00)
+2025-11-25 04:11:55,439 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:25 +07)" (scheduled at 2025-11-25 04:11:55.421097+07:00)
+2025-11-25 04:11:55,538 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:25 +07)" executed successfully
+2025-11-25 04:11:55,544 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:25 +07)" executed successfully
+2025-11-25 04:11:55,550 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:25 +07)" executed successfully
+2025-11-25 04:11:55,695 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:11:55,724 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:49666][0m
+2025-11-25 04:11:55,746 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:11:57,166 [INFO] [mHTTP GET /pos/reports/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:11:57,249 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:63918]
+2025-11-25 04:11:57,253 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:53877]
+2025-11-25 04:11:57,274 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:63918]
+2025-11-25 04:11:57,279 [INFO] [mHTTP GET /pos/api/bao-cao/lich-su-ca/? 200 [0.04, 127.0.0.1:49666][0m
+2025-11-25 04:11:57,307 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.06, 127.0.0.1:51193][0m
+2025-11-25 04:11:57,442 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:11:57,463 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:11:58,959 [INFO] [mHTTP GET /pos/retail/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:11:59,015 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:55724]
+2025-11-25 04:11:59,029 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:55724]
+2025-11-25 04:11:59,036 [INFO] [mHTTP GET /pos/api/menu/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:11:59,057 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:49666][0m
+2025-11-25 04:11:59,183 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:63918]
+2025-11-25 04:11:59,214 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:11:59,242 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:12:00,587 [INFO] [mHTTP GET /pos/inventory/ 200 [0.01, 127.0.0.1:49666][0m
+2025-11-25 04:12:00,641 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:50421]
+2025-11-25 04:12:00,660 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:50421]
+2025-11-25 04:12:00,681 [INFO] [mHTTP GET /pos/api/kho/nguyen-lieu/ 200 [0.05, 127.0.0.1:49666][0m
+2025-11-25 04:12:00,687 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:12:00,805 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:55724]
+2025-11-25 04:12:00,833 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:12:00,861 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:12:04,971 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.01, 127.0.0.1:51193][0m
+2025-11-25 04:12:05,027 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:49224]
+2025-11-25 04:12:05,032 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:50421]
+2025-11-25 04:12:05,051 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:49224]
+2025-11-25 04:12:05,087 [INFO] [mHTTP GET /api/may/ 200 [0.07, 127.0.0.1:51193][0m
+2025-11-25 04:12:05,088 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.07, 127.0.0.1:49666][0m
+2025-11-25 04:12:05,096 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:55590][0m
+2025-11-25 04:12:05,220 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:12:05,247 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:12:09,705 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:12:13,651 [WARNING] Not Found: /api/order/tao-moi/
+2025-11-25 04:12:13,652 [WARNING] [33mHTTP POST /api/order/tao-moi/ 404 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:12:17,105 [INFO] [mHTTP GET /pos/client/1/ 200 [0.01, 127.0.0.1:55590][0m
+2025-11-25 04:12:17,117 [INFO] WebSocket DISCONNECT /ws/client/1/ [127.0.0.1:54699]
+2025-11-25 04:12:17,168 [INFO] WebSocket HANDSHAKING /ws/client/1/ [127.0.0.1:53683]
+2025-11-25 04:12:17,177 [INFO] WebSocket CONNECT /ws/client/1/ [127.0.0.1:53683]
+2025-11-25 04:12:18,524 [INFO] WebSocket DISCONNECT /ws/client/1/ [127.0.0.1:53683]
+2025-11-25 04:12:20,074 [INFO] [mHTTP GET /api/menu/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:12:22,377 [WARNING] Not Found: /api/order/tao-moi/
+2025-11-25 04:12:22,378 [WARNING] [33mHTTP POST /api/order/tao-moi/ 404 [0.04, 127.0.0.1:55590][0m
+2025-11-25 04:12:25,438 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:55 +07)" (scheduled at 2025-11-25 04:12:25.421097+07:00)
+2025-11-25 04:12:25,440 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:55 +07)" (scheduled at 2025-11-25 04:12:25.421097+07:00)
+2025-11-25 04:12:25,440 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:55 +07)" (scheduled at 2025-11-25 04:12:25.421097+07:00)
+2025-11-25 04:12:25,451 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:12:25,456 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:55 +07)" executed successfully
+2025-11-25 04:12:25,480 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:55 +07)" executed successfully
+2025-11-25 04:12:25,487 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:12:55 +07)" executed successfully
+2025-11-25 04:12:29,285 [WARNING] Not Found: /api/order/tao-moi/
+2025-11-25 04:12:29,286 [WARNING] [33mHTTP POST /api/order/tao-moi/ 404 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:12:31,967 [WARNING] Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-11-25 04:12:31,970 [WARNING] [33mHTTP GET /.well-known/appspecific/com.chrome.devtools.json 404 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:12:35,747 [INFO] [mHTTP GET /api/may/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:12:35,752 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:12:37,048 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:12:37,070 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:49224]
+2025-11-25 04:12:37,127 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:59250]
+2025-11-25 04:12:37,159 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:59250]
+2025-11-25 04:12:37,175 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:55590][0m
+2025-11-25 04:12:37,189 [INFO] [mHTTP GET /api/may/ 200 [0.07, 127.0.0.1:51193][0m
+2025-11-25 04:12:37,205 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.08, 127.0.0.1:49666][0m
+2025-11-25 04:12:37,355 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:12:37,384 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:49666][0m
+2025-11-25 04:12:44,999 [INFO] [mHTTP GET /pos/customers/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:12:45,055 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:54709]
+2025-11-25 04:12:45,060 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:59250]
+2025-11-25 04:12:45,071 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:54709]
+2025-11-25 04:12:45,078 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.03, 127.0.0.1:49666][0m
+2025-11-25 04:12:45,100 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:12:45,258 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:12:45,280 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:12:51,052 [INFO] [mHTTP POST /pos/api/khach-hang/6/nap-tien/ 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:12:51,055 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:12:51,070 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.01, 127.0.0.1:51193][0m
+2025-11-25 04:12:53,475 [INFO] [mHTTP GET /pos/customers/ 200 [0.01, 127.0.0.1:51193][0m
+2025-11-25 04:12:53,497 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:54709]
+2025-11-25 04:12:53,543 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:49307]
+2025-11-25 04:12:53,565 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:49307]
+2025-11-25 04:12:53,578 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:12:53,588 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:49666][0m
+2025-11-25 04:12:53,729 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:12:53,755 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:12:55,426 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:25 +07)" (scheduled at 2025-11-25 04:12:55.421097+07:00)
+2025-11-25 04:12:55,426 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:25 +07)" (scheduled at 2025-11-25 04:12:55.421097+07:00)
+2025-11-25 04:12:55,428 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:25 +07)" (scheduled at 2025-11-25 04:12:55.421097+07:00)
+2025-11-25 04:12:55,454 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:12:55,454 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:25 +07)" executed successfully
+2025-11-25 04:12:55,472 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:25 +07)" executed successfully
+2025-11-25 04:12:55,478 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:25 +07)" executed successfully
+2025-11-25 04:13:02,848 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:49666][0m
+2025-11-25 04:13:02,957 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:56995]
+2025-11-25 04:13:02,968 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:49307]
+2025-11-25 04:13:02,982 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:56995]
+2025-11-25 04:13:03,031 [INFO] [mHTTP GET /api/may/ 200 [0.09, 127.0.0.1:49666][0m
+2025-11-25 04:13:03,034 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.09, 127.0.0.1:51193][0m
+2025-11-25 04:13:03,036 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.08, 127.0.0.1:55590][0m
+2025-11-25 04:13:03,209 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:13:03,232 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:13:15,567 [INFO] [32mHTTP GET /pos/client/1 301 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:13:15,591 [INFO] [mHTTP GET /pos/client/1/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:13:15,987 [INFO] WebSocket HANDSHAKING /ws/client/1/ [127.0.0.1:58712]
+2025-11-25 04:13:15,995 [INFO] WebSocket CONNECT /ws/client/1/ [127.0.0.1:58712]
+2025-11-25 04:13:21,766 [INFO] [mHTTP GET /pos/client/2/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:13:21,821 [INFO] WebSocket HANDSHAKING /ws/client/2/ [127.0.0.1:56848]
+2025-11-25 04:13:21,830 [INFO] WebSocket CONNECT /ws/client/2/ [127.0.0.1:56848]
+2025-11-25 04:13:22,017 [INFO] WebSocket DISCONNECT /ws/client/1/ [127.0.0.1:58712]
+2025-11-25 04:13:23,967 [INFO] [mHTTP GET /api/menu/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:13:25,431 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:55 +07)" (scheduled at 2025-11-25 04:13:25.421097+07:00)
+2025-11-25 04:13:25,432 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:55 +07)" (scheduled at 2025-11-25 04:13:25.421097+07:00)
+2025-11-25 04:13:25,450 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:13:25,452 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:55 +07)" executed successfully
+2025-11-25 04:13:25,460 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:13:55 +07)" executed successfully
+2025-11-25 04:13:26,359 [INFO] [mHTTP POST /api/order/tao-moi/ 201 [0.04, 127.0.0.1:55590][0m
+2025-11-25 04:13:26,382 [WARNING] Not Found: /favicon.ico
+2025-11-25 04:13:26,387 [WARNING] [33mHTTP GET /favicon.ico 404 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:13:26,403 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:13:32,977 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:13:32,979 [INFO] [mHTTP GET /api/may/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:13:55,428 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:25 +07)" (scheduled at 2025-11-25 04:13:55.421097+07:00)
+2025-11-25 04:13:55,429 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:25 +07)" (scheduled at 2025-11-25 04:13:55.421097+07:00)
+2025-11-25 04:13:55,430 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:25 +07)" (scheduled at 2025-11-25 04:13:55.421097+07:00)
+2025-11-25 04:13:55,445 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:13:55,447 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:25 +07)" executed successfully
+2025-11-25 04:13:55,453 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:25 +07)" executed successfully
+2025-11-25 04:13:55,460 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:25 +07)" executed successfully
+2025-11-25 04:14:02,247 [INFO] [mHTTP GET /pos/inventory/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:14:02,357 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:59329]
+2025-11-25 04:14:02,379 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:59329]
+2025-11-25 04:14:02,398 [INFO] [mHTTP GET /pos/api/kho/nguyen-lieu/ 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:14:02,411 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:55590][0m
+2025-11-25 04:14:02,559 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:56995]
+2025-11-25 04:14:02,594 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:02,628 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:03,656 [INFO] [mHTTP GET /pos/ 200 [0.11, 127.0.0.1:55590][0m
+2025-11-25 04:14:03,737 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:63817]
+2025-11-25 04:14:03,740 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:59329]
+2025-11-25 04:14:03,750 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:63817]
+2025-11-25 04:14:03,769 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:03,950 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:03,986 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:05,194 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:14:05,252 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:63186]
+2025-11-25 04:14:05,279 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:63186]
+2025-11-25 04:14:05,295 [INFO] [mHTTP GET /api/may/ 200 [0.05, 127.0.0.1:55590][0m
+2025-11-25 04:14:05,301 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:14:05,308 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:63605][0m
+2025-11-25 04:14:05,428 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:63817]
+2025-11-25 04:14:05,463 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:05,494 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:06,210 [INFO] [mHTTP GET /pos/ 200 [0.06, 127.0.0.1:63605][0m
+2025-11-25 04:14:06,292 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:61564]
+2025-11-25 04:14:06,319 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:61564]
+2025-11-25 04:14:06,368 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:63605][0m
+2025-11-25 04:14:06,531 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:63186]
+2025-11-25 04:14:06,566 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:06,603 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:11,523 [INFO] [mHTTP GET /pos/retail/ 200 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:11,597 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:63815]
+2025-11-25 04:14:11,615 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:63815]
+2025-11-25 04:14:11,633 [INFO] [mHTTP GET /pos/api/menu/ 200 [0.04, 127.0.0.1:63605][0m
+2025-11-25 04:14:11,651 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:14:11,772 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:61564]
+2025-11-25 04:14:11,803 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:14:11,837 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:14:12,961 [INFO] [mHTTP GET /pos/customers/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:14:13,034 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:61342]
+2025-11-25 04:14:13,049 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:61342]
+2025-11-25 04:14:13,055 [INFO] [mHTTP GET /pos/api/khach-hang/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:14:13,086 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:63605][0m
+2025-11-25 04:14:13,207 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:63815]
+2025-11-25 04:14:13,239 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:13,272 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:14,871 [INFO] [mHTTP GET /pos/retail/ 200 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:14,930 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:62656]
+2025-11-25 04:14:14,945 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:62656]
+2025-11-25 04:14:14,954 [INFO] [mHTTP GET /pos/api/menu/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:14,975 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:14:15,097 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:61342]
+2025-11-25 04:14:15,133 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:14:15,166 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:14:17,237 [INFO] [mHTTP GET /pos/reports/ 200 [0.01, 127.0.0.1:51193][0m
+2025-11-25 04:14:17,296 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:60768]
+2025-11-25 04:14:17,313 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:60768]
+2025-11-25 04:14:17,341 [INFO] [mHTTP GET /pos/api/bao-cao/lich-su-ca/? 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:14:17,362 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.07, 127.0.0.1:63605][0m
+2025-11-25 04:14:17,521 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:62656]
+2025-11-25 04:14:17,566 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:17,598 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:19,254 [INFO] [mHTTP GET /pos/inventory/ 200 [0.01, 127.0.0.1:63605][0m
+2025-11-25 04:14:19,311 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:53302]
+2025-11-25 04:14:19,328 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:53302]
+2025-11-25 04:14:19,353 [INFO] [mHTTP GET /pos/api/kho/nguyen-lieu/ 200 [0.05, 127.0.0.1:63605][0m
+2025-11-25 04:14:19,364 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.05, 127.0.0.1:51193][0m
+2025-11-25 04:14:19,503 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:60768]
+2025-11-25 04:14:19,539 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:14:19,570 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:51193][0m
+2025-11-25 04:14:20,376 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.02, 127.0.0.1:51193][0m
+2025-11-25 04:14:20,449 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:51589]
+2025-11-25 04:14:20,464 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:51589]
+2025-11-25 04:14:20,507 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.06, 127.0.0.1:63605][0m
+2025-11-25 04:14:20,509 [INFO] [mHTTP GET /api/may/ 200 [0.07, 127.0.0.1:51193][0m
+2025-11-25 04:14:20,527 [INFO] [mHTTP GET /pos/api/ca/hien-tai/ 200 [0.08, 127.0.0.1:55590][0m
+2025-11-25 04:14:20,661 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:53302]
+2025-11-25 04:14:20,701 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:20,741 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:55590][0m
+2025-11-25 04:14:25,436 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:55 +07)" (scheduled at 2025-11-25 04:14:25.421097+07:00)
+2025-11-25 04:14:25,437 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:55 +07)" (scheduled at 2025-11-25 04:14:25.421097+07:00)
+2025-11-25 04:14:25,438 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:55 +07)" (scheduled at 2025-11-25 04:14:25.421097+07:00)
+2025-11-25 04:14:25,458 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:55 +07)" executed successfully
+2025-11-25 04:14:25,465 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:55 +07)" executed successfully
+2025-11-25 04:14:25,472 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:14:55 +07)" executed successfully
+2025-11-25 04:14:28,775 [INFO] [mHTTP POST /api/ca/ket-thuc/ 200 [0.04, 127.0.0.1:55590][0m
+2025-11-25 04:14:29,066 [ERROR] Exception inside application: No handler for message type new_notification_signal
+Traceback (most recent call last):
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\django\contrib\staticfiles\handlers.py", line 101, in __call__
+    return await self.application(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\routing.py", line 48, in __call__
+    return await application(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\sessions.py", line 44, in __call__
+    return await self.inner(dict(scope, cookies=cookies), receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\sessions.py", line 261, in __call__
+    return await self.inner(wrapper.scope, receive, wrapper.send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\auth.py", line 185, in __call__
+    return await super().__call__(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\middleware.py", line 24, in __call__
+    return await self.inner(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\routing.py", line 118, in __call__
+    return await application(
+           ^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+    )
+    ^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\consumer.py", line 95, in app
+    return await consumer(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\consumer.py", line 58, in __call__
+    await await_many_dispatch(
+        [receive, self.channel_receive], self.dispatch
+    )
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\utils.py", line 50, in await_many_dispatch
+    await dispatch(result)
+  File "E:\1_Projects\Python_NET\venv\Lib\site-packages\channels\consumer.py", line 76, in dispatch
+    raise ValueError("No handler for message type %s" % message["type"])
+ValueError: No handler for message type new_notification_signal
+2025-11-25 04:14:29,074 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:51589]
+2025-11-25 04:14:29,886 [INFO] [mHTTP GET /pos/machine-map/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:30,023 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:55676]
+2025-11-25 04:14:30,037 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:55676]
+2025-11-25 04:14:30,087 [INFO] [mHTTP GET /api/may/ 200 [0.07, 127.0.0.1:55590][0m
+2025-11-25 04:14:30,091 [INFO] [mHTTP GET /api/khach-hang/ 200 [0.07, 127.0.0.1:63605][0m
+2025-11-25 04:14:30,096 [WARNING] Not Found: /pos/api/ca/hien-tai/
+2025-11-25 04:14:30,099 [WARNING] [33mHTTP GET /pos/api/ca/hien-tai/ 404 [0.07, 127.0.0.1:51193][0m
+2025-11-25 04:14:30,275 [INFO] [mHTTP GET /pos/api/loai-ca/ 200 [0.04, 127.0.0.1:51193][0m
+2025-11-25 04:14:30,279 [INFO] [mHTTP GET /pos/api/order/debt-list/ 200 [0.04, 127.0.0.1:63605][0m
+2025-11-25 04:14:34,712 [INFO] [mHTTP GET /pos/ 200 [0.05, 127.0.0.1:63605][0m
+2025-11-25 04:14:35,244 [WARNING] Not Found: /pos/api/ca/hien-tai/
+2025-11-25 04:14:35,245 [WARNING] [33mHTTP GET /pos/api/ca/hien-tai/ 404 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:35,845 [INFO] [mHTTP GET /pos/api/loai-ca/ 200 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:36,794 [INFO] [mHTTP GET /accounts/login/?next=/pos/%3Fnext%3D/dashboard/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:37,053 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:55676]
+2025-11-25 04:14:38,584 [INFO] [32mHTTP GET /accounts/logout/?next=/accounts/login/ 302 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:38,602 [INFO] [mHTTP GET /accounts/login/ 200 [0.01, 127.0.0.1:63605][0m
+2025-11-25 04:14:43,197 [INFO] [32mHTTP POST /accounts/login/ 302 [0.93, 127.0.0.1:63605][0m
+2025-11-25 04:14:43,259 [INFO] [mHTTP GET /dashboard/ 200 [0.06, 127.0.0.1:63605][0m
+2025-11-25 04:14:43,320 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:54708]
+2025-11-25 04:14:43,334 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:54708]
+2025-11-25 04:14:43,354 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:46,402 [INFO] [mHTTP GET /dashboard/reports/ 200 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:46,450 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:54708]
+2025-11-25 04:14:46,514 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:57014]
+2025-11-25 04:14:46,532 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:57014]
+2025-11-25 04:14:46,614 [INFO] [mHTTP GET /api/dashboard/reports/shifts/?start_date=2025-11-19&end_date=2025-11-25 200 [0.10, 127.0.0.1:51193][0m
+2025-11-25 04:14:46,621 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.10, 127.0.0.1:64518][0m
+2025-11-25 04:14:46,622 [INFO] [mHTTP GET /api/dashboard/reports/peak-hours/?start_date=2025-11-19&end_date=2025-11-25 200 [0.10, 127.0.0.1:56231][0m
+2025-11-25 04:14:46,625 [INFO] [mHTTP GET /api/dashboard/reports/product-performance/?start_date=2025-11-19&end_date=2025-11-25 200 [0.11, 127.0.0.1:55590][0m
+2025-11-25 04:14:46,628 [INFO] [mHTTP GET /api/dashboard/reports/summary/?start_date=2025-11-19&end_date=2025-11-25 200 [0.11, 127.0.0.1:63605][0m
+2025-11-25 04:14:50,126 [INFO] [mHTTP GET /dashboard/menu/ 200 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:14:50,178 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:61004]
+2025-11-25 04:14:50,194 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:61004]
+2025-11-25 04:14:50,248 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.07, 127.0.0.1:64518][0m
+2025-11-25 04:14:50,249 [INFO] [mHTTP GET /pos/api/kho/nguyen-lieu/ 200 [0.07, 127.0.0.1:63605][0m
+2025-11-25 04:14:50,253 [INFO] [mHTTP GET /api/dashboard/menu/items/ 200 [0.07, 127.0.0.1:55590][0m
+2025-11-25 04:14:50,254 [INFO] [mHTTP GET /api/dashboard/menu/categories/ 200 [0.08, 127.0.0.1:56231][0m
+2025-11-25 04:14:50,335 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:57014]
+2025-11-25 04:14:52,622 [INFO] [mHTTP GET /dashboard/inventory/ 200 [0.03, 127.0.0.1:56231][0m
+2025-11-25 04:14:52,735 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:56322]
+2025-11-25 04:14:52,757 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:56322]
+2025-11-25 04:14:52,798 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.06, 127.0.0.1:64518][0m
+2025-11-25 04:14:52,800 [INFO] [mHTTP GET /api/dashboard/inventory/items/ 200 [0.07, 127.0.0.1:56231][0m
+2025-11-25 04:14:52,802 [INFO] [mHTTP GET /api/dashboard/users/ 200 [0.07, 127.0.0.1:63605][0m
+2025-11-25 04:14:52,802 [INFO] [mHTTP GET /api/dashboard/kiem-ke/ 200 [0.07, 127.0.0.1:55590][0m
+2025-11-25 04:14:52,902 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:61004]
+2025-11-25 04:14:53,415 [INFO] [mHTTP GET /dashboard/machines/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:14:53,466 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:61193]
+2025-11-25 04:14:53,477 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:61193]
+2025-11-25 04:14:53,513 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.05, 127.0.0.1:56231][0m
+2025-11-25 04:14:53,515 [INFO] [mHTTP GET /api/dashboard/machines/ 200 [0.05, 127.0.0.1:55590][0m
+2025-11-25 04:14:53,517 [INFO] [mHTTP GET /api/dashboard/machines/types/ 200 [0.05, 127.0.0.1:63605][0m
+2025-11-25 04:14:53,629 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:56322]
+2025-11-25 04:14:54,335 [INFO] [mHTTP GET /dashboard/promotions/ 200 [0.03, 127.0.0.1:63605][0m
+2025-11-25 04:14:54,412 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:60032]
+2025-11-25 04:14:54,424 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:60032]
+2025-11-25 04:14:54,452 [INFO] [mHTTP GET /api/dashboard/promotions/ 200 [0.04, 127.0.0.1:63605][0m
+2025-11-25 04:14:54,454 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.04, 127.0.0.1:55590][0m
+2025-11-25 04:14:54,558 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:61193]
+2025-11-25 04:14:55,427 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:15:25 +07)" (scheduled at 2025-11-25 04:14:55.421097+07:00)
+2025-11-25 04:14:55,444 [WARNING] Job 'auto_shutdown_sessions' no longer exists! Skipping logging of job execution...
+2025-11-25 04:14:55,451 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:15:25 +07)" executed successfully
+2025-11-25 04:14:55,459 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:15:25 +07)" executed successfully
+2025-11-25 04:14:55,470 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 04:15:25 +07)" executed successfully
+2025-11-25 04:14:56,657 [INFO] [mHTTP GET /dashboard/users/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:14:56,707 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:53125]
+2025-11-25 04:14:56,715 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:60032]
+2025-11-25 04:14:56,719 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:53125]
+2025-11-25 04:14:56,741 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.03, 127.0.0.1:55590][0m
+2025-11-25 04:14:57,245 [INFO] [mHTTP GET /dashboard/customers/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:14:57,295 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:50564]
+2025-11-25 04:14:57,316 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:50564]
+2025-11-25 04:14:57,350 [INFO] [mHTTP GET /api/dashboard/reports/customers/ 200 [0.05, 127.0.0.1:63605][0m
+2025-11-25 04:14:57,353 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.06, 127.0.0.1:55590][0m
+2025-11-25 04:14:57,452 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:53125]
+2025-11-25 04:14:58,803 [INFO] [mHTTP GET /dashboard/customers/ 200 [0.02, 127.0.0.1:55590][0m
+2025-11-25 04:14:58,813 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:50564]
+2025-11-25 04:14:58,854 [INFO] WebSocket HANDSHAKING /ws/dashboard/summary/ [127.0.0.1:56101]
+2025-11-25 04:14:58,866 [INFO] WebSocket CONNECT /ws/dashboard/summary/ [127.0.0.1:56101]
+2025-11-25 04:14:58,898 [INFO] [mHTTP GET /api/dashboard/reports/customers/ 200 [0.04, 127.0.0.1:55590][0m
+2025-11-25 04:14:58,899 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.04, 127.0.0.1:63605][0m
+2025-11-25 04:15:01,263 [INFO] [mHTTP GET /api/dashboard/notifications/ 200 [0.02, 127.0.0.1:63605][0m
+2025-11-25 04:15:03,236 [INFO] WebSocket DISCONNECT /ws/client/2/ [127.0.0.1:56848]
+2025-11-25 04:15:03,240 [INFO] WebSocket DISCONNECT /ws/dashboard/summary/ [127.0.0.1:56101]
