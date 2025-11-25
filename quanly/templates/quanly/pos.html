@@ -5,389 +5,105 @@
 {% block title %}Tổng quan Máy - Quán Net Pro{% endblock %}
 
 {% block extra_css %}
-<style>
-    .pos-dashboard {
-        max-width: 1600px;
-        margin: 0 auto;
-        padding: 20px 32px 32px;
-    }
-
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-        margin-bottom: 24px;
-    }
-
-    .stat-card {
-        background: linear-gradient(135deg, #151829 0%, #1f2435 100%);
-        border-radius: 18px;
-        padding: 20px 22px;
-        position: relative;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .stat-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .stat-card::before {
-        content: "";
-        position: absolute;
-        right: -40px;
-        top: -40px;
-        width: 140px;
-        height: 140px;
-        background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 65%);
-        opacity: 0.9;
-    }
-
-    .stat-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-        font-size: 14px;
-        color: #a5b4fc;
-        z-index: 1;
-        position: relative;
-    }
-
-    .stat-icon {
-        font-size: 18px;
-    }
-
-    .stat-value {
-        position: relative;
-        z-index: 1;
-        font-size: 34px;
-        font-weight: 700;
-        margin-bottom: 4px;
-        background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
-        -webkit-background-clip: text;
-        background-clip: text;    
-        color: transparent;
-    }
-
-    .stat-sub {
-        position: relative;
-        z-index: 1;
-        font-size: 13px;
-        color: #94a3b8;
-    }
-
-    .stat-highlight {
-        color: #22d3ee;
-        font-weight: 500;
-    }
-
-    .charts-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr);
-        gap: 20px;
-        margin-bottom: 24px;
-    }
-
-    .chart-card,
-    .table-card {
-        background: linear-gradient(135deg, #151829 0%, #1f2435 100%);
-        border-radius: 18px;
-        padding: 20px 22px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .chart-header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 18px;
-        font-size: 16px;
-        font-weight: 600;
-        color: #e5e7eb;
-    }
-
-    .chart-header span:first-child {
-        font-size: 18px;
-    }
-
-    .bar-chart {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        min-height: 260px;
-        gap: 12px;
-        padding: 10px 4px 4px;
-    }
-
-    .bar-item {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .bar {
-        width: 100%;
-        max-width: 70px;
-        background: linear-gradient(180deg, #22d3ee 0%, #6366f1 45%, #a855f7 100%);
-        border-radius: 12px 12px 4px 4px;
-        transition: transform 0.25s ease, filter 0.25s ease;
-    }
-
-    .bar:hover {
-        transform: translateY(-4px);
-        filter: brightness(1.2);
-    }
-
-    .bar-label {
-        font-size: 12px;
-        color: #9ca3af;
-    }
-
-    .bar-value {
-        font-size: 12px;
-        color: #e5e7eb;
-    }
-
-    .donut-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-    }
-
-    .donut-chart {
-        position: relative;
-        width: 210px;
-        height: 210px;
-    }
-
-    .donut-chart svg {
-        transform: rotate(-90deg);
-    }
-
-    .donut-center {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .donut-value {
-        font-size: 40px;
-        font-weight: 700;
-        background: linear-gradient(135deg, #22c55e 0%, #22d3ee 100%);
-        -webkit-background-clip: text;
-        background-clip: text;    
-        color: transparent;
-    }
-
-    .donut-label {
-        font-size: 12px;
-        color: #9ca3af;
-    }
-
-    .donut-legend {
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .legend-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 6px 0;
-        font-size: 13px;
-        color: #e5e7eb;
-    }
-
-    .legend-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .legend-dot {
-        width: 11px;
-        height: 11px;
-        border-radius: 999px;
-    }
-
-    .legend-dot.active {
-        background: #22c55e;
-        box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
-        animation: pulseDot 1.6s ease-in-out infinite;
-    }
-
-    .legend-dot.idle {
-        background: #4b5563;
-    }
-
-    .legend-value {
-        font-weight: 600;
-        color: #22d3ee;
-    }
-
-    @keyframes pulseDot {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.12); }
-    }
-
-    .table-header {
-        margin-bottom: 16px;
-        font-size: 16px;
-        font-weight: 600;
-        color: #e5e7eb;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .table-container {
-        overflow-x: auto;
-    }
-
-    table.pos-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 14px;
-    }
-
-    table.pos-table thead th {
-        padding: 10px 8px;
-        text-align: left;
-        color: #a5b4fc;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-        font-weight: 600;
-    }
-
-    table.pos-table tbody td {
-        padding: 10px 8px;
-        border-bottom: 1px solid rgba(31, 41, 55, 0.8);
-        color: #e5e7eb;
-        vertical-align: middle;
-    }
-
-    table.pos-table tbody tr:hover {
-        background: rgba(15, 23, 42, 0.85);
-    }
-
-    .status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 12px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        border: 1px solid transparent;
-    }
-
-    .status-online {
-        background: rgba(34, 197, 94, 0.15);
-        border-color: rgba(34, 197, 94, 0.9);
-        color: #bbf7d0;
-        box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
-    }
-
-    .status-offline {
-        background: rgba(55, 65, 81, 0.6);
-        border-color: rgba(75, 85, 99, 0.9);
-        color: #e5e7eb;
-    }
-
-    @media (max-width: 1024px) {
-        .pos-dashboard {
-            padding: 16px;
-        }
-        .charts-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .stats-grid {
-            grid-template-columns: 1fr;
-        }
-        .pos-dashboard {
-            padding: 12px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/pos.css' %}">
 {% endblock %}
 
 {% block content %}
+
+<video autoplay muted loop id="bg-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
 <div class="pos-dashboard">
 
     <!-- HÀNG 1: THẺ THỐNG KÊ -->
-    <div class="stats-grid">
-        <!-- Máy đang sử dụng -->
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-icon">⚡</span>
-                <span>Máy Đang Sử Dụng</span>
-            </div>
-            <div class="stat-value">
-                {{ using_machines }}/{{ total_machines }}
-            </div>
-            <div class="stat-sub">
-                Tỷ lệ: <span class="stat-highlight">
-                    {{ occupancy_rate|floatformat:1 }}%
-                </span>
-            </div>
+     
+<div class="stats-grid">
+    <!-- Doanh thu hôm nay -->
+    <div class="stat-card
+        {% if today_revenue > 0 %}
+            neon-yellow
+        {% else %}
+            neon-purple
+        {% endif %}
+    ">
+        <div class="stat-header">
+            <span class="stat-icon">💰</span>
+            <span>Doanh Thu Hôm Nay</span>
         </div>
-
-        <!-- Doanh thu hôm nay -->
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-icon">💰</span>
-                <span>Doanh Thu Hôm Nay</span>
-            </div>
-            <div class="stat-value">
-                {{ today_total_revenue|floatformat:0 }} ₫
-            </div>
-            <div class="stat-sub">
-                <span class="stat-highlight">VND</span>
-            </div>
+        <div class="stat-value">
+            {{ today_revenue|floatformat:0 }} ₫
         </div>
-
-        <!-- Khách hàng online -->
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-icon">🎮</span>
-                <span>Khách Hàng Online</span>
-            </div>
-            <div class="stat-value">
-                {{ online_customers_count }}
-            </div>
-            <div class="stat-sub">
-                Số người đang chơi
-            </div>
-        </div>
-
-        <!-- Tỷ lệ lấp đầy -->
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-icon">📊</span>
-                <span>Tỷ Lệ Lấp Đầy</span>
-            </div>
-            <div class="stat-value">
-                {{ occupancy_rate|floatformat:1 }}%
-            </div>
-            <div class="stat-sub">
-                Trống: <span class="stat-highlight">
-                    {{ empty_machines }}/{{ total_machines }}
-                </span>
-            </div>
+        <div class="stat-sub">
+            <span class="stat-highlight">VND</span>
         </div>
     </div>
+    <!-- Máy đang sử dụng -->
+    <div class="stat-card
+        {% if active_machines > 0 %}
+            neon-blue
+        {% else %}
+            neon-purple
+        {% endif %}
+    ">
+        <div class="stat-header">
+            <span class="stat-icon">⚡</span>
+            <span>Máy Đang Sử Dụng</span>
+        </div>
+        <div class="stat-value">
+            {{ active_machines }}/{{ total_machines }}
+        </div>
+        <div class="stat-sub">
+            Tỷ lệ: <span class="stat-highlight">
+                {{ usage_rate|floatformat:1 }}%
+            </span>
+        </div>
+    </div>
+
+    
+
+    <!-- Khách hàng online -->
+    <div class="stat-card
+        {% if online_customers_count > 0 %}
+            neon-green
+        {% else %}
+            neon-green
+        {% endif %}
+    ">
+        <div class="stat-header">
+            <span class="stat-icon">🎮</span>
+            <span>Khách Hàng Online</span>
+        </div>
+        <div class="stat-value">
+            {{ online_customers_count }}
+        </div>
+        <div class="stat-sub">
+            Số người đang chơi
+        </div>
+    </div>
+
+    <!-- Tỷ lệ lấp đầy -->
+    <div class="stat-card
+        {% if usage_rate > 80 %}
+            neon-red
+        {% else %}
+            neon-purple
+        {% endif %}
+    ">
+        <div class="stat-header">
+            <span class="stat-icon">📊</span>
+            <span>Tỷ Lệ Lấp Đầy</span>
+        </div>
+        <div class="stat-value">
+            {{ usage_rate|floatformat:1 }}%
+        </div>
+        <div class="stat-sub">
+            Trống: <span class="stat-highlight">
+                {{ free_machines }}/{{ total_machines }}
+            </span>
+        </div>
+    </div>
+</div>
 
     <!-- HÀNG 2: BIỂU ĐỒ -->
     <div class="charts-grid">
@@ -402,9 +118,8 @@
                     <div class="bar-item">
                         <div class="bar"
                              style="height: {{ day.percent }}%;"></div>
-                        <div class="bar-label">{{ day.label }}</div>
-                        <div class="bar-value">
-                            {{ day.total|floatformat:0 }} ₫
+                        <div class="bar-label">{{ day.label }}</div> <div class="bar-value">
+                            {{ day.value|floatformat:0|intcomma }} ₫
                         </div>
                     </div>
                 {% endfor %}
@@ -423,19 +138,21 @@
                         <!-- vòng nền -->
                         <circle cx="105" cy="105" r="80"
                                 fill="none"
-                                stroke="#1f2937"
-                                stroke-width="26"/>
+                                stroke="#2d3344"
+                                stroke-width="22"
+                                  opacity="0.35" />
                         <!-- vòng đang sử dụng -->
                         <circle cx="105" cy="105" r="80"
-                                fill="none"
-                                stroke="#22c55e"
-                                stroke-width="26"
-                                stroke-linecap="round"
-                                stroke-dasharray="{{ donut_used }} {{ donut_remaining }}"
-                                style="filter: drop-shadow(0 0 10px rgba(34,197,94,0.7));" />
-                    </svg>
+        fill="none"
+        stroke="#22c55e"
+        stroke-width="26"
+        stroke-linecap="round"
+        stroke-dasharray="{{ donut_dasharray }}"
+        transform="rotate(-90 105 105)"
+        style="filter: drop-shadow(0 0 10px rgba(34,197,94,0.7));" />
+                   </svg>
                     <div class="donut-center">
-                        <div class="donut-value">{{ using_machines }}</div>
+                        <div class="donut-value">{{ active_machines }}</div>
                         <div class="donut-label">Đang sử dụng</div>
                     </div>
                 </div>
@@ -446,7 +163,7 @@
                             <span class="legend-dot active"></span>
                             <span>Đang sử dụng</span>
                         </div>
-                        <div class="legend-value">{{ using_machines }}</div>
+                        <div class="legend-value">{{ active_machines }}</div>
                     </div>
                     <div class="legend-item">
                         <div class="legend-left">
@@ -480,7 +197,7 @@
                         {% for c in recent_customers %}
                             <tr>
                                 <td>{{ c.name }}</td>
-                                <td>{{ c.last_seen|date:"H:i d/m/Y" }}</td>
+                                <td>{{ c.last_time|date:"H:i d/m/Y" }}</td>
                                 <td>
                                     {% if c.is_online %}
                                         <span class="status-badge status-online">

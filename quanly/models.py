@@ -5,6 +5,7 @@ from django.db import models
 from django.conf import settings
 from django.utils import timezone
 from django.conf import settings
+from django.db.models import Sum, Max, Q
 
 # -----------------------------------------------------------------------------
 # KHU VỰC 1: CÁC MODEL NỀN TẢNG
@@ -21,6 +22,22 @@ class KhachHang(models.Model):
     def username(self):
         return self.tai_khoan.username
     def __str__(self): return f"Khách hàng: {self.tai_khoan.username}"
+    def get_tong_nap(self):
+        """Tính tổng tiền khách đã nạp (hoặc chi tiêu) từ bảng GiaoDichTaiChinh"""
+        # Lưu ý: GiaoDichTaiChinh chưa có related_name nên mặc định là 'giaodichtaichinh_set'
+        tong = self.giaodichtaichinh_set.filter(
+            so_tien__gt=0 # Chỉ lấy giao dịch > 0 (bỏ qua các khoản trừ tiền nếu có)
+        ).aggregate(total=Sum('so_tien'))['total']
+        
+        return tong or Decimal(0)
+
+    def get_lan_cuoi_hoat_dong(self):
+        """Lấy thời gian bắt đầu của phiên sử dụng gần nhất"""
+        # Lưu ý: PhienSuDung chưa có related_name nên mặc định là 'phiensudung_set'
+        phien_cuoi = self.phiensudung_set.order_by('-thoi_gian_bat_dau').first()
+        if phien_cuoi:
+            return phien_cuoi.thoi_gian_bat_dau
+        return None
 
 class LoaiMay(models.Model):
     ten_loai = models.CharField(max_length=50, unique=True)
@@ -168,22 +185,46 @@ class CaLamViec(models.Model):
         DANG_DIEN_RA = 'DANG_DIEN_RA', 'Đang diễn ra'
         DA_KET_THUC = 'DA_KET_THUC', 'Đã kết thúc'
 
-    loai_ca = models.ForeignKey(LoaiCa, on_delete=models.PROTECT, verbose_name="Loại ca", null=True, blank=True)
+    loai_ca = models.ForeignKey(LoaiCa, on_delete=models.PROTECT, null=True, blank=True)
     nhan_vien = models.ForeignKey(NhanVien, on_delete=models.PROTECT, related_name='cac_ca_lam_viec')
     thoi_gian_bat_dau_thuc_te = models.DateTimeField()
     thoi_gian_ket_thuc_thuc_te = models.DateTimeField(null=True, blank=True)
     ngay_lam_viec = models.DateField(default=timezone.now)
     tien_mat_ban_dau = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     trang_thai = models.CharField(max_length=20, choices=TrangThai.choices, default=TrangThai.DANG_DIEN_RA)
-    tien_mat_cuoi_ca = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name="Tiền mặt cuối ca (NV nhập)")
-    tong_doanh_thu_he_thong = models.DecimalField(max_digits=15, decimal_places=2, default=0, verbose_name="Tổng doanh thu (hệ thống)")
-    chenh_lech = models.DecimalField(max_digits=15, decimal_places=2, default=0, verbose_name="Chênh lệch")
+    tien_mat_cuoi_ca = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    tong_doanh_thu_he_thong = models.DecimalField(max_digits=15, decimal_places=2, default=0)
+    chenh_lech = models.DecimalField(max_digits=15, decimal_places=2, default=0)
 
     class Meta:
         verbose_name_plural = "Các Ca Làm Việc Thực Tế"
+
     def __str__(self):
-        ten_ca_hien_thi = self.loai_ca.ten_ca if self.loai_ca else "Ca Tự Do"
-        return f"{ten_ca_hien_thi} ngày {self.ngay_lam_viec.strftime('%d/%m')} - NV: {self.nhan_vien.tai_khoan.username}"
+        ten_ca = self.loai_ca.ten_ca if self.loai_ca else "Ca Tự Do"
+        return f"{ten_ca} ngày {self.ngay_lam_viec} - NV: {self.nhan_vien}"
+
+
+# class CaLamViec(models.Model):
+#     class TrangThai(models.TextChoices):
+#         DANG_DIEN_RA = 'DANG_DIEN_RA', 'Đang diễn ra'
+#         DA_KET_THUC = 'DA_KET_THUC', 'Đã kết thúc'
+
+#     loai_ca = models.ForeignKey(LoaiCa, on_delete=models.PROTECT, verbose_name="Loại ca", null=True, blank=True)
+#     nhan_vien = models.ForeignKey(NhanVien, on_delete=models.PROTECT, related_name='cac_ca_lam_viec')
+#     thoi_gian_bat_dau_thuc_te = models.DateTimeField()
+#     thoi_gian_ket_thuc_thuc_te = models.DateTimeField(null=True, blank=True)
+#     ngay_lam_viec = models.DateField(default=timezone.now)
+#     tien_mat_ban_dau = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+#     trang_thai = models.CharField(max_length=20, choices=TrangThai.choices, default=TrangThai.DANG_DIEN_RA)
+#     tien_mat_cuoi_ca = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name="Tiền mặt cuối ca (NV nhập)")
+#     tong_doanh_thu_he_thong = models.DecimalField(max_digits=15, decimal_places=2, default=0, verbose_name="Tổng doanh thu (hệ thống)")
+#     chenh_lech = models.DecimalField(max_digits=15, decimal_places=2, default=0, verbose_name="Chênh lệch")
+
+#     class Meta:
+#         verbose_name_plural = "Các Ca Làm Việc Thực Tế"
+#     def __str__(self):
+#         ten_ca_hien_thi = self.loai_ca.ten_ca if self.loai_ca else "Ca Tự Do"
+#         return f"{ten_ca_hien_thi} ngày {self.ngay_lam_viec.strftime('%d/%m')} - NV: {self.nhan_vien.tai_khoan.username}"
 
 # -----------------------------------------------------------------------------
 # KHU VỰC 4: CÁC MODEL VẬN HÀNH
@@ -376,47 +417,77 @@ class LichSuThayDoiKho(models.Model):
 # KHU VỰC MỚI (HOẶC 7): HỆ THỐNG THÔNG BÁO
 # -----------------------------------------------------------------------------
 
-class ThongBao(models.Model):
+# class ThongBao(models.Model):
     
-    # Định nghĩa các loại cảnh báo
+#     # Định nghĩa các loại cảnh báo
+#     LOAI_CANH_BAO_CHOICES = [
+#         ('KHO', 'Cảnh báo Tồn kho'),
+#         ('TIEN', 'Cảnh báo Tiền mặt/Chênh lệch'),
+#         ('HE_THONG', 'Cảnh báo Hệ thống/Vận hành'),
+#     ]
+    
+#     # Người nhận (Admin) - Dùng settings.AUTH_USER_MODEL
+#     # Chúng ta sẽ lọc thông báo cho tất cả người dùng is_staff
+#     nguoi_nhan = models.ForeignKey(
+#         settings.AUTH_USER_MODEL, 
+#         on_delete=models.CASCADE, 
+#         limit_choices_to={'is_staff': True}, # Chỉ chọn người dùng có quyền Staff
+#         related_name='cac_thong_bao',
+#         verbose_name="Người nhận"
+#     )
+    
+#     tieu_de = models.CharField(max_length=255, verbose_name="Tiêu đề")
+#     noi_dung = models.TextField(verbose_name="Nội dung chi tiết")
+    
+#     loai_canh_bao = models.CharField(
+#         max_length=10, 
+#         choices=LOAI_CANH_BAO_CHOICES, 
+#         default='HE_THONG',
+#         verbose_name="Phân loại cảnh báo"
+#     )
+    
+#     thoi_gian_tao = models.DateTimeField(auto_now_add=True, verbose_name="Thời gian tạo")
+#     da_doc = models.BooleanField(default=False, verbose_name="Đã đọc")
+    
+#     # Link để Admin có thể bấm vào và đi đến trang xử lý (Ví dụ: /dashboard/inventory/kiem-ke/)
+#     link_xu_ly = models.CharField(max_length=255, blank=True, null=True, verbose_name="Link xử lý")
+
+#     class Meta:
+#         verbose_name = "Thông báo/Cảnh báo"
+#         verbose_name_plural = "Hệ thống Thông báo"
+#         ordering = ['-thoi_gian_tao']
+
+#     def __str__(self):
+#         return f"[{self.get_loai_canh_bao_display()}] {self.tieu_de}"
+
+class ThongBao(models.Model):
     LOAI_CANH_BAO_CHOICES = [
         ('KHO', 'Cảnh báo Tồn kho'),
         ('TIEN', 'Cảnh báo Tiền mặt/Chênh lệch'),
         ('HE_THONG', 'Cảnh báo Hệ thống/Vận hành'),
     ]
-    
-    # Người nhận (Admin) - Dùng settings.AUTH_USER_MODEL
-    # Chúng ta sẽ lọc thông báo cho tất cả người dùng is_staff
+
     nguoi_nhan = models.ForeignKey(
-        settings.AUTH_USER_MODEL, 
-        on_delete=models.CASCADE, 
-        limit_choices_to={'is_staff': True}, # Chỉ chọn người dùng có quyền Staff
-        related_name='cac_thong_bao',
-        verbose_name="Người nhận"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        limit_choices_to={'is_staff': True},
+        related_name='cac_thong_bao'
     )
-    
-    tieu_de = models.CharField(max_length=255, verbose_name="Tiêu đề")
-    noi_dung = models.TextField(verbose_name="Nội dung chi tiết")
-    
-    loai_canh_bao = models.CharField(
-        max_length=10, 
-        choices=LOAI_CANH_BAO_CHOICES, 
-        default='HE_THONG',
-        verbose_name="Phân loại cảnh báo"
-    )
-    
-    thoi_gian_tao = models.DateTimeField(auto_now_add=True, verbose_name="Thời gian tạo")
-    da_doc = models.BooleanField(default=False, verbose_name="Đã đọc")
-    
-    # Link để Admin có thể bấm vào và đi đến trang xử lý (Ví dụ: /dashboard/inventory/kiem-ke/)
-    link_xu_ly = models.CharField(max_length=255, blank=True, null=True, verbose_name="Link xử lý")
+
+    tieu_de = models.CharField(max_length=255)
+    noi_dung = models.TextField()
+    loai_canh_bao = models.CharField(max_length=10, choices=LOAI_CANH_BAO_CHOICES, default='HE_THONG')
+    thoi_gian_tao = models.DateTimeField(auto_now_add=True)
+    da_doc = models.BooleanField(default=False)
+    link_xu_ly = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
-        verbose_name = "Thông báo/Cảnh báo"
-        verbose_name_plural = "Hệ thống Thông báo"
         ordering = ['-thoi_gian_tao']
 
     def __str__(self):
         return f"[{self.get_loai_canh_bao_display()}] {self.tieu_de}"
+
+
+
     
     

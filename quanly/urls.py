@@ -2,6 +2,7 @@
 
 from django.urls import path, include  # Nhớ thêm 'include'
 from . import views
+from . import api_views
 
 urlpatterns = [
     # URL cho các trang giao diện người dùng (HTML)
@@ -15,6 +16,7 @@ urlpatterns = [
       path('customers/', views.customer_management_view, name='customer-management-view'),
     path('api/', include('quanly.api_urls')),
       path('reports/', views.reports_view, name='reports-view'),
+      path('api/ca/ket-thuc/', api_views.KetThucCaAPIView.as_view(), name='api_ket_thuc_ca'),
 
     path('api/', include('quanly.api_urls')),
 ]

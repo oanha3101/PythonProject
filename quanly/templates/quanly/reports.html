@@ -1,8 +1,16 @@
 {% extends 'quanly/pos_base.html' %}
+{% load static %}
 
 {% block title %}Báo Cáo & Lịch Sử Ca{% endblock %}
 
 {% block content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pos.css' %}">
+{% endblock %}
+<video autoplay muted loop id="bg-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
 <div class="row g-4">
     <!-- Cột Lịch sử ca -->
     <div class="col-lg-5">

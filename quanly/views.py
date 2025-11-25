@@ -4,6 +4,10 @@ from django.shortcuts import render, redirect # <<< CẦN CÓ
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
 from django.contrib.auth import get_user_model # <<< DÙNG ĐỂ TRUY CẬP CONSTANTS LOAI_TAI_KHOAN
+from datetime import datetime, time
+from django.utils.timezone import make_aware
+from django.db.models import Sum, Max, Q, F, Value, DecimalField, Exists, OuterRef
+from django.db.models.functions import Coalesce
 
 from decimal import Decimal
 from datetime import timedelta
@@ -81,15 +85,23 @@ def pos_view(request):
     usage_rate = round((active_machines / total_machines) * 100, 1) if total_machines else 0
 
     # 2. Doanh thu hôm nay (từ các giao dịch thanh toán)
+    # revenue_qs = GiaoDichTaiChinh.objects.filter(
+    #     thoi_gian_giao_dich__date=today,
+    #     loai_giao_dich__in=[
+    #         GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
+    #         GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
+    #         GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
+    #     ],
+    # )
+    # today_revenue = revenue_qs.aggregate(total=Sum("so_tien"))["total"] or 0
+    start = make_aware(datetime.combine(today, time.min))
+    end   = make_aware(datetime.combine(today, time.max))
+    
     revenue_qs = GiaoDichTaiChinh.objects.filter(
-        thoi_gian_giao_dich__date=today,
-        loai_giao_dich__in=[
-            GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
-            GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
-            GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
-        ],
+            thoi_gian_giao_dich__range=(start, end)
     )
     today_revenue = revenue_qs.aggregate(total=Sum("so_tien"))["total"] or 0
+     
 
     # 3. Khách đang online
     online_customers_count = active_sessions_qs.filter(
@@ -103,13 +115,10 @@ def pos_view(request):
     daily_revenue = []
     for i in range(7):
         day = start_of_week + timedelta(days=i)
+        day_start = make_aware(datetime.combine(day, time.min))
+        day_end   = make_aware(datetime.combine(day, time.max))
         total = GiaoDichTaiChinh.objects.filter(
-            thoi_gian_giao_dich__date=day,
-            loai_giao_dich__in=[
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
-            ],
+            thoi_gian_giao_dich__range=(day_start, day_end)
         ).aggregate(total=Sum("so_tien"))["total"] or 0
 
         daily_revenue.append({"label": labels[i], "value": float(total)})
@@ -166,7 +175,7 @@ def pos_view(request):
         "usage_rate": usage_rate,
         "today_revenue": today_revenue,
         "online_customers_count": online_customers_count,
-        "daily_revenue": daily_revenue,
+        "weekly_revenue": daily_revenue,
         "donut_dasharray": donut_dasharray,
         "recent_customers": recent_customers,
     }
@@ -189,10 +198,52 @@ def inventory_view(request):
     """View để hiển thị trang Quản Lý Kho."""
     return render(request, 'quanly/inventory.html')
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
+@cashier_access_required
 def customer_management_view(request):
-    """View để hiển thị trang Quản lý khách hàng."""
-    return render(request, 'quanly/customer_management.html')
+    """View hiển thị danh sách khách hàng."""
+    
+    # 1. Tạo Subquery để kiểm tra xem khách có đang online không
+    # (Có tồn tại phiên sử dụng nào đang diễn ra của khách này không?)
+    is_online_subquery = PhienSuDung.objects.filter(
+        khach_hang=OuterRef('pk'),
+        trang_thai='DANG_DIEN_RA' # Hoặc PhienSuDung.TrangThai.DANG_DIEN_RA
+    )
+
+    # 2. Query chính
+    customers = KhachHang.objects.select_related('tai_khoan').annotate(
+        tong_nap_tinh_toan=Coalesce(
+            Sum('giaodichtaichinh__so_tien', filter=Q(giaodichtaichinh__so_tien__gt=0)), 
+            Value(0),
+            output_field=DecimalField()
+        ),
+        lan_cuoi_tinh_toan=Max('phiensudung__thoi_gian_bat_dau'),
+        
+        # --- THÊM DÒNG NÀY ---
+        dang_online=Exists(is_online_subquery) 
+        # ---------------------
+        
+    ).order_by('-dang_online', '-lan_cuoi_tinh_toan') # Ưu tiên hiện người đang online lên đầu
+
+    # 3. Chuẩn bị JSON
+    customer_data = []
+    for c in customers:
+        customer_data.append({
+            "tai_khoan_id": c.pk,
+            "username": c.username,
+            "so_du": float(c.so_du),
+            "tong_doanh_thu": float(c.tong_nap_tinh_toan), 
+            "lan_cuoi": c.lan_cuoi_tinh_toan.strftime('%H:%M %d/%m/%Y') if c.lan_cuoi_tinh_toan else "Chưa truy cập",
+            "is_active": c.tai_khoan.is_active,
+            
+            # --- THÊM DÒNG NÀY ---
+            "is_online": c.dang_online 
+            # ---------------------
+        })
+
+    context = {
+        'full_customer_data': customer_data 
+    }
+    return render(request, 'quanly/customer_management.html', context)
 
 @cashier_access_required # <<< DÙNG DECORATOR MỚI
 def reports_view(request):

@@ -1,20 +1,17 @@
 {% extends 'quanly/pos_base.html' %}
+{% load static %}
 
 {% block title %}POS Bán Lẻ - Quản Net Pro{% endblock %}
 
 {% block extra_css %}
-<style>
-    .category-list .list-group-item { cursor: pointer; }
-    .category-list .list-group-item.active { font-weight: bold; background-color: #e9ecef; border-color: #dee2e6;}
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
-    .menu-item { cursor: pointer; transition: all 0.2s; border-radius: .5rem; text-align: center; }
-    .menu-item:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-    .cart-item-controls button { width: 30px; height: 30px; }
-    #cart-container { max-height: 60vh; overflow-y: auto; }
-</style>
+<link rel="stylesheet" href="{% static 'css/retail.css' %}">
 {% endblock %}
 
 {% block content %}
+<video autoplay muted loop id="bg-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
 <h3 class="mb-3">POS Bán Lẻ</h3>
 <div class="row g-4">
     <!-- Cột Danh mục -->

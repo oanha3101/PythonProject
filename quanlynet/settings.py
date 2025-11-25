@@ -145,7 +145,13 @@ AUTH_PASSWORD_VALIDATORS = [
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
 LANGUAGE_CODE = 'vi'
+USE_I18N = True
+USE_L10N = True
+USE_THOUSAND_SEPARATOR = True
 
+# Thêm 2 dòng này ở cuối file settings.py để ép kiểu VN
+THOUSAND_SEPARATOR = '.'
+DECIMAL_SEPARATOR = ','
 TIME_ZONE = 'Asia/Ho_Chi_Minh'
 
 
@@ -190,3 +196,8 @@ LOGIN_REDIRECT_URL = '/dashboard/'
 
 # Django sẽ chuyển hướng đến URL này sau khi LOGOUT thành công
 LOGOUT_REDIRECT_URL = '/accounts/login/' # Quay về trang login tùy chỉnh
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+    BASE_DIR / "quanly" / "static",
+]
