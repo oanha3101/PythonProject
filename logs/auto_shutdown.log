@@ -29749,3 +29749,5 @@ django.db.utils.OperationalError: (2013, 'Lost connection to server during query
 2025-11-25 14:54:02,885 [INFO] Added job "auto_shutdown_prepaid_sessions" to job store "default"
 2025-11-25 14:54:02,885 [INFO] Scheduler started
 2025-11-25 14:54:02,945 [INFO] Watching for file changes with StatReloader
+2025-11-25 14:54:32,867 [INFO] Running job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 14:55:02 +07)" (scheduled at 2025-11-25 14:54:32.862993+07:00)
+2025-11-25 14:54:33,167 [INFO] Job "auto_shutdown_prepaid_sessions (trigger: interval[0:00:30], next run at: 2025-11-25 14:55:02 +07)" executed successfully
