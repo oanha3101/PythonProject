@@ -1,81 +1,260 @@
-<!-- quanly/templates/quanly/retail_order.html -->
-
 {% extends 'quanly/pos_base.html' %}
+{% load static %}
 
-{% block title %}POS Bán Lẻ - Quản Net Pro{% endblock %}
+{% block title %}POS Bán Lẻ - Quán Net Pro{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* Sidebar danh mục */
-    .category-list .list-group-item { cursor: pointer; transition: background 0.2s; }
-    .category-list .list-group-item:hover { background-color: #f8f9fa; }
-    .category-list .list-group-item.active { 
-        font-weight: bold; 
-        background-color: #0d6efd; 
-        border-color: #0d6efd; 
-        color: white;
+    :root {
+        --bg:#050813;
+        --panel:#0e1326;
+        --panel-2:#151a33;
+        --text:#e5e7eb;
+        --muted:#9ca3af;
+        --violet:#a855f7;
+        --violet-2:#d946ef;
+        --cyan:#22d3ee;
     }
 
-    /* Grid hiển thị menu */
-    .menu-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); 
-        gap: 1rem; 
+    /* ==== VIDEO BACKGROUND ==== */
+    #bg-video{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+        filter: brightness(0.45) saturate(1.5) blur(0.5px);
     }
 
-    /* Card món ăn (Giống trang Order) */
-    .menu-item { 
-        cursor: pointer; 
-        transition: all 0.2s; 
-        border-radius: 12px !important; 
-        overflow: hidden; 
-        border: 1px solid #dee2e6;
-        background: white;
+    /* lớp phủ tím neon */
+    body::before{
+        content:"";
+        position: fixed;
+        top:0; left:0; right:0; bottom:0;
+        background: linear-gradient(
+            180deg,
+            rgba(99, 102, 241, 0.20) 0%,
+            rgba(168, 85, 247, 0.28) 50%,
+            rgba(39, 39, 42, 0.45) 100%
+        );
+        z-index: -1;
+    }
+
+    body{
+        position: relative;
+        z-index: 1;
+        color: var(--text);
+        background-color: var(--bg);
+    }
+
+    /* ===== CARD BOOTSTRAP OVERWRITE ===== */
+    .card {
+        background: var(--panel);
+        border: 1px solid rgba(168, 85, 247, .2);
+        border-radius: 16px;
+        color: var(--text);
+        box-shadow: 0 0 25px rgba(80,0,180,.25);
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, rgba(168,85,247,.25), rgba(34,211,238,.15));
+        border-bottom: 1px solid rgba(255,255,255,.05);
+        font-weight: bold;
+        font-size: 1.05rem;
+        color: var(--text);
+    }
+
+    h3 {
+        color: #e5e7eb;
+        text-shadow: 0 0 12px rgba(168,85,247,.4);
+    }
+
+    /* ===== Scrollbar cho danh mục POS Bán Lẻ ===== */
+#category-list {
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: hidden;           /* Ẩn thanh cuộn ngang (nếu có) */
+}
+
+/* Chrome / Edge / Safari */
+#category-list::-webkit-scrollbar {
+    width: 10px;                  /* Độ dày thanh dọc */
+}
+
+#category-list::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 999px;
+}
+
+#category-list::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.9);
+    border-radius: 999px;
+    border: 2px solid rgba(15, 23, 42, 0.9);
+}
+
+#category-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(209, 213, 219, 0.95);
+}
+
+/* Firefox */
+#category-list {
+    scrollbar-width: thin;        /* auto | thin */
+    scrollbar-color: rgba(148,163,184,0.9) rgba(15,23,42,0.9);
+}
+
+
+    /* ===== MENU GRID ===== */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+    }
+
+    .menu-item {
+        background: var(--panel-2);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 14px;
+        cursor: pointer;
+        transition: .2s;
+        color: var(--text);
         display: flex;
         flex-direction: column;
         height: 100%;
-    }
-    
-    .menu-item:hover { 
-        transform: translateY(-5px); 
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
-        border-color: #0d6efd;
+        overflow: hidden;
     }
 
-    /* Ảnh món ăn */
+    .menu-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 20px rgba(168,85,247,.35);
+        border-color: var(--violet);
+    }
+
     .menu-item-img {
         width: 100%;
-        height: 120px; 
-        object-fit: cover; 
-        background-color: #e9ecef;
-        border-bottom: 1px solid #f0f0f0;
+        height: 120px;
+        object-fit: cover;
+        background-color: #111827;
+        border-bottom: 1px solid rgba(255,255,255,.06);
     }
 
-    /* Nội dung text */
     .menu-item-body {
         padding: 12px;
         flex-grow: 1;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
+        text-align: center;
     }
 
-    /* Giỏ hàng */
-    .cart-item-controls button { width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; }
-    #cart-container { max-height: 60vh; overflow-y: auto; }
+    .menu-item-body h6 {
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ===== GIỎ HÀNG ===== */
+    #cart-container {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    #cart-container .list-group-item {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid rgba(255,255,255,.05);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        padding: 10px 12px;
+    }
+
+    #empty-cart-message {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+    }
+
+    .cart-item-controls button {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #cart-total {
+        font-size: 1.6rem;
+    }
+
+    .sticky-cart {
+        position: sticky;
+        top: 1.5rem;
+    }
+
+    /* ===== NÚT THANH TOÁN ===== */
+    #checkout-btn {
+        background: linear-gradient(135deg, var(--violet), var(--violet-2));
+        border: none;
+        border-radius: 12px;
+        padding: 13px;
+        font-size: 1.05rem;
+        transition: .2s;
+    }
+
+    #checkout-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 20px rgba(217,70,239,.45);
+    }
+
+    /* ===== SEARCH BAR ===== */
+    #search-bar {
+        background: var(--panel-2);
+        border: 1px solid rgba(255,255,255,.08);
+        color: var(--text);
+        border-radius: 10px;
+    }
+
+    #search-bar::placeholder {
+        color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+        .sticky-cart {
+            position: static;
+        }
+        #cart-container {
+            max-height: 40vh;
+        }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<h3 class="mb-3"><i class="bi bi-shop me-2"></i>POS Bán Lẻ</h3>
+<video autoplay muted loop id="bg-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
+<h3 class="mb-3">
+    <i class="bi bi-shop me-2"></i>
+    POS Bán Lẻ
+</h3>
+
 <div class="row g-4">
     <!-- Cột Danh mục -->
     <div class="col-lg-2">
         <div class="card shadow-sm h-100">
-            <div class="card-header fw-bold bg-light"><i class="bi bi-tags-fill me-2 text-primary"></i> Danh Mục</div>
-            <div class="list-group list-group-flush category-list" id="category-list" style="max-height: 80vh; overflow-y: auto;">
-                <div class="p-3 text-center"><div class="spinner-border spinner-border-sm"></div></div>
+            <div class="card-header fw-bold">
+                <i class="bi bi-tags-fill me-2 text-warning"></i> Danh Mục
+            </div>
+            <div class="list-group list-group-flush category-list" id="category-list">
+                <div class="p-3 text-center">
+                    <div class="spinner-border spinner-border-sm"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -83,11 +262,15 @@
     <!-- Cột Menu Item -->
     <div class="col-lg-6">
         <div class="card shadow-sm h-100 border-0">
-            <div class="card-header bg-white fw-bold border-bottom"><i class="bi bi-cup-straw me-2 text-success"></i> Thực Đơn</div>
-            <div class="card-body bg-light">
-                <input type="text" id="search-bar" class="form-control form-control-lg mb-3" placeholder="Tìm kiếm món ăn...">
+            <div class="card-header fw-bold">
+                <i class="bi bi-cup-straw me-2 text-success"></i> Thực Đơn
+            </div>
+            <div class="card-body">
+                <input type="text" id="search-bar" class="form-control mb-3" placeholder="Tìm kiếm món ăn...">
                 <div class="menu-grid" id="menu-grid">
-                    <div class="p-5 text-center"><div class="spinner-border text-primary"></div></div>
+                    <div class="p-5 text-center">
+                        <div class="spinner-border text-primary"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -95,8 +278,10 @@
 
     <!-- Cột Giỏ Hàng -->
     <div class="col-lg-4">
-        <div class="card shadow-sm position-sticky" style="top: 1.5rem;">
-            <div class="card-header bg-primary text-white fw-bold"><i class="bi bi-cart3 me-2"></i> Giỏ Hàng</div>
+        <div class="card shadow-sm sticky-cart">
+            <div class="card-header fw-bold">
+                <i class="bi bi-cart3 me-2 text-cyan"></i> Giỏ Hàng
+            </div>
             <div class="card-body p-0">
                 <div id="cart-container" class="list-group list-group-flush">
                     <div class="list-group-item text-muted text-center p-5" id="empty-cart-message">
@@ -104,8 +289,8 @@
                         Chưa có sản phẩm
                     </div>
                 </div>
-                
-                <div class="p-3 bg-light border-top">
+
+                <div class="p-3 border-top" style="background: rgba(15,23,42,0.9);">
                     <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
                         <span>Tổng cộng:</span>
                         <span id="cart-total" class="text-danger">0 VNĐ</span>
@@ -127,39 +312,59 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // --- KHAI BÁO BIẾN ---
-    const categoryList = document.getElementById('category-list');
-    const menuGrid = document.getElementById('menu-grid');
-    const searchBar = document.getElementById('search-bar');
-    const cartContainer = document.getElementById('cart-container');
-    const cartTotalEl = document.getElementById('cart-total');
-    const emptyCartMessage = document.getElementById('empty-cart-message');
-    const checkoutBtn = document.getElementById('checkout-btn');
+    const categoryList      = document.getElementById('category-list');
+    const menuGrid          = document.getElementById('menu-grid');
+    const searchBar         = document.getElementById('search-bar');
+    const cartContainer     = document.getElementById('cart-container');
+    const cartTotalEl       = document.getElementById('cart-total');
+    const emptyCartMessage  = document.getElementById('empty-cart-message');
+    const checkoutBtn       = document.getElementById('checkout-btn');
 
     let menuData = [];
-    let cart = {}; 
+    let cart = {};
     const API_BASE_URL = '/pos/api';
 
     // --- CÁC HÀM TIỆN ÍCH ---
-    const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
-    function getCookie(name) { let cV = null; if (document.cookie && document.cookie !== '') { const c = document.cookie.split(';'); for (let i = 0; i < c.length; i++) { const cK = c[i].trim(); if (cK.substring(0, name.length + 1) === (name + '=')) { cV = decodeURIComponent(cK.substring(name.length + 1)); break; } } } return cV; }
+    const formatCurrency = (v) =>
+        Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
+
+    function getCookie(name) {
+        let cV = null;
+        if (document.cookie && document.cookie !== '') {
+            const c = document.cookie.split(';');
+            for (let i = 0; i < c.length; i++) {
+                const cK = c[i].trim();
+                if (cK.substring(0, name.length + 1) === (name + '=')) {
+                    cV = decodeURIComponent(cK.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cV;
+    }
 
     // --- CÁC HÀM RENDER ---
     function renderCategories(categories) {
-        categoryList.innerHTML = `<a href="#" class="list-group-item list-group-item-action active" data-category="all">Tất Cả</a>`;
+        categoryList.innerHTML =
+            `<a href="#" class="list-group-item list-group-item-action active" data-category="all">Tất Cả</a>`;
         categories.forEach(cat => {
-            categoryList.innerHTML += `<a href="#" class="list-group-item list-group-item-action" data-category="${cat}">${cat}</a>`;
+            categoryList.innerHTML += `
+                <a href="#" class="list-group-item list-group-item-action" data-category="${cat}">
+                    ${cat}
+                </a>`;
         });
     }
 
     function renderMenu(items) {
         menuGrid.innerHTML = '';
         if (items.length === 0) {
-            menuGrid.innerHTML = '<p class="text-muted text-center col-12 p-5">Không tìm thấy món ăn nào.</p>';
+            menuGrid.innerHTML =
+                '<p class="text-muted text-center col-12 p-5">Không tìm thấy món ăn nào.</p>';
             return;
         }
-        
+
         items.forEach(item => {
-            // --- LOGIC HIỂN THỊ ẢNH (Giống trang Order) ---
+            // Ảnh món ăn
             let imgHtml;
             if (item.hinh_anh) {
                 imgHtml = `<img src="${item.hinh_anh}" class="menu-item-img" alt="${item.ten_mon}">`;
@@ -167,17 +372,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 imgHtml = `
                     <div class="menu-item-img d-flex align-items-center justify-content-center text-secondary">
                         <i class="bi bi-image fs-1 opacity-25"></i>
-                    </div>
-                `;
+                    </div>`;
             }
-            // --------------------------------------------
 
             menuGrid.innerHTML += `
                 <div class="card menu-item shadow-sm" data-item-id="${item.id}">
                     ${imgHtml}
-                    <div class="menu-item-body text-center">
-                        <h6 class="card-title small fw-bold text-dark mb-1 text-truncate w-100" title="${item.ten_mon}">${item.ten_mon}</h6>
-                        <p class="card-text small text-primary fw-bold m-0">${formatCurrency(item.don_gia)}</p>
+                    <div class="menu-item-body">
+                        <h6 class="card-title small fw-bold mb-1" title="${item.ten_mon}">
+                            ${item.ten_mon}
+                        </h6>
+                        <p class="card-text small text-primary fw-bold m-0">
+                            ${formatCurrency(item.don_gia)}
+                        </p>
                     </div>
                 </div>`;
         });
@@ -187,40 +394,51 @@ document.addEventListener('DOMContentLoaded', function() {
         cartContainer.innerHTML = '';
         let total = 0;
         const items = Object.values(cart);
+
         emptyCartMessage.style.display = items.length === 0 ? 'block' : 'none';
 
         items.forEach(item => {
             const itemTotal = parseFloat(item.data.don_gia) * item.so_luong;
             total += itemTotal;
+
             cartContainer.innerHTML += `
                 <div class="list-group-item px-3 py-2">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="me-2 flex-grow-1">
-                            <div class="fw-bold text-dark small">${item.data.ten_mon}</div>
+                            <div class="fw-bold small">${item.data.ten_mon}</div>
                             <div class="text-muted small">${formatCurrency(item.data.don_gia)}</div>
                         </div>
                         <div class="text-end">
-                            <div class="fw-bold text-primary small mb-1">${formatCurrency(itemTotal)}</div>
-                            <div class="input-group input-group-sm" style="width: 80px;">
-                                <button class="btn btn-outline-secondary cart-item-controls" data-item-id="${item.data.id}" data-action="decrease">-</button>
-                                <input type="text" class="form-control text-center px-0" value="${item.so_luong}" readonly>
-                                <button class="btn btn-outline-secondary cart-item-controls" data-item-id="${item.data.id}" data-action="increase">+</button>
+                            <div class="fw-bold text-primary small mb-1">
+                                ${formatCurrency(itemTotal)}
+                            </div>
+                            <div class="input-group input-group-sm" style="width: 90px;">
+                                <button class="btn btn-outline-secondary cart-item-controls"
+                                        data-item-id="${item.data.id}" data-action="decrease">-</button>
+                                <input type="text" class="form-control text-center px-0"
+                                       value="${item.so_luong}" readonly>
+                                <button class="btn btn-outline-secondary cart-item-controls"
+                                        data-item-id="${item.data.id}" data-action="increase">+</button>
                             </div>
                         </div>
                     </div>
                 </div>`;
         });
+
         cartTotalEl.textContent = formatCurrency(total);
     }
-    
-    // --- CÁC HÀM XỬ LÝ LOGIC ---
+
+    // --- CÁC HÀM LOGIC GIỎ HÀNG ---
     function updateCart(itemId, action) {
         itemId = parseInt(itemId);
         if (action === 'increase') {
             if (cart[itemId]) cart[itemId].so_luong++;
         } else if (action === 'decrease') {
-            if (cart[itemId] && cart[itemId].so_luong > 1) cart[itemId].so_luong--;
-            else if (cart[itemId] && cart[itemId].so_luong === 1) delete cart[itemId];
+            if (cart[itemId] && cart[itemId].so_luong > 1) {
+                cart[itemId].so_luong--;
+            } else if (cart[itemId] && cart[itemId].so_luong === 1) {
+                delete cart[itemId];
+            }
         }
         renderCart();
     }
@@ -231,33 +449,54 @@ document.addEventListener('DOMContentLoaded', function() {
             cart[itemId].so_luong++;
         } else {
             const itemData = menuData.find(item => item.id === itemId);
-            if (itemData) cart[itemId] = { data: itemData, so_luong: 1 };
+            if (itemData) {
+                cart[itemId] = { data: itemData, so_luong: 1 };
+            }
         }
         renderCart();
     }
 
+    // --- CHECKOUT ---
     async function checkout() {
-        const items = Object.values(cart).map(item => ({ id: item.data.id, so_luong: item.so_luong }));
-        if (items.length === 0) return alert('Giỏ hàng đang trống!');
-        
+        const items = Object.values(cart).map(item => ({
+            id: item.data.id,
+            so_luong: item.so_luong
+        }));
+
+        if (items.length === 0) {
+            alert('Giỏ hàng đang trống!');
+            return;
+        }
+
         checkoutBtn.disabled = true;
         checkoutBtn.querySelector('.spinner-border').classList.remove('d-none');
 
         try {
             const response = await fetch(`${API_BASE_URL}/order/tao-moi/`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
-                body: JSON.stringify({ items, loai_don_hang: 'BAN_LE', phien_id: null })
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    items,
+                    loai_don_hang: 'BAN_LE',
+                    phien_id: null
+                })
             });
+
             const data = await response.json();
-            if (!response.ok) throw new Error(data.error || 'Lỗi không xác định.');
-            
-            alert('Thanh toán thành công! (Tiền mặt/CK)');
-            cart = {}; 
-            renderCart(); 
-            // Gửi tín hiệu để trang POS chính (nếu đang mở) cập nhật tổng thu
-            if(window.opener) window.opener.postMessage('order_successful', '*');
-            
+            if (!response.ok) {
+                throw new Error(data.error || 'Lỗi không xác định.');
+            }
+
+            alert('Thanh toán thành công!');
+            cart = {};
+            renderCart();
+            // Thông báo cho trang POS chính cập nhật doanh thu nếu đang mở
+            if (window.opener) {
+                window.opener.postMessage('order_successful', '*');
+            }
         } catch (error) {
             alert(`Lỗi: ${error.message}`);
         } finally {
@@ -266,24 +505,27 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // --- INIT ---
     async function initialize() {
         try {
             const response = await fetch(`${API_BASE_URL}/menu/`);
-            if (!response.ok) throw new Error('Không thể tải menu.');
+            if (!response.ok) {
+                throw new Error('Không thể tải menu.');
+            }
             menuData = await response.json();
-            
-            // Lấy danh sách danh mục duy nhất
+
             const categories = [...new Set(menuData.map(item => item.danh_muc))];
-            categories.sort(); // Sắp xếp A-Z
+            categories.sort();
             renderCategories(categories);
             renderMenu(menuData);
         } catch (error) {
-            menuGrid.innerHTML = `<div class="alert alert-danger col-12">${error.message}</div>`;
+            menuGrid.innerHTML =
+                `<div class="alert alert-danger col-12">${error.message}</div>`;
             categoryList.innerHTML = '';
         }
     }
 
-    // --- GẮN SỰ KIỆN ---
+    // --- GẮN EVENT ---
     categoryList.addEventListener('click', (e) => {
         e.preventDefault();
         const link = e.target.closest('a');
@@ -291,9 +533,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         categoryList.querySelectorAll('a').forEach(a => a.classList.remove('active'));
         link.classList.add('active');
-        
+
         const category = link.dataset.category;
-        searchBar.value = ''; 
+        searchBar.value = '';
+
         if (category === 'all') {
             renderMenu(menuData);
         } else {
@@ -312,15 +555,19 @@ document.addEventListener('DOMContentLoaded', function() {
             itemsToSearch = menuData.filter(item => item.danh_muc === activeCategory);
         }
 
-        const filteredItems = itemsToSearch.filter(item => item.ten_mon.toLowerCase().includes(searchTerm));
+        const filteredItems = itemsToSearch.filter(item =>
+            item.ten_mon.toLowerCase().includes(searchTerm)
+        );
         renderMenu(filteredItems);
     });
 
     menuGrid.addEventListener('click', (e) => {
         const card = e.target.closest('.menu-item');
-        if (card) addToCart(parseInt(card.dataset.itemId));
+        if (card) {
+            addToCart(parseInt(card.dataset.itemId));
+        }
     });
-    
+
     cartContainer.addEventListener('click', (e) => {
         const button = e.target.closest('.cart-item-controls');
         if (button) {

@@ -10,102 +10,118 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- ===== STYLE ===== -->
+  <!-- ===== NEON DARK SPACE THEME ===== -->
   <style>
     :root{
-      --bg:#050813;--nav:#060b18;--panel:#0e1326;--panel-2:#0b1022;
-      --muted:#1a1f3b;--text:#e5e7eb;--muted-text:#9ca3af;
-      --violet:#a855f7;--violet-2:#d946ef;--cyan:#22d3ee;
-      /* Tăng chiều cao mặc định để tránh bị che lúc mới load */
-      --topbar-h: 140px; 
-      --nav-h: 56px;
+      /* NỀN / MÀU CHUNG */
+      --bg:#050816; --nav-bg:rgba(5, 8, 22, 0.85); --panel:#0b1022; --panel-2:#10152b; --muted:#27304f;
+      --text:#e5e7eb; --muted-text:#9ca3af;
+      --violet:#a855f7; --violet-2:#d946ef; --cyan:#22d3ee;
+      --action-btn-w:210px; --topbar-h:86px; --nav-h:54px;
     }
+
     html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text); overflow-x: hidden;}
-    ::selection{background:var(--violet-2);color:#fff}
+    body{ background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; overflow-x:hidden; }
+    
+    /* VIDEO BG */
+    #bg-video{ position:fixed; top:0;left:0; width:100%; height:100%; object-fit:cover; z-index:-2; filter:brightness(0.45) saturate(1.5) blur(0.5px); }
+    body::before{ content:""; position:fixed; inset:0; background:linear-gradient( 180deg, rgba(99, 102, 241, 0.20) 0%, rgba(168, 85, 247, 0.28) 50%, rgba(39, 39, 42, 0.45) 100% ); z-index:-1; }
 
-    /* Ẩn sidebar gốc */
+    /* LAYOUT */
     .sidebar{display:none}
-    
-    /* --- FIX LỖI BỊ CHE NỘI DUNG --- */
-    .main-content {
-        margin-left: 0;
-        width: 100%;
-        min-height: 100vh;
-        /* Dùng padding-top thay vì margin để đẩy nội dung xuống an toàn */
-        padding-top: calc(var(--topbar-h) + var(--nav-h) + 20px); 
-    }
+    .main-content{ margin-left:0; width:100%; min-height:100vh; margin-top:calc(var(--topbar-h) + var(--nav-h)) !important; }
+    .content-wrapper{ padding:1.5rem; max-width:1600px; margin:0 auto; }
 
-    /* Header */
-    .top-bar{
-      background:var(--nav)!important;
-      border-bottom:1px solid rgba(162,69,255,.25);
-      padding:15px 22px!important;
-      position:fixed;top:0;left:0;right:0;z-index:1100;
-      transition: height 0.3s ease;
-    }
-    
-    .brand-row{display:flex;align-items:center;justify-content:space-between}
-    .brand-left{display:flex;align-items:center;gap:14px}
-    .brand-badge{font-size:36px;line-height:1;filter:drop-shadow(0 0 8px rgba(217,70,239,.55))}
-    .brand-title{
-      margin:0;font-weight:800;letter-spacing:.5px;color:#f0e1ff;font-size:28px;
-      text-shadow:0 0 6px rgba(217,70,239,.7),0 0 14px rgba(168,85,247,.55)
-    }
-    .brand-sub{margin:2px 0 0;color:#7de9ff;font-size:14px;text-shadow:0 0 8px rgba(34,211,238,.55)}
+    /* TOP BAR */
+    .top-bar{ position:fixed !important; top:0;left:0;right:0; z-index:1100; padding:18px 22px !important; background:var(--nav-bg); backdrop-filter:blur(16px); border-bottom:1px solid rgba(148, 94, 255, .3); box-shadow:0 8px 24px rgba(0,0,0,.55); }
+    .brand-row{ display:flex; align-items:center; justify-content:space-between; }
+    .brand-left{ display:flex; align-items:center; gap:14px; }
+    .brand-badge{ font-size:36px; line-height:1; filter:drop-shadow(0 0 10px rgba(217,70,239,.6)); }
+    .brand-title{ margin:0; font-weight:800; letter-spacing:.5px; color:#f0e1ff; font-size:28px; text-shadow:0 0 8px rgba(217,70,239,.8); }
+    .brand-sub{ margin:2px 0 0; color:#7de9ff; font-size:14px; text-shadow:0 0 8px rgba(34,211,238,.7); }
 
-    /* Actions Buttons */
-    .top-bar-actions{ display: flex; flex-direction: column; gap: .5rem; align-items: center; }
-    .top-bar-actions .btn{ width: 200px; justify-content: center; padding: .4rem .8rem; border-radius: .6rem; font-size: 0.9rem; }
+    .top-bar-actions{ display:flex; gap:.8rem; align-items:center; }
+    @media (min-width: 992px) { .top-bar-actions { flex-direction: row; } }
     
-    #ket-thuc-ca-btn{
-      background:linear-gradient(90deg,#c026d3,#a855f7); border:none;color:#fff;font-weight:700;
-      box-shadow:0 0 16px rgba(168,85,247,.6)
-    }
-    #ket-thuc-ca-btn:hover{filter:brightness(1.05);box-shadow:0 0 26px rgba(168,85,247,.85);transform:translateY(-1px)}
-
-    /* Navigation */
-    .neon-nav{
-      background:var(--nav);border-bottom:1px solid rgba(162,69,255,.25);padding:0 22px;
-      position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 1099; width: 100%;
-      transition: top 0.3s ease;
-    }
-    .neon-nav .nav{gap:28px;overflow-x:auto;white-space:nowrap}
-    .neon-nav .nav-link{color:#cfd8ff;opacity:.85;border:none;border-bottom:3px solid transparent;padding:12px 0;font-weight:700;display:flex;align-items:center;gap:10px}
-    .neon-nav .nav-link:hover{opacity:1;color:#f0e1ff}
-    .neon-nav .nav-link.active{color:#f0e1ff;opacity:1;border-color:#7b2cbf;text-shadow:0 0 8px rgba(168,85,247,.7)}
-
-    /* Content & Common */
-    .content-wrapper{padding:1.5rem;max-width:1600px;margin:0 auto}
-    .card{background:var(--panel);border:1px solid var(--muted);color:var(--text);border-radius:.75rem}
-    .card-header{background:var(--panel-2);border-color:var(--muted)}
-    .list-group-item{background:var(--panel-2);border-color:var(--muted);color:#cbd5e1}
-    .modal-content{background:var(--panel-2);color:var(--text); border: 1px solid var(--muted);}
-    .form-control,.form-select{background:#0b1220;color:var(--text);border-color:var(--muted)}
-    .form-control:focus,.form-select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+    .top-bar-actions .btn{ min-width: 140px; justify-content:center; padding:.55rem .9rem; border-radius:.8rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
     
-    /* CSS FIX CHO OFFCANVAS KHÔNG BỊ CHE */
-    .offcanvas {
-        z-index: 2000 !important;
-        top: calc(var(--topbar-h) + var(--nav-h)) !important;
-        height: calc(100vh - (var(--topbar-h) + var(--nav-h))) !important;
-        border-top-left-radius: 1rem;
-        border-bottom-left-radius: 1rem;
-        background: #0b1022;
-        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
-        transition: top 0.3s ease, height 0.3s ease;
+    #ket-thuc-ca-btn{ background:linear-gradient(90deg,#c026d3,#a855f7); border:none; color:#fff; box-shadow:0 0 18px rgba(168,85,247,.7); }
+    #ket-thuc-ca-btn:hover{ filter:brightness(1.05); box-shadow:0 0 26px rgba(168,85,247,.9); transform:translateY(-1px); }
+
+    /* NAVBAR */
+    nav.neon-nav{ position:fixed !important; top:var(--topbar-h); left:0;right:0; z-index:1099; width:100%; padding:0 24px; background:rgba(5, 8, 22, 0.78); backdrop-filter:blur(16px); border-bottom:1px solid rgba(148, 94, 255, .28); box-shadow:0 8px 24px rgba(0,0,0,.55); display:flex; align-items:center; }
+    .neon-nav .nav{ display:flex; gap:28px; align-items:center; height:var(--nav-h); overflow-x:auto; white-space:nowrap; }
+    .neon-nav .nav-link{ display:flex; align-items:center; gap:10px; padding:4px 0 6px 0; color:#cfd8ff; opacity:.85; border:none; border-bottom:2px solid transparent; font-weight:700; transition:.25s ease; }
+    .neon-nav .nav-link:hover{ opacity:1; color:#f0e1ff; }
+    .neon-nav .nav-link.active{ color:#fdfcff; opacity:1; border-color:#7b2cbf; text-shadow:0 0 8px rgba(168,85,247,.8); }
+
+    /* COMPONENTS */
+    .card{ background:var(--panel); border:1px solid var(--muted); color:var(--text); border-radius:.75rem; }
+    .card-header{ background:var(--panel-2); border-color:var(--muted); }
+    .list-group-item{ background:var(--panel-2); border-color:var(--muted); color:#cbd5e1; }
+    .modal-content, .offcanvas{ background:var(--panel-2); color:var(--text); }
+    .input-group-text{ background:#0b1220; color:var(--muted-text); border-color:var(--muted); }
+    .form-control, .form-select{ background:#0b1220; color:var(--text); border-color:var(--muted); }
+    .form-control:focus, .form-select:focus{ border-color:var(--violet); box-shadow:0 0 0 3px rgba(168,85,247,.25); color: white; }
+    .offcanvas{ z-index:2000 !important; margin-top:calc(var(--topbar-h) + var(--nav-h)); height:calc(100vh - (var(--topbar-h) + var(--nav-h))); border-top-left-radius:1rem; border-bottom-left-radius:1rem; overflow-y:auto; box-shadow:-4px 0 20px rgba(0,0,0,0.5); }
+    .text-primary{color:var(--cyan) !important;} .text-success{color:#4ade80 !important;} .text-danger{color:#fb7185 !important;}
+    
+    /* === CSS CHO POS CHAT WIDGET (FLOATING RIGHT BOTTOM) === */
+    #pos-chat-widget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 750px;
+        height: 550px;
+        max-width: 90vw;
+        max-height: 80vh;
+        background: rgba(11, 16, 34, 0.98);
+        border: 1px solid #a855f7;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        z-index: 10000; /* Luôn nằm trên cùng */
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        animation: slideInUp 0.3s ease;
     }
-    .offcanvas-header {
-        background: #0e1326;
-        border-bottom: 1px solid #1a1f3b;
+    @keyframes slideInUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .pos-chat-header { padding: 12px 15px; background: linear-gradient(90deg, #4f46e5, #a855f7); color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    .pos-chat-body { flex: 1; display: flex; overflow: hidden; }
+    
+    .pos-chat-list { width: 240px; background: rgba(15, 23, 42, 0.7); border-right: 1px solid rgba(255,255,255,0.1); overflow-y: auto; }
+    .chat-machine-item { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.2s; color: #cbd5e1; text-decoration: none; display: block; }
+    .chat-machine-item:hover, .chat-machine-item.active { background: rgba(168, 85, 247, 0.2); color: #fff; border-left: 4px solid #a855f7; }
+    
+    .pos-chat-content { flex: 1; display: flex; flex-direction: column; background: rgba(5, 8, 22, 0.5); position: relative; }
+    .pos-chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    
+    .pos-chat-input { padding: 15px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 10px; background: rgba(15, 23, 42, 0.9); }
+    .pos-chat-input input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid #4b5563; color: white; padding: 10px 15px; border-radius: 20px; outline: none; }
+    .pos-chat-input button { width: 45px; height: 45px; border-radius: 50%; border: none; background: #a855f7; color: white; cursor: pointer; }
+    
+    @media (max-width: 768px) {
+        #pos-chat-widget { width: 95%; right: 2.5%; bottom: 10px; height: 80vh; }
+        .pos-chat-list { width: 100%; }
+        .pos-chat-content { position: absolute; inset: 0; z-index: 10; background: #0b1022; }
     }
   </style>
+
   {% block extra_css %}{% endblock %}
 </head>
 <body>
 
-  <!-- Logout Form -->
-  <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">{% csrf_token %}</form>
+  <!-- Video nền -->
+  <video id="bg-video" autoplay muted loop>
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+  </video>
+
+  <!-- Hidden logout form -->
+  <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">
+    {% csrf_token %}
+  </form>
 
   <!-- ===== HEADER ===== -->
   <div class="top-bar" id="topBar">
@@ -118,47 +134,44 @@
         </div>
       </div>
 
-      <!-- Thông tin ca làm việc -->
-      <div id="ca-lam-viec-info" class="mx-3">
+      <!-- THÔNG TIN CA LÀM VIỆC -->
+      <div id="ca-lam-viec-info" class="mx-3 d-none d-xl-block">
         <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
         <span class="ms-2">Đang tải thông tin ca...</span>
       </div>
 
+      <!-- CÁC NÚT HÀNH ĐỘNG (BÊN PHẢI) -->
       <div class="top-bar-actions">
-        <button class="btn btn-warning" type="button" data-bs-toggle="offcanvas"
-                data-bs-target="#debtOffcanvas" aria-controls="debtOffcanvas" id="debt-count-btn">
-          <i class="bi bi-wallet-fill me-1"></i> 
-          Nợ Dịch Vụ 
-          <span class="badge bg-danger rounded-pill ms-1" id="debt-count">0</span>
+        
+        <!-- 1. NÚT TIN NHẮN -->
+        <button class="btn btn-dark position-relative border border-secondary" type="button" id="toggle-pos-chat">
+            <i class="bi bi-chat-dots-fill text-info"></i> Tin Nhắn
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="pos-global-badge">!</span>
         </button>
+
+        <!-- 2. NÚT NỢ DỊCH VỤ -->
+        <button class="btn btn-warning" type="button" data-bs-toggle="offcanvas" data-bs-target="#debtOffcanvas" id="debt-count-btn">
+          <i class="bi bi-wallet-fill"></i> Nợ Dịch Vụ
+          <span class="badge bg-danger ms-1" id="debt-count">0</span>
+        </button>
+
+        <!-- 3. NÚT KẾT THÚC CA -->
         <button class="btn d-none" id="ket-thuc-ca-btn">
-          <i class="bi bi-door-closed-fill me-1"></i>Kết Thúc Ca
+          <i class="bi bi-door-closed-fill"></i> Kết Thúc Ca
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ===== NAV ===== -->
+  <!-- ===== NAVBAR ===== -->
   <nav class="neon-nav" id="neonNav">
     <ul class="nav py-0 my-0">
-      <li class="nav-item">
-        <a href="{% url 'pos-view' %}" class="nav-link {% if request.resolver_match.url_name == 'pos-view' %}active{% endif %}">🏠 Tổng Quan Máy</a>
-      </li>
-      <li class="nav-item">
-        <a href="{% url 'retail-order-view' %}" class="nav-link {% if request.resolver_match.url_name == 'retail-order-view' %}active{% endif %}">🛒 POS Bán Lẻ</a>
-      </li>
-      <li class="nav-item">
-        <a href="{% url 'customer-management-view' %}" class="nav-link {% if request.resolver_match.url_name == 'customer-management-view' %}active{% endif %}">👥 Khách Hàng</a>
-      </li>
-      <li class="nav-item">
-        <a href="{% url 'reports-view' %}" class="nav-link {% if request.resolver_match.url_name == 'reports-view' %}active{% endif %}">🗓️ Ca Làm Việc</a>
-      </li>
-      <li class="nav-item">
-        <a href="{% url 'inventory-view' %}" class="nav-link {% if request.resolver_match.url_name == 'inventory-view' %}active{% endif %}">📦 Kiểm Kê</a>
-      </li>
-      <li class="nav-item">
-        <a href="{% url 'machine-map-view' %}" class="nav-link {% if request.resolver_match.url_name == 'machine-map-view' %}active{% endif %}">💻 Sơ Đồ Máy</a>
-      </li>
+      <li class="nav-item"><a href="{% url 'pos-view' %}" class="nav-link {% if request.resolver_match.url_name == 'pos-view' %}active{% endif %}">🏠 Tổng Quan Máy</a></li>
+      <li class="nav-item"><a href="{% url 'retail-order-view' %}" class="nav-link {% if request.resolver_match.url_name == 'retail-order-view' %}active{% endif %}">🛒 POS Bán Lẻ</a></li>
+      <li class="nav-item"><a href="{% url 'customer-management-view' %}" class="nav-link {% if request.resolver_match.url_name == 'customer-management-view' %}active{% endif %}">👥 Khách Hàng</a></li>
+      <li class="nav-item"><a href="{% url 'reports-view' %}" class="nav-link {% if request.resolver_match.url_name == 'reports-view' %}active{% endif %}">🗓️ Ca Làm Việc</a></li>
+      <li class="nav-item"><a href="{% url 'inventory-view' %}" class="nav-link {% if request.resolver_match.url_name == 'inventory-view' %}active{% endif %}">📦 Kiểm Kê</a></li>
+      <li class="nav-item"><a href="{% url 'machine-map-view' %}" class="nav-link {% if request.resolver_match.url_name == 'machine-map-view' %}active{% endif %}">💻 Sơ Đồ Máy</a></li>
     </ul>
   </nav>
 
@@ -169,10 +182,48 @@
     </div>
   </main>
 
+  <!-- ===== POS CHAT WIDGET (FLOATING) ===== -->
+  <div id="pos-chat-widget" class="d-none">
+      <div class="pos-chat-header">
+          <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-chat-square-dots-fill fs-5"></i>
+              <span class="fw-bold">Hệ Thống Tin Nhắn</span>
+          </div>
+          <button class="btn-close btn-close-white" id="close-pos-chat"></button>
+      </div>
+      
+      <div class="pos-chat-body">
+          <!-- Danh sách máy (Bên trái) -->
+          <div class="pos-chat-list" id="chat-machine-list">
+              <div class="text-center p-4 text-muted small mt-5">
+                  <i class="bi bi-inbox fs-1 opacity-25"></i>
+                  <p class="mt-2">Chưa có tin nhắn nào</p>
+              </div>
+          </div>
+
+          <!-- Khung chat chi tiết (Bên phải) -->
+          <div class="pos-chat-content d-none" id="pos-chat-content-area">
+              <!-- Header phụ mobile -->
+              <div class="d-flex align-items-center justify-content-between p-2 px-3 border-bottom border-secondary bg-opacity-10 bg-white d-md-none">
+                  <button class="btn btn-sm btn-outline-light border-0" id="back-to-list"><i class="bi bi-arrow-left me-1"></i> Quay lại</button>
+                  <span class="fw-bold small text-info">Chi tiết</span>
+              </div>
+
+              <div class="pos-chat-messages" id="pos-chat-messages">
+                  <!-- Messages here -->
+              </div>
+              <div class="pos-chat-input">
+                  <input type="text" id="pos-chat-input" placeholder="Nhập tin nhắn..." disabled autocomplete="off">
+                  <button id="pos-send-btn" disabled><i class="bi bi-send-fill"></i></button>
+              </div>
+          </div>
+      </div>
+  </div>
+
   <!-- ===== MODALS & OFFCANVAS ===== -->
-  
+
   <!-- 1. Modal Bắt đầu ca -->
-  <div class="modal fade" id="startShiftModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal fade" id="startShiftModal" tabindex="-1" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <form id="startShiftForm">
@@ -180,363 +231,386 @@
             <h5 class="modal-title"><i class="bi bi-box-arrow-in-right me-2"></i>Bắt Đầu Ca Làm Việc Mới</h5>
           </div>
           <div class="modal-body">
+            <p class="text-muted mb-4">Vui lòng chọn ca và nhập số tiền mặt ban đầu để bắt đầu.</p>
             <div class="mb-3">
               <label class="form-label">Chọn ca của bạn</label>
               <select class="form-select" id="loai_ca_id" required><option value="">Đang tải...</option></select>
             </div>
             <div class="mb-3">
               <label class="form-label">Tiền mặt ban đầu</label>
-              <div class="input-group">
-                <input type="number" class="form-control" id="tien_mat_ban_dau" value="0" min="0" required>
-                <span class="input-group-text">VNĐ</span>
-              </div>
+              <div class="input-group"><input type="number" class="form-control" id="tien_mat_ban_dau" value="0" min="0" required><span class="input-group-text">VNĐ</span></div>
             </div>
             <div id="start-shift-error" class="alert alert-danger d-none"></div>
           </div>
-          <div class="modal-footer">
-            <button type="submit" class="btn btn-primary w-100">Bắt Đầu Ca</button>
-          </div>
+          <div class="modal-footer"><button type="submit" class="btn btn-primary w-100">Bắt Đầu Ca</button></div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- 2. Modal Kết thúc ca -->
-  <div class="modal fade" id="endShiftModal" tabindex="-1" data-bs-backdrop="static">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <form id="endShiftForm">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title"><i class="bi bi-door-open-fill me-2"></i> Kết Thúc Ca Làm Việc</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <h6>Tóm tắt ca: <span id="end-shift-name" class="text-primary"></span></h6>
-                    <hr>
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Tiền mặt ban đầu:</span>
-                        <span id="end-shift-cash-start" class="fw-bold">0 đ</span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Tổng Doanh Thu (Hệ thống):</span>
-                        <span id="end-shift-revenue" class="fw-bold">0 đ</span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-3 pt-2 border-top">
-                        <span>Tổng tiền mặt cần có:</span>
-                        <span id="end-shift-theoretical-total" class="fw-bold text-success">0 đ</span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Số tiền mặt thực tế đếm được</label>
-                        <div class="input-group">
-                            <input type="number" id="end-shift-actual-cash" class="form-control" min="0" step="1000" required>
-                            <span class="input-group-text">VNĐ</span>
-                        </div>
-                    </div>
-                    <div id="end-shift-error" class="alert alert-danger d-none"></div>
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-danger w-100"><i class="bi bi-power me-2"></i> CHỐT CA & ĐĂNG XUẤT</button>
-                </div>
-            </form>
-        </div>
-    </div>
-  </div>
-
-  <!-- 3. Offcanvas Nợ -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="debtOffcanvas" style="width:480px;">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title"><i class="bi bi-wallet2 me-2"></i>Danh Sách Nợ Dịch Vụ</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
-    </div>
-    <div class="offcanvas-body" id="debt-list-container">
-      <div class="card border-0 mb-4 bg-dark">
-        <div class="card-body d-flex justify-content-between align-items-center">
-          <span class="fw-bold text-secondary">TỔNG TIỀN NỢ:</span>
-          <span class="fs-4 fw-bold text-danger" id="total-debt-amount">0 VNĐ</span>
-        </div>
-      </div>
-      <div id="debt-orders-list">
-        <div class="text-center p-5">
-          <div class="spinner-border text-primary"></div>
-          <p class="text-muted mt-2">Đang tải...</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. Modal Mở Máy (Thành viên) -->
+  <!-- 2. Modal Mở máy cho thành viên -->
   <div class="modal fade" id="openForMemberModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Mở Máy Cho Thành Viên</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
+        <div class="modal-header"><h5 class="modal-title">Mở Máy Cho Thành Viên</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
         <div class="modal-body">
           <input type="hidden" id="open-member-machine-id">
-          <p class="text-muted mb-3">Tìm khách hàng để mở máy <strong id="open-member-machine-name" class="text-primary"></strong>.</p>
+          <p class="text-muted mb-3">Tìm và chọn khách hàng để mở máy <strong id="open-member-machine-name" class="text-primary"></strong>.</p>
           <input type="text" id="member-search-input" class="form-control" placeholder="Nhập tên đăng nhập...">
           <div id="member-search-results" class="list-group mt-3" style="max-height:250px;overflow-y:auto;"></div>
         </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button></div>
       </div>
     </div>
   </div>
 
-  <!-- ===== SOUND & TOAST (TING TING) ===== -->
+  <!-- 3. Offcanvas Nợ dịch vụ -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="debtOffcanvas" style="width:450px;">
+    <div class="offcanvas-header"><h5 class="offcanvas-title"><i class="bi bi-wallet2 me-2"></i>Danh Sách Nợ Dịch Vụ</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body" id="debt-list-container">
+      <div class="card border-0 mb-4"><div class="card-body d-flex justify-content-between align-items-center"><span class="fw-bold text-secondary">TỔNG NỢ:</span><span class="fs-4 fw-bold text-danger" id="total-debt-amount">0 VNĐ</span></div></div>
+      <div id="debt-orders-list"><div class="text-center p-5"><div class="spinner-border text-primary"></div><p class="text-muted mt-2">Đang tải...</p></div></div>
+    </div>
+  </div>
+
+  <!-- 4. Modal Kết thúc ca -->
+  <div class="modal fade" id="endShiftModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="endShiftForm">
+          <div class="modal-header bg-danger text-white"><h5 class="modal-title"><i class="bi bi-door-open-fill me-2"></i> Chốt Ca & Kết Thúc</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+          <div class="modal-body">
+            <h6>Ca: <span id="end-shift-name" class="text-primary"></span></h6><hr>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-2"><span>Tiền mặt đầu ca:</span><span id="end-shift-cash-start" class="fw-semibold">0 đ</span></div>
+              <div class="d-flex justify-content-between mb-2"><span>Tổng Doanh Thu:</span><span id="end-shift-revenue" class="fw-semibold">0 đ</span></div>
+              <div class="d-flex justify-content-between mb-2"><span>Tổng tiền mặt cần có:</span><span id="end-shift-theoretical-total" class="fw-bold text-success">0 đ</span></div>
+            </div>
+            <div class="mb-3"><label class="form-label">Số tiền mặt thực tế</label><div class="input-group"><input type="number" id="end-shift-actual-cash" class="form-control" min="0" required><span class="input-group-text">VNĐ</span></div></div>
+            <div id="end-shift-error" class="alert alert-danger d-none mt-2"></div>
+          </div>
+          <div class="modal-footer"><button type="submit" class="btn btn-danger w-100"><i class="bi bi-power me-2"></i> CHỐT CA</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SOUND & TOAST ===== -->
   <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
-
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 2000">
-    <div id="orderToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="10000">
-      <div class="toast-header bg-success text-white">
-        <i class="bi bi-bell-fill me-2"></i>
-        <strong class="me-auto">Thông Báo Mới</strong>
-        <small>Vừa xong</small>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
-      </div>
-      <div class="toast-body bg-dark text-white">
-        <h6 id="toast-title" class="fw-bold mb-1">Có đơn hàng mới!</h6>
-        <p class="mb-0 text-warning" id="toast-amount"></p>
-        <div class="mt-2 pt-2 border-top border-secondary">
-          <button type="button" class="btn btn-primary btn-sm w-100" data-bs-toggle="offcanvas" data-bs-target="#debtOffcanvas">Xem ngay</button>
-        </div>
-      </div>
-    </div>
+  <div id="globalToast" class="toast align-items-center text-white bg-success border-0 position-fixed top-0 end-0 m-3" role="alert" style="z-index:5000">
+    <div class="d-flex"><div class="toast-body" id="globalToastMsg"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
   </div>
 
-  <!-- ===== SCRIPTS ===== -->
-  <script src="http://127.0.0.1:9000{% static 'js/api_client.js' %}"></script>
+  <!-- ===== JS ===== -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/api_client.js' %}"></script>
+
+  <script>
+    const API_BASE_URL = '/pos/api';
+
+    // --- 1. HELPER FUNCTIONS ---
+    function getCookie(name) { let cV = null; if (document.cookie && document.cookie !== '') { const c = document.cookie.split(';'); for (let i = 0; i < c.length; i++) { const cK = c[i].trim(); if (cK.substring(0, name.length + 1) === (name + '=')) { cV = decodeURIComponent(cK.substring(name.length + 1)); break; } } } return cV; }
+    const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
+    const fetchData = async (url) => { const r = await fetch(`${API_BASE_URL}${url}`); if (!r.ok) throw new Error('Server Error'); return await r.json(); };
+    const postData = async (url, data) => {
+        if (typeof apiClient !== 'undefined') return apiClient(`${API_BASE_URL}${url}`, { method: 'POST', body: JSON.stringify(data) });
+        const r = await fetch(`${API_BASE_URL}${url}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error('Server Error'); return await r.json();
+    };
+    function showToast(msg, type="success") {
+      const el = document.getElementById("globalToast"); const msgEl = document.getElementById("globalToastMsg");
+      if(!el) return; el.classList.remove("bg-success","bg-danger"); el.classList.add(type==="error"?"bg-danger":"bg-success");
+      msgEl.textContent = msg; new bootstrap.Toast(el).show();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // ==========================================
+        // 2. LOGIC CHAT WIDGET
+        // ==========================================
+        const chatWidget = document.getElementById('pos-chat-widget');
+        const chatToggleBtn = document.getElementById('toggle-pos-chat');
+        const closeChatBtn = document.getElementById('close-pos-chat');
+        const chatBadge = document.getElementById('pos-global-badge');
+        
+        const chatListEl = document.getElementById('chat-machine-list');
+        const contentArea = document.getElementById('pos-chat-content-area');
+        const chatMsgsEl = document.getElementById('pos-chat-messages');
+        const chatInput = document.getElementById('pos-chat-input');
+        const chatSendBtn = document.getElementById('pos-send-btn');
+        const backBtn = document.getElementById('back-to-list');
+
+        let activeMachineId = null;
+        let chatHistory = {}; 
+
+        // Toggle Widget
+        if(chatToggleBtn) {
+            chatToggleBtn.addEventListener('click', () => {
+                chatWidget.classList.remove('d-none');
+                if(chatBadge) chatBadge.classList.add('d-none'); 
+            });
+        }
+        if(closeChatBtn) {
+            closeChatBtn.addEventListener('click', () => chatWidget.classList.add('d-none'));
+        }
+        if(backBtn) {
+            backBtn.addEventListener('click', () => {
+                contentArea.classList.add('d-none');
+                chatListEl.classList.remove('d-none');
+            });
+        }
+
+        // WebSocket
+        const wsProto = window.location.protocol === "https:" ? "wss://" : "ws://";
+        try {
+            const chatSocket = new WebSocket(wsProto + window.location.host + "/ws/pos/chat/");
+
+            chatSocket.onmessage = function(e) {
+                const data = JSON.parse(e.data);
+                if (data.action === 'NEW_CHAT_MESSAGE') {
+                    const mid = data.may_id;
+                    const msg = data.message;
+                    const isStaff = data.is_staff;
+
+                    if (!chatHistory[mid]) chatHistory[mid] = [];
+                    chatHistory[mid].push({ msg, isStaff });
+
+                    updateMachineList(mid, msg, isStaff);
+
+                    if (activeMachineId == mid) {
+                        appendPosMessage(msg, isStaff);
+                    } else if (!isStaff) {
+                        const audio = document.getElementById('notif-sound');
+                        if(audio) { audio.currentTime = 0; audio.play().catch(()=>{}); }
+                        
+                        if(chatWidget.classList.contains('d-none') && chatBadge) {
+                            chatBadge.classList.remove('d-none');
+                            chatBadge.textContent = "!";
+                        }
+                    }
+                }
+            };
+
+            function updateMachineList(mid, lastMsg, isStaff) {
+                let item = document.querySelector(`.chat-machine-item[data-id="${mid}"]`);
+                if (item) item.remove(); 
+
+                const unread = (activeMachineId != mid && !isStaff);
+                const unreadClass = unread ? 'fw-bold text-warning' : 'text-muted';
+                const bgClass = (activeMachineId == mid) ? 'active' : '';
+                const sender = isStaff ? 'Bạn: ' : '';
+                
+                // Remove placeholder
+                const ph = chatListEl.querySelector('.text-center');
+                if(ph) ph.remove();
+
+                const html = `
+                    <div class="chat-machine-item ${bgClass}" data-id="${mid}" onclick="openChat(${mid})">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-info">Máy ${mid}</span>
+                            ${unread ? '<span class="badge bg-danger rounded-pill" style="font-size:8px;">●</span>' : ''}
+                        </div>
+                        <div class="small ${unreadClass} text-truncate mt-1" style="font-size:0.85rem;">${sender}${lastMsg}</div>
+                    </div>`;
+                chatListEl.insertAdjacentHTML('afterbegin', html);
+            }
+
+            // Make openChat global to use in onclick
+            window.openChat = function(mid) {
+                activeMachineId = mid;
+                
+                document.querySelectorAll('.chat-machine-item').forEach(el => el.classList.remove('active'));
+                const activeItem = document.querySelector(`.chat-machine-item[data-id="${mid}"]`);
+                if(activeItem) {
+                    activeItem.classList.add('active');
+                    const badge = activeItem.querySelector('.badge');
+                    if(badge) badge.remove();
+                    const txt = activeItem.querySelector('.text-truncate');
+                    if(txt) txt.className = 'small text-muted text-truncate mt-1';
+                }
+
+                contentArea.classList.remove('d-none');
+                if(window.innerWidth < 768) chatListEl.classList.add('d-none');
+
+                chatInput.disabled = false;
+                chatSendBtn.disabled = false;
+                chatMsgsEl.innerHTML = ''; 
+
+                if (chatHistory[mid]) {
+                    chatHistory[mid].forEach(m => appendPosMessage(m.msg, m.isStaff));
+                }
+                
+                chatInput.focus();
+            };
+
+            function appendPosMessage(msg, isStaff) {
+                const align = isStaff ? 'align-self-end' : 'align-self-start';
+                const color = isStaff ? 'bg-primary text-white' : 'bg-secondary text-white';
+                const html = `<div class="p-2 px-3 rounded-3 mb-2 ${align} ${color}" style="max-width: 75%; font-size: 0.9rem;">${msg}</div>`;
+                chatMsgsEl.insertAdjacentHTML('beforeend', html);
+                chatMsgsEl.scrollTop = chatMsgsEl.scrollHeight;
+            }
+
+            function sendReply() {
+                const msg = chatInput.value.trim();
+                if (!msg || !activeMachineId) return;
+                chatSocket.send(JSON.stringify({
+                    action: 'CHAT_SERVER_TO_CLIENT',
+                    may_id: activeMachineId,
+                    message: msg
+                }));
+                chatInput.value = '';
+            }
+
+            if(chatSendBtn) chatSendBtn.addEventListener('click', sendReply);
+            if(chatInput) chatInput.addEventListener('keypress', e => { if(e.key === 'Enter') sendReply(); });
+
+        } catch(e) { console.warn("Lỗi Chat Socket:", e); }
+
+
+        // ==========================================
+        // 3. MAIN POS LOGIC
+        // ==========================================
+        const caLamViecInfo = document.getElementById('ca-lam-viec-info');
+        const ketThucCaBtn = document.getElementById('ket-thuc-ca-btn');
+        const debtCountBtn = document.getElementById('debt-count-btn');
+        const debtCountBadge = document.getElementById('debt-count');
+        const debtListContainer = document.getElementById('debt-orders-list');
+        const totalDebtEl = document.getElementById('total-debt-amount');
+
+        // Modals
+        const startShiftModal = new bootstrap.Modal(document.getElementById('startShiftModal'));
+        const endShiftModal = new bootstrap.Modal(document.getElementById('endShiftModal'));
+
+        // Offsets
+        function applyOffsets(){
+            const h = document.getElementById('topBar')?.offsetHeight || 0;
+            const n = document.getElementById('neonNav')?.offsetHeight || 0;
+            document.documentElement.style.setProperty('--topbar-h', h+'px');
+            document.documentElement.style.setProperty('--nav-h', n+'px');
+            const main = document.querySelector('.main-content');
+            if(main) main.style.marginTop = `calc(${h}px + ${n}px)`;
+        }
+        applyOffsets(); window.addEventListener('resize', applyOffsets);
+
+        // Update Ca Info
+        async function updateCaInfo() {
+            try {
+                const data = await fetchData('/ca/hien-tai/');
+                const startModalEl = document.getElementById('startShiftModal');
+                if(startModalEl.classList.contains('show')) startShiftModal.hide();
+
+                const start = new Date(data.thoi_gian_bat_dau_thuc_te);
+                caLamViecInfo.innerHTML = `
+                    <div class="d-flex align-items-center gap-3 text-light">
+                        <span><i class="bi bi-clock text-success"></i> ${data.loai_ca.ten_ca}</span>
+                        <span><i class="bi bi-person text-info"></i> ${data.nhan_vien.tai_khoan}</span>
+                        <span class="d-none d-xl-inline"><i class="bi bi-calendar-check"></i> ${start.toLocaleTimeString('vi-VN')}</span>
+                        <span><i class="bi bi-cash text-warning"></i> <span class="fw-bold text-danger">${formatCurrency(data.tong_thu_hien_tai)}</span></span>
+                    </div>`;
+                
+                ketThucCaBtn.classList.remove('d-none');
+                debtCountBtn.disabled = false;
+                loadDebtList(false);
+            } catch (error) {
+                caLamViecInfo.innerHTML = `<button class="btn btn-sm btn-primary" onclick="openStartShift()"><i class="bi bi-play-fill"></i> Bắt Đầu Ca</button>`;
+                ketThucCaBtn.classList.add('d-none');
+                debtCountBtn.disabled = true;
+            }
+        }
+
+        // Start Shift Logic
+        window.openStartShift = async function() {
+            const sel = document.getElementById('loai_ca_id');
+            sel.innerHTML = '<option>Đang tải...</option>';
+            try {
+                const types = await fetchData('/loai-ca/');
+                sel.innerHTML = types.map(t => `<option value="${t.id}">${t.ten_ca}</option>`).join('');
+                startShiftModal.show();
+            } catch(e) { alert("Lỗi tải loại ca"); }
+        };
+
+        document.getElementById('startShiftForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            try {
+                await postData('/ca/bat-dau/', {
+                    loai_ca_id: document.getElementById('loai_ca_id').value,
+                    tien_mat_ban_dau: document.getElementById('tien_mat_ban_dau').value
+                });
+                window.location.reload();
+            } catch(err) { document.getElementById('start-shift-error').textContent = err.message; document.getElementById('start-shift-error').classList.remove('d-none'); }
+        });
+
+        // Debt Logic
+        window.loadDebtList = async function(render) {
+            try {
+                const debts = await fetchData('/order/debt-list/');
+                if(debtCountBadge) debtCountBadge.textContent = debts.length;
+                if(render && debtListContainer) {
+                    let total = 0;
+                    let html = debts.length ? '' : '<div class="alert alert-success">Không có nợ</div>';
+                    debts.forEach(d => {
+                        total += parseFloat(d.tong_tien);
+                        html += `<div class="card mb-2 bg-dark border-warning text-white"><div class="card-body p-2"><div class="d-flex justify-content-between"><span class="fw-bold text-warning">#${d.id} ${d.ten_may || 'Khách Lẻ'}</span><button class="btn btn-sm btn-success" onclick="payDebt(${d.id})">Thu</button></div><div class="small mt-1">Tổng: ${formatCurrency(d.tong_tien)}</div></div></div>`;
+                    });
+                    debtListContainer.innerHTML = html;
+                    if(totalDebtEl) totalDebtEl.textContent = formatCurrency(total);
+                }
+            } catch(e){}
+        };
+        
+        window.payDebt = async (id) => {
+            if(!confirm("Thu tiền đơn này?")) return;
+            try { await postData(`/order/${id}/pay-debt/`, {}); showToast("Đã thu tiền!"); loadDebtList(true); updateCaInfo(); } catch(e){ alert(e.message); }
+        };
+
+        document.getElementById('debtOffcanvas').addEventListener('shown.bs.offcanvas', () => loadDebtList(true));
+
+        // End Shift Logic
+        ketThucCaBtn.addEventListener('click', async () => {
+            try {
+                const data = await fetchData('/ca/hien-tai/');
+                document.getElementById('end-shift-name').textContent = data.loai_ca.ten_ca;
+                const startCash = parseFloat(data.tien_mat_ban_dau);
+                const revenue = parseFloat(data.tong_thu_hien_tai);
+                document.getElementById('end-shift-cash-start').textContent = formatCurrency(startCash);
+                document.getElementById('end-shift-revenue').textContent = formatCurrency(revenue);
+                document.getElementById('end-shift-theoretical-total').textContent = formatCurrency(startCash + revenue);
+                document.getElementById('end-shift-actual-cash').value = startCash + revenue;
+                endShiftModal.show();
+            } catch(e){ alert("Lỗi lấy thông tin ca"); }
+        });
+
+        document.getElementById('endShiftForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            try {
+                await postData('/ca/ket-thuc/', { tien_mat_cuoi_ca: document.getElementById('end-shift-actual-cash').value });
+                document.getElementById('logout-form').submit();
+            } catch(err) { alert(err.message); }
+        });
+
+        // Main Socket (Notifications)
+        try {
+            const posSocket = new WebSocket(wsProto + window.location.host + "/ws/dashboard/summary/");
+            const notifSound = document.getElementById('notif-sound');
+            const orderToastEl = document.getElementById('orderToast');
+            const orderToast = new bootstrap.Toast(orderToastEl);
+
+            posSocket.onmessage = e => {
+                const data = JSON.parse(e.data);
+                if(data.data?.signal_type === 'NEW_ORDER') {
+                    showToast("Có đơn hàng mới!");
+                    loadDebtList(false);
+                }
+            };
+        } catch(e){}
+
+        // Init
+        updateCaInfo();
+        setInterval(updateCaInfo, 30000);
+    });
+  </script>
 
   {% block extra_js %}{% endblock %}
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // --- DOM ELEMENTS ---
-      const caLamViecInfo = document.getElementById('ca-lam-viec-info');
-      const ketThucCaBtn = document.getElementById('ket-thuc-ca-btn');
-      
-      // Modals
-      const startShiftModalEl = document.getElementById('startShiftModal');
-      const startShiftModal = new bootstrap.Modal(startShiftModalEl);
-      const endShiftModalEl = document.getElementById('endShiftModal');
-      const endShiftModal = new bootstrap.Modal(endShiftModalEl);
-      
-      // Debt Elements
-      const debtCountBadge = document.getElementById('debt-count');
-      const totalDebtAmountEl = document.getElementById('total-debt-amount');
-      const debtListContainer = document.getElementById('debt-orders-list');
-      
-      // Config
-      const API_BASE_URL = '/pos/api';
-
-      // --- LAYOUT ADJUSTMENT ---
-      function applyOffsets(){
-        const th = document.getElementById('topBar')?.offsetHeight || 0;
-        const nh = document.getElementById('neonNav')?.offsetHeight || 0;
-        document.documentElement.style.setProperty('--topbar-h', th + 'px');
-        document.documentElement.style.setProperty('--nav-h', nh + 'px');
-      }
-      window.addEventListener('resize', applyOffsets);
-      // Gọi lại sau 500ms để đảm bảo style đã load
-      setTimeout(applyOffsets, 500);
-      applyOffsets();
-
-      // --- HELPER FUNCTIONS ---
-      function getCookie(name) { let cV=null; if(document.cookie){const a=document.cookie.split(';');for(let i=0;i<a.length;i++){const k=a[i].trim();if(k.startsWith(name+'=')){cV=decodeURIComponent(k.substring(name.length+1));break;}}}return cV;}
-      const csrftoken = getCookie('csrftoken');
-      const formatCurrency = (v) => Math.ceil(v||0).toLocaleString('vi-VN') + ' VNĐ';
-
-      const fetchData = async (url) => {
-          const res = await fetch(`${API_BASE_URL}${url}`);
-          if(!res.ok) throw new Error(`HTTP ${res.status}`);
-          return await res.json();
-      };
-      
-      const postData = async (url, data) => {
-          const res = await fetch(`${API_BASE_URL}${url}`, {
-              method: 'POST',
-              headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrftoken},
-              body: JSON.stringify(data)
-          });
-          const json = await res.json();
-          if(!res.ok) throw new Error(json.error || "Lỗi không xác định");
-          return json;
-      };
-
-      // --- CORE LOGIC ---
-
-      // 1. Load Thông tin Ca
-      async function updateCaInfo() {
-        try {
-          const currentShift = await fetchData('/ca/hien-tai/');
-          
-          // Ẩn modal bắt đầu nếu đang hiện
-          if (startShiftModalEl.classList.contains('show')) startShiftModal.hide();
-
-          caLamViecInfo.innerHTML = `
-            <div class="d-flex align-items-center gap-3 text-light">
-              <span><i class="bi bi-clock-fill text-success"></i> Ca: <span class="text-info fw-bold">${currentShift.loai_ca.ten_ca}</span></span>
-              <span><i class="bi bi-person-fill"></i> NV: ${currentShift.nhan_vien.tai_khoan}</span>
-              <span><i class="bi bi-cash-coin"></i> Thu: <span class="text-warning fw-bold">${formatCurrency(currentShift.tong_thu_hien_tai)}</span></span>
-            </div>
-          `;
-          ketThucCaBtn.classList.remove('d-none');
-          
-          // Gán data cho modal kết thúc
-          document.getElementById('end-shift-name').textContent = currentShift.loai_ca.ten_ca;
-          document.getElementById('end-shift-cash-start').textContent = formatCurrency(currentShift.tien_mat_ban_dau);
-          document.getElementById('end-shift-revenue').textContent = formatCurrency(currentShift.tong_thu_hien_tai);
-          
-          const totalTheory = parseFloat(currentShift.tien_mat_ban_dau) + parseFloat(currentShift.tong_thu_hien_tai);
-          document.getElementById('end-shift-theoretical-total').textContent = formatCurrency(totalTheory);
-          document.getElementById('end-shift-actual-cash').value = totalTheory; // Gợi ý số tiền
-
-          loadDebtList(false); // Update badge số nợ
-
-        } catch (error) {
-          caLamViecInfo.innerHTML = `<span class="text-warning fw-bold"><i class="bi bi-exclamation-triangle"></i> Chưa vào ca</span>`;
-          ketThucCaBtn.classList.add('d-none');
-          startShiftModal.show(); 
-          loadShiftTypes();
-        }
-      }
-
-      // 2. Load Loại Ca (Dropdown)
-      async function loadShiftTypes() {
-          try {
-              const types = await fetchData('/loai-ca/');
-              const select = document.getElementById('loai_ca_id');
-              select.innerHTML = '<option value="" disabled selected>-- Chọn ca --</option>';
-              types.forEach(t => select.innerHTML += `<option value="${t.id}">${t.ten_ca}</option>`);
-          } catch(e) {}
-      }
-
-      // 3. Load Danh sách Nợ (Hàm Global để gọi từ WebSocket)
-      window.loadDebtList = async function(renderHTML = true) {
-          try {
-              const debts = await fetchData('/order/debt-list/');
-              if(debtCountBadge) debtCountBadge.textContent = debts.length;
-              
-              let total = 0;
-              
-              if(renderHTML && debtListContainer) {
-                  let html = '';
-                  if(debts.length === 0) {
-                      html = '<div class="alert alert-success bg-dark border-success text-success"><i class="bi bi-check-circle"></i> Không có đơn nợ nào.</div>';
-                  } else {
-                      debts.forEach(d => {
-                          total += parseFloat(d.tong_tien);
-                          let itemsHtml = d.chi_tiet.map(i => `<li>${i.mon.ten_mon} <span class="badge bg-secondary">x${i.so_luong}</span></li>`).join('');
-                          let source = d.ten_may ? `Máy ${d.ten_may}` : "Khách Lẻ";
-                          let typeBadge = d.ten_may ? '<span class="badge bg-primary">Máy Trạm</span>' : '<span class="badge bg-info">Mang Về</span>';
-                          
-                          html += `
-                            <div class="card mb-3 border-warning bg-dark text-white">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2">
-                                        <h6 class="fw-bold text-warning mb-0">Order #${d.id} - ${source}</h6>
-                                        ${typeBadge}
-                                    </div>
-                                    <ul class="small text-light ps-3 mb-2">${itemsHtml}</ul>
-                                    <div class="d-flex justify-content-between align-items-center mt-3">
-                                        <span class="fs-5 fw-bold text-danger">${formatCurrency(d.tong_tien)}</span>
-                                        <button class="btn btn-success btn-sm pay-debt-btn" onclick="payDebt(${d.id})">
-                                            <i class="bi bi-check-lg"></i> Thu Tiền
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                          `;
-                      });
-                  }
-                  debtListContainer.innerHTML = html;
-                  if(totalDebtAmountEl) totalDebtAmountEl.textContent = formatCurrency(total);
-              }
-          } catch (e) { console.error("Lỗi tải nợ:", e); }
-      };
-
-      // 4. Xử lý thanh toán nợ
-      window.payDebt = async function(orderId) {
-          if(!confirm(`Xác nhận đã thu tiền cho Order #${orderId}?`)) return;
-          try {
-              const res = await postData(`/order/${orderId}/pay-debt/`, {});
-              alert(res.success);
-              loadDebtList(true);
-              updateCaInfo(); // Cập nhật doanh thu ca
-          } catch (e) { alert("Lỗi: " + e.message); }
-      }
-
-      // 5. Sự kiện Form
-      // Bắt đầu ca
-      document.getElementById('startShiftForm')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const data = {
-              loai_ca_id: document.getElementById('loai_ca_id').value,
-              tien_mat_ban_dau: document.getElementById('tien_mat_ban_dau').value
-          };
-          try {
-              await postData('/ca/bat-dau/', data);
-              alert("Đã bắt đầu ca thành công!");
-              updateCaInfo();
-          } catch (e) { alert(e.message); }
-      });
-
-      // Kết thúc ca
-      ketThucCaBtn.addEventListener('click', () => endShiftModal.show());
-      
-      document.getElementById('endShiftForm')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const actual = document.getElementById('end-shift-actual-cash').value;
-          try {
-              await postData('/ca/ket-thuc/', { tien_mat_cuoi_ca: actual });
-              alert("Ca làm việc đã kết thúc. Hệ thống sẽ đăng xuất.");
-              window.location.href = "/logout/";
-          } catch (e) { alert(e.message); }
-      });
-
-      // Khi mở Offcanvas nợ -> Load danh sách
-      document.getElementById('debtOffcanvas')?.addEventListener('shown.bs.offcanvas', () => loadDebtList(true));
-
-      // --- WEBSOCKET & NOTIFICATION (TING TING) ---
-      const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-      const wsUrl = wsProtocol + window.location.host + "/ws/dashboard/summary/";
-      
-      const posSocket = new WebSocket(wsUrl);
-      const notifSound = document.getElementById('notif-sound');
-      const orderToastEl = document.getElementById('orderToast');
-      const orderToast = new bootstrap.Toast(orderToastEl);
-
-      posSocket.onmessage = function(e) {
-          const data = JSON.parse(e.data);
-          
-          // Luôn cập nhật số liệu khi có tín hiệu bất kỳ
-          if (data.data) {
-              loadDebtList(false); // Cập nhật số đỏ
-              // Nếu đang mở bảng nợ thì cập nhật list luôn
-              if (document.getElementById('debtOffcanvas').classList.contains('show')) {
-                  loadDebtList(true);
-              }
-          }
-
-          // Xử lý tín hiệu ORDER MỚI
-          if (data.data && data.data.signal_type === 'NEW_ORDER') {
-              // 1. Âm thanh
-              notifSound.currentTime = 0;
-              notifSound.play().catch(err => console.log("Sound blocked:", err));
-
-              // 2. Toast
-              document.getElementById('toast-title').textContent = data.data.message;
-              document.getElementById('toast-amount').textContent = `Tổng: ${data.data.amount}`;
-              orderToast.show();
-          }
-      };
-
-      // --- INIT ---
-      updateCaInfo();
-      // Auto refresh định kỳ để đảm bảo đồng bộ
-      setInterval(updateCaInfo, 60000);
-    });
-  </script>
 </body>
 </html>

@@ -1,42 +1,27 @@
-
-from django.shortcuts import render, get_object_or_404
-from .models import May, PhienSuDung
-from django.shortcuts import get_object_or_404, render, redirect # <<< CẦN CÓ
-from django.contrib.auth.decorators import login_required
-from django.urls import reverse_lazy
-from django.contrib.auth import get_user_model # <<< DÙNG ĐỂ TRUY CẬP CONSTANTS LOAI_TAI_KHOAN
+# quanly/views.py (MERGED & CLEANED)
 
 from decimal import Decimal
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 import math
-from .models import May
 
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
 from django.contrib.auth import get_user_model
 from django.utils import timezone
-from django.db.models import Sum
-from django.db.models.functions import TruncDate
-
-from django.db.models import Sum
-from django.utils import timezone
+from django.utils.timezone import make_aware
+from django.db.models import (
+    Sum, Max, Q, F, Value, DecimalField, Exists, OuterRef
+)
+from django.db.models.functions import Coalesce
 
 from .models import NhanVien, May, PhienSuDung, KhachHang, GiaoDichTaiChinh
 
 # Lấy custom user model (TaiKhoan)
 TaiKhoan = get_user_model()
-from .models import (
-    NhanVien,
-    May,
-    PhienSuDung,
-    GiaoDichTaiChinh,
-    KhachHang,
-)
 
 
 # <<< DECORATOR CHUYÊN BIỆT ĐỂ CHẶN ADMIN KHỎI POS >>>
-# Nếu là Admin, sẽ bị chuyển hướng đến Dashboard
 def cashier_access_required(view_func):
     """
     Decorator: Đảm bảo người dùng là Nhân viên (KHÔNG phải Admin), 
@@ -44,22 +29,19 @@ def cashier_access_required(view_func):
     """
     def wrapper(request, *args, **kwargs):
         user = request.user
-        
-        # 1. Nếu chưa đăng nhập, Django tự xử lý
+
+        # 1. Nếu chưa đăng nhập, Django tự xử lý (login_required sẽ redirect)
         if not user.is_authenticated:
-            # Sẽ được chuyển hướng đến LOGIN_URL của settings
-            return view_func(request, *args, **kwargs) 
-            
-        # 2. CHẶN ADMIN: Nếu là staff VÀ loai_tai_khoan là ADMIN -> Chuyển về Dashboard
+            return view_func(request, *args, **kwargs)
+
+        # 2. CHẶN ADMIN
         if user.is_staff and user.loai_tai_khoan == TaiKhoan.LoaiTaiKhoan.ADMIN:
-            return redirect(reverse_lazy('dashboard_home')) # <<< CHẶN VÀ CHUYỂN HƯỚNG
+            return redirect(reverse_lazy('dashboard_home'))
 
         # 3. Cho phép tiếp tục nếu là Nhân viên
         return view_func(request, *args, **kwargs)
-        
-    # Bọc wrapper bằng @login_required để đảm bảo user phải đăng nhập
-    # Note: Hàm này phải được đặt ngay trên các view
-    return login_required(wrapper) 
+
+    return login_required(wrapper)
 
 
 # -----------------------------------------------------------
@@ -82,14 +64,12 @@ def pos_view(request):
     active_machines = active_sessions_qs.values("may").distinct().count()
     usage_rate = round((active_machines / total_machines) * 100, 1) if total_machines else 0
 
-    # 2. Doanh thu hôm nay (từ các giao dịch thanh toán)
+    # 2. Doanh thu hôm nay (dùng khoảng thời gian aware)
+    start = make_aware(datetime.combine(today, time.min))
+    end = make_aware(datetime.combine(today, time.max))
+
     revenue_qs = GiaoDichTaiChinh.objects.filter(
-        thoi_gian_giao_dich__date=today,
-        loai_giao_dich__in=[
-            GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
-            GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
-            GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
-        ],
+        thoi_gian_giao_dich__range=(start, end)
     )
     today_revenue = revenue_qs.aggregate(total=Sum("so_tien"))["total"] or 0
 
@@ -105,13 +85,10 @@ def pos_view(request):
     daily_revenue = []
     for i in range(7):
         day = start_of_week + timedelta(days=i)
+        day_start = make_aware(datetime.combine(day, time.min))
+        day_end = make_aware(datetime.combine(day, time.max))
         total = GiaoDichTaiChinh.objects.filter(
-            thoi_gian_giao_dich__date=day,
-            loai_giao_dich__in=[
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
-            ],
+            thoi_gian_giao_dich__range=(day_start, day_end)
         ).aggregate(total=Sum("so_tien"))["total"] or 0
 
         daily_revenue.append({"label": labels[i], "value": float(total)})
@@ -127,7 +104,7 @@ def pos_view(request):
     free_length = circumference - used_length
     donut_dasharray = f"{used_length:.0f} {free_length:.0f}"
 
-    # 6. Khách hàng gần đây (không dùng điểm tích lũy)
+    # 6. Khách hàng gần đây
     recent_sessions = (
         PhienSuDung.objects.filter(khach_hang__isnull=False)
         .select_related("khach_hang__tai_khoan")
@@ -142,7 +119,6 @@ def pos_view(request):
         if not kh:
             continue
 
-        # KhachHang dùng primary key = tai_khoan, nên dùng pk
         if kh.pk in seen_ids:
             continue
         seen_ids.add(kh.pk)
@@ -157,7 +133,6 @@ def pos_view(request):
             }
         )
 
-        # Lấy tối đa 5 khách gần nhất
         if len(recent_customers) >= 5:
             break
 
@@ -168,7 +143,7 @@ def pos_view(request):
         "usage_rate": usage_rate,
         "today_revenue": today_revenue,
         "online_customers_count": online_customers_count,
-        "daily_revenue": daily_revenue,
+        "weekly_revenue": daily_revenue,   # dùng key mới
         "donut_dasharray": donut_dasharray,
         "recent_customers": recent_customers,
     }
@@ -176,27 +151,68 @@ def pos_view(request):
     return render(request, "quanly/pos.html", context)
 
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
+@cashier_access_required
 def order_view(request):
     """View để hiển thị trang Order dịch vụ."""
     return render(request, 'quanly/order.html')
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
+
+@cashier_access_required
 def retail_order_view(request):
     """View để hiển thị trang POS Bán Lẻ chuyên dụng."""
     return render(request, 'quanly/retail_order.html')
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
+
+@cashier_access_required
 def inventory_view(request):
     """View để hiển thị trang Quản Lý Kho."""
     return render(request, 'quanly/inventory.html')
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
-def customer_management_view(request):
-    """View để hiển thị trang Quản lý khách hàng."""
-    return render(request, 'quanly/customer_management.html')
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
+@cashier_access_required
+def customer_management_view(request):
+    """View hiển thị danh sách khách hàng với dữ liệu JSON đầy đủ."""
+
+    is_online_subquery = PhienSuDung.objects.filter(
+        khach_hang=OuterRef('pk'),
+        trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA,
+    )
+
+    customers = KhachHang.objects.select_related('tai_khoan').annotate(
+        tong_nap_tinh_toan=Coalesce(
+            Sum(
+                'giaodichtaichinh__so_tien',
+                filter=Q(giaodichtaichinh__so_tien__gt=0)
+            ),
+            Value(0),
+            output_field=DecimalField()
+        ),
+        lan_cuoi_tinh_toan=Max('phiensudung__thoi_gian_bat_dau'),
+        dang_online=Exists(is_online_subquery),
+    ).order_by('-dang_online', '-lan_cuoi_tinh_toan')
+
+    customer_data = []
+    for c in customers:
+        customer_data.append({
+            "tai_khoan_id": c.pk,
+            "username": c.username,
+            "so_du": float(c.so_du),
+            "tong_doanh_thu": float(c.tong_nap_tinh_toan),
+            "lan_cuoi": (
+                c.lan_cuoi_tinh_toan.strftime('%H:%M %d/%m/%Y')
+                if c.lan_cuoi_tinh_toan else "Chưa truy cập"
+            ),
+            "is_active": c.tai_khoan.is_active,
+            "is_online": c.dang_online,
+        })
+
+    context = {
+        'full_customer_data': customer_data,
+    }
+    return render(request, 'quanly/customer_management.html', context)
+
+
+@cashier_access_required
 def reports_view(request):
     """View để hiển thị trang Báo cáo và Lịch sử."""
     staffs = NhanVien.objects.select_related('tai_khoan').all()
@@ -205,9 +221,11 @@ def reports_view(request):
     }
     return render(request, 'quanly/reports.html', context)
 
-@cashier_access_required # <<< DÙNG DECORATOR MỚI
+
+@cashier_access_required
 def machine_map_view(request):
     return render(request, "quanly/machine_map.html")
+
 
 def _time_ago_label(dt):
     if not dt:
@@ -228,20 +246,25 @@ def _time_ago_label(dt):
 
 
 def client_machine_view(request, pk):
+    """View hiển thị màn hình client theo từng máy."""
     may = get_object_or_404(May, pk=pk)
-    
-    # Lấy phiên đang chạy (nếu có)
+
     phien_dang_chay = PhienSuDung.objects.filter(
-        may=may, 
+        may=may,
         trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA
     ).first()
-    
+
     context = {
         'may': may,
-        # Nếu có phiên thì lấy ID, không thì None
         'phien_id': phien_dang_chay.id if phien_dang_chay else None,
-        # Lấy thêm tên khách để hiển thị luôn nếu lỡ F5
-        'khach_hang_ten': phien_dang_chay.khach_hang.username if (phien_dang_chay and phien_dang_chay.khach_hang) else "Khách Vãng Lai",
-        'thoi_gian_bat_dau': phien_dang_chay.thoi_gian_bat_dau.isoformat() if phien_dang_chay else None
+        'khach_hang_ten': (
+            phien_dang_chay.khach_hang.username
+            if (phien_dang_chay and phien_dang_chay.khach_hang)
+            else "Khách Vãng Lai"
+        ),
+        'thoi_gian_bat_dau': (
+            phien_dang_chay.thoi_gian_bat_dau.isoformat()
+            if phien_dang_chay else None
+        ),
     }
     return render(request, 'quanly/client_screen.html', context)

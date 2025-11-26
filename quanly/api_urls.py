@@ -51,5 +51,6 @@ urlpatterns = [
     path('bao-cao/ca/<int:pk>/xuat-excel/', api_views.XuatBaoCaoChiTietCaAPIView.as_view(), name='api_xuat_ca_excel'),
     path('client/<int:pk>/login/', api_views.ClientLoginAPIView.as_view(), name='api_client_login'),
     path('client/<int:pk>/logout/', api_views.ClientLogoutAPIView.as_view(), name='api_client_logout'),
+    
 ]
 

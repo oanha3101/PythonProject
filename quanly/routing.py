@@ -3,8 +3,10 @@ from django.urls import re_path
 from . import consumers
 
 websocket_urlpatterns = [
-    # Đường dẫn cho Máy Trạm kết nối
+    # Máy trạm kết nối
     re_path(r'ws/client/(?P<pk>\d+)/$', consumers.MachineClientConsumer.as_asgi()),
+    # POS kết nối (MỚI)
+    re_path(r'ws/pos/chat/$', consumers.PosConsumer.as_asgi()),
 ]
 
 worker_urlpatterns = [

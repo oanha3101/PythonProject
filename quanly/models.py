@@ -420,4 +420,21 @@ class ThongBao(models.Model):
     def __str__(self):
         return f"[{self.get_loai_canh_bao_display()}] {self.tieu_de}"
     
-    
+# quanly/models.py
+
+# ... (các model cũ giữ nguyên) ...
+
+class TinNhan(models.Model):
+    may = models.ForeignKey(May, on_delete=models.CASCADE, related_name='cac_tin_nhan')
+    noi_dung = models.TextField()
+    # True: Nhân viên gửi cho Khách | False: Khách gửi cho Nhân viên
+    is_tu_nhan_vien = models.BooleanField(default=False) 
+    thoi_gian = models.DateTimeField(auto_now_add=True)
+    da_doc = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['thoi_gian']
+
+    def __str__(self):
+        sender = "NV" if self.is_tu_nhan_vien else f"{self.may.ten_may}"
+        return f"[{sender}] {self.noi_dung}"

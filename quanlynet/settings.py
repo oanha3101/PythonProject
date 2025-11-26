@@ -74,6 +74,23 @@ TEMPLATES = [
         },
     },
 ]
+CELERY_BEAT_SCHEDULE = {
+    'auto-shutdown-sessions-every-30-seconds': {
+        'task': 'quanly.tasks.auto_shutdown_task',
+        'schedule': 30.0,  # chạy mỗi 30 giây
+    },
+}
+USE_L10N = True
+USE_THOUSAND_SEPARATOR = True
+
+THOUSAND_SEPARATOR = '.'
+DECIMAL_SEPARATOR = ','
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+    BASE_DIR / "quanly" / "static",
+]
+
 
 # ==============================================================================
 # 3. CẤU HÌNH SERVER (WSGI & ASGI)
@@ -139,9 +156,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
-]
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

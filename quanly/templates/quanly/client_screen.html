@@ -549,7 +549,126 @@
         #search-menu::placeholder {
             color: rgba(148, 163, 184, 0.5) !important;
         }
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 10000;
+            font-family: 'Inter', sans-serif;
+        }
+        .chat-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f2ff, #0066ff);
+            border: none;
+            color: #000;
+            font-size: 24px;
+            box-shadow: 0 0 20px #00f2ff;
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        .chat-toggle-btn:hover { transform: scale(1.1); }
+        
+        .notification-badge {
+            position: absolute;
+            top: 0; right: 0;
+            background: #ff006e;
+            color: white;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: rgba(10, 14, 30, 0.95);
+            border: 2px solid #00f2ff;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), transparent);
+            padding: 15px;
+            color: #00f2ff;
+            font-weight: bold;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-msg {
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+        .chat-msg.system {
+            align-self: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 12px;
+        }
+        .chat-msg.sent {
+            align-self: flex-end;
+            background: rgba(0, 242, 255, 0.2);
+            border: 1px solid #00f2ff;
+            color: #fff;
+            border-bottom-right-radius: 0;
+        }
+        .chat-msg.received {
+            align-self: flex-start;
+            background: rgba(255, 0, 110, 0.2);
+            border: 1px solid #ff006e;
+            color: #fff;
+            border-bottom-left-radius: 0;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid rgba(0, 242, 255, 0.3);
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input-area input {
+            flex: 1;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #00f2ff;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            outline: none;
+        }
+        .chat-input-area button {
+            background: #00f2ff;
+            border: none;
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
     </style>
+    <!-- Paste lại toàn bộ CSS cũ của bạn vào đây nếu bạn copy đè -->
 </head>
 <body>
 
@@ -611,10 +730,16 @@
                     <span>Thời gian dùng</span>
                     <span id="duration">00:00</span>
                 </div>
+                <!-- SỬA PHẦN HIỂN THỊ NÀY -->
+                <div class="info-row">
+                    <span>Thời gian còn</span>
+                    <span id="remaining-time-display" class="text-warning">--:--</span>
+                </div>
                 <div class="info-row" id="balance-row">
                     <span>Số dư TK</span>
-                    <span id="balance">0 VNĐ</span>
+                    <span id="balance">Đang tính...</span>
                 </div>
+                <!-- KẾT THÚC SỬA -->
             </div>
 
             <button class="floating-btn" data-bs-toggle="modal" data-bs-target="#orderModal">
@@ -673,8 +798,39 @@
             </div>
         </div>
     </div>
+     <!-- === CHAT BUTTON & BOX === -->
+    <div class="chat-widget">
+        <button class="chat-toggle-btn" id="chat-toggle">
+            <i class="bi bi-chat-dots-fill"></i>
+            <span class="notification-badge d-none" id="chat-badge">!</span>
+        </button>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <div class="chat-box d-none" id="chat-box">
+            <div class="chat-header">
+                <span><i class="bi bi-headset me-2"></i>Hỗ Trợ / Gọi NV</span>
+                <button class="btn-close btn-close-white" id="close-chat"></button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-msg system">
+                    Chào bạn! Cần hỗ trợ gì cứ nhắn tại đây nhé.
+                </div>
+                <!-- Tin nhắn sẽ được thêm vào đây -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Nhập tin nhắn...">
+                <button id="send-chat"><i class="bi bi-send-fill"></i></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FILE ÂM THANH CẢNH BÁO -->
+    <audio id="warning-sound" preload="auto">
+        <!-- Âm thanh chuông báo (bạn có thể thay bằng file trong static) -->
+        <source src="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3" type="audio/mpeg">
+    </audio>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // --- CONFIG ---
         const machineId = {{ may.id }};
@@ -685,7 +841,7 @@
         const currentCustomerName = "{{ khach_hang_ten|default:'Khách Vãng Lai' }}";
         const currentStartTime = "{{ thoi_gian_bat_dau|default:'' }}";
 
-        // --- HELPER: getCookie (ĐƯA LÊN ĐẦU ĐỂ KHÔNG BỊ LỖI NOT DEFINED) ---
+        // --- HELPER: getCookie ---
         function getCookie(name) {
             let cookieValue = null;
             if (document.cookie && document.cookie !== '') {
@@ -703,6 +859,13 @@
         
         const formatCurrency = (v) => parseInt(v).toLocaleString('vi-VN') + ' VNĐ';
         const formatTime = (date) => date ? date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'}) : '--:--';
+        const formatDurationHMS = (sec) => {
+            if (sec < 0) return "∞";
+            const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+            const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        };
 
         // --- DOM ELEMENTS ---
         const lockScreen = document.getElementById('lock-screen');
@@ -710,22 +873,36 @@
         const startTimeEl = document.getElementById('start-time');
         const durationEl = document.getElementById('duration');
         const balanceEl = document.getElementById('balance');
+        const remainingTimeEl = document.getElementById('remaining-time-display');
         
+        // --- CHAT ELEMENTS ---
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatBox = document.getElementById('chat-box');
+        const closeChat = document.getElementById('close-chat');
+        const chatInput = document.getElementById('chat-input');
+        const sendChatBtn = document.getElementById('send-chat');
+        const chatMsgs = document.getElementById('chat-messages');
+        const chatBadge = document.getElementById('chat-badge');
+
         // --- STATE ---
         let sessionData = {
             startTime: currentStartTime ? new Date(currentStartTime) : null,
             phienId: currentPhienId
         };
+        let clientState = {
+            remainingSeconds: -1,
+            isPrepaid: false,
+            lastWarningMinute: -1
+        };
+        
         let cart = {};
         let menuItems = [];
-        let categories = new Set();
 
         // --- VIEW LOGIC ---
         function updateLockState(isLocked) {
             if (isLocked) {
                 lockScreen.style.transform = "translateY(0)";
                 document.title = "MÁY ĐANG KHÓA";
-                // Reset form login nếu có
                 document.getElementById('login-form-container')?.classList.remove('d-none');
                 document.getElementById('login-loading')?.classList.add('d-none');
                 document.getElementById('login-password').value = '';
@@ -741,7 +918,105 @@
             updateLockState(false);
         }
 
-        // --- LOGIC ĐĂNG NHẬP TẠI MÁY (LOGIN) ---
+        // --- HÀM PHÁT CẢNH BÁO ---
+        function playWarning(message) {
+            const audio = document.getElementById('warning-sound');
+            if(audio) {
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log("Autoplay blocked:", e));
+            }
+            
+            const toastHtml = `
+                <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 9999">
+                    <div class="toast show align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex">
+                            <div class="toast-body fs-5 fw-bold">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> ${message}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', toastHtml);
+            setTimeout(() => {
+                const toasts = document.querySelectorAll('.toast-container');
+                toasts.forEach(t => t.remove());
+            }, 5000);
+        }
+
+        // --- LOGIC CHAT ---
+        chatToggle.addEventListener('click', () => {
+            chatBox.classList.remove('d-none');
+            chatToggle.classList.add('d-none');
+            chatBadge.classList.add('d-none');
+            scrollToBottom();
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatBox.classList.add('d-none');
+            chatToggle.classList.remove('d-none');
+        });
+
+        function sendMessage() {
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+            socket.send(JSON.stringify({
+                action: 'CHAT_CLIENT_TO_SERVER',
+                message: msg
+            }));
+            chatInput.value = '';
+        }
+
+        sendChatBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') sendMessage(); });
+
+        function appendMessage(msg, type) {
+            const div = document.createElement('div');
+            div.className = `chat-msg ${type}`;
+            div.textContent = msg;
+            chatMsgs.appendChild(div);
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        }
+ // 👇👇👇 CHÈN HÀM NÀY VÀO ĐÂY 👇👇👇
+        async function loadChatHistory() {
+            try {
+                // Gọi API lấy lịch sử
+                const response = await fetch(`/api/chat/history/${machineId}/`);
+                if (!response.ok) return;
+                
+                const history = await response.json();
+                
+                // Nếu có lịch sử thì xóa tin nhắn mặc định đi
+                if (history.length > 0) {
+                    chatMsgs.innerHTML = ''; 
+                    // Thêm lại tin nhắn chào mừng hệ thống (nếu muốn)
+                    const sysDiv = document.createElement('div');
+                    sysDiv.className = 'chat-msg system';
+                    sysDiv.textContent = 'Chào bạn! Cần hỗ trợ gì cứ nhắn tại đây nhé.';
+                    chatMsgs.appendChild(sysDiv);
+                }
+
+                // Duyệt qua từng tin nhắn và hiển thị
+                history.forEach(msg => {
+                    // is_tu_nhan_vien = true (NV gửi) -> 'received' (màu hồng/trắng)
+                    // is_tu_nhan_vien = false (Khách gửi) -> 'sent' (màu xanh)
+                    const type = msg.is_tu_nhan_vien ? 'received' : 'sent';
+                    appendMessage(msg.noi_dung, type);
+                });
+                
+                scrollToBottom();
+            } catch (e) {
+                console.error("Lỗi load chat history:", e);
+            }
+        }
+        // 👆👆👆 KẾT THÚC CHÈN 👆👆👆
+
+        // --- LOGIC ĐĂNG NHẬP ---
         const btnLogin = document.getElementById('btn-client-login');
         const loginError = document.getElementById('login-error');
         
@@ -754,7 +1029,6 @@
                 return;
             }
 
-            // UI Loading
             loginError.textContent = "";
             document.getElementById('login-form-container').classList.add('d-none');
             document.getElementById('login-loading').classList.remove('d-none');
@@ -771,8 +1045,6 @@
 
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || "Đăng nhập thất bại");
-                
-                // Thành công -> WebSocket sẽ tự mở khóa
             } catch (e) {
                 loginError.textContent = e.message;
                 document.getElementById('login-form-container').classList.remove('d-none');
@@ -787,12 +1059,11 @@
             });
         }
 
-        // --- LOGIC ĐĂNG XUẤT (LOGOUT) ---
+        // --- LOGIC ĐĂNG XUẤT ---
         const btnLogout = document.getElementById('btn-logout');
         if(btnLogout) {
             btnLogout.addEventListener('click', async () => {
                 if(!confirm("Bạn có chắc muốn Đăng xuất / Trả máy?")) return;
-                
                 try {
                     const res = await fetch(`/pos/api/client/${machineId}/logout/`, {
                         method: 'POST',
@@ -801,10 +1072,10 @@
                             'X-CSRFToken': getCookie('csrftoken')
                         }
                     });
-                    const data = await res.json();
-                    if(!res.ok) throw new Error(data.error);
-                    
-                    // Thành công -> WebSocket sẽ tự khóa máy
+                    if(!res.ok) {
+                        const data = await res.json();
+                        throw new Error(data.error);
+                    }
                 } catch(e) {
                     alert("Lỗi đăng xuất: " + e.message);
                 }
@@ -818,27 +1089,101 @@
 
         socket.onmessage = function(e) {
             const data = JSON.parse(e.data);
+            
+            // --- XỬ LÝ TRẠNG THÁI MÁY ---
             if (data.action === 'UNLOCK') {
                 userNameEl.textContent = data.customer;
                 sessionData.startTime = new Date();
                 sessionData.phienId = data.phien_id;
                 startTimeEl.textContent = formatTime(sessionData.startTime);
                 updateLockState(false);
-                new Audio('https://freesound.org/data/previews/171/171671_2437358-lq.mp3').play().catch(()=>{});
                 loadMenu();
+                
+                // Reset state
+                clientState.remainingSeconds = -1;
+                clientState.lastWarningMinute = -1;
+                clientState.isPrepaid = false;
             } 
             else if (data.action === 'LOCK') {
                 updateLockState(true);
                 sessionData = { startTime: null, phienId: null };
                 if(data.reason) alert(data.reason);
             }
+            else if (data.action === 'UPDATE_STATUS') {
+                if (data.balance === "N/A") {
+                    balanceEl.innerText = "Trả Sau";
+                    balanceEl.className = "text-success fw-bold";
+                    clientState.isPrepaid = false;
+                    clientState.remainingSeconds = -1;
+                } else {
+                    balanceEl.innerText = formatCurrency(data.balance);
+                    balanceEl.className = "text-info fw-bold";
+                    clientState.isPrepaid = true;
+                    clientState.remainingSeconds = data.remaining_seconds;
+                }
+            }
+            
+            // --- XỬ LÝ TIN NHẮN CHAT ---
+            else if (data.action === 'NEW_CHAT_MESSAGE') {
+                if (data.is_staff) {
+                    appendMessage(data.message, 'received');
+                    playWarning("Có tin nhắn mới từ nhân viên");
+                    
+                    if(chatBox.classList.contains('d-none')) {
+                        chatBadge.classList.remove('d-none');
+                    }
+                } else {
+                    appendMessage(data.message, 'sent');
+                }
+            }
         };
 
-        // --- MENU & ORDER LOGIC (GIỮ NGUYÊN NHƯ CŨ) ---
-        // ... (Phần code loadMenu, renderMenu, addToCart cũ của bạn ở đây) ...
-        // Lưu ý: Trong hàm gửi order cũ, bạn đã dùng getCookie, giờ hàm getCookie đã được khai báo ở trên cùng nên sẽ không lỗi nữa.
-        
-        // (Để code gọn, mình chỉ paste lại phần gọi hàm menu)
+        // --- ĐỒNG HỒ CLIENT (Chạy mỗi giây) ---
+        setInterval(() => {
+            // 1. Thời gian sử dụng (tăng dần)
+            if (sessionData.startTime) {
+                const diff = Math.floor((new Date() - sessionData.startTime) / 1000);
+                const h = Math.floor(diff / 3600).toString().padStart(2, '0');
+                const m = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');
+                durationEl.textContent = `${h}:${m}`;
+            }
+
+            // 2. Đếm ngược thời gian còn lại (giảm dần)
+            if (clientState.isPrepaid && clientState.remainingSeconds > 0) {
+                clientState.remainingSeconds--;
+                remainingTimeEl.textContent = formatDurationHMS(clientState.remainingSeconds);
+                
+                if(clientState.remainingSeconds < 300) {
+                    remainingTimeEl.className = "text-danger fw-bold blink"; 
+                } else {
+                    remainingTimeEl.className = "text-warning";
+                }
+
+                const minutesLeft = Math.floor(clientState.remainingSeconds / 60);
+                if (minutesLeft !== clientState.lastWarningMinute) {
+                    if (minutesLeft === 10) {
+                        playWarning("Sắp hết giờ: Còn 10 phút!");
+                        clientState.lastWarningMinute = 10;
+                    }
+                    else if (minutesLeft === 5) {
+                        playWarning("Cảnh báo: Còn 5 phút!");
+                        clientState.lastWarningMinute = 5;
+                    }
+                    else if (minutesLeft === 1) {
+                        playWarning("Sắp tắt máy: Còn 1 phút! Vui lòng nạp thêm.");
+                        clientState.lastWarningMinute = 1;
+                    }
+                }
+            } else if (!clientState.isPrepaid) {
+                remainingTimeEl.textContent = "∞";
+                remainingTimeEl.className = "text-success";
+            } else if (clientState.isPrepaid && clientState.remainingSeconds <= 0) {
+                remainingTimeEl.textContent = "00:00:00";
+                remainingTimeEl.className = "text-danger fw-bold";
+            }
+        }, 1000);
+
+        // --- MENU & ORDER LOGIC ---
         async function loadMenu() {
             const menuGrid = document.getElementById('menu-grid-container');
             const catSidebar = document.getElementById('category-sidebar');
@@ -848,17 +1193,15 @@
                 if(!res.ok) throw new Error("Lỗi tải menu");
                 menuItems = await res.json();
                 
-                // Render Categories
                 const cats = new Set(menuItems.map(i => i.danh_muc));
                 let html = `<button class="cat-btn active" onclick="filterMenu('all', this)"><i class="bi bi-grid-fill"></i> Tất Cả</button>`;
                 cats.forEach(cat => {
                     html += `<button class="cat-btn" onclick="filterMenu('${cat}', this)"><i class="bi bi-tag-fill"></i> ${cat}</button>`;
                 });
                 catSidebar.innerHTML = html;
-                
                 renderMenu(menuItems);
             } catch (e) {
-                menuGrid.innerHTML = '<p class="text-danger text-center pt-5">Lỗi kết nối.</p>';
+                menuGrid.innerHTML = '<p class="text-danger text-center pt-5">Lỗi kết nối menu.</p>';
             }
         }
 
@@ -931,7 +1274,7 @@
 
         document.getElementById('btn-send-order').addEventListener('click', async function() {
             if (Object.keys(cart).length === 0) return alert("Giỏ hàng trống!");
-            if (!sessionData.phienId) return alert("Lỗi phiên!");
+            if (!sessionData.phienId) return alert("Lỗi phiên! Vui lòng tải lại trang.");
 
             const btn = this;
             btn.disabled = true;
@@ -952,9 +1295,12 @@
                 });
                 const data = await res.json();
                 if(!res.ok) throw new Error(data.error);
-                alert("✅ Đã gửi yêu cầu!");
+                
+                alert("✅ Đã gửi yêu cầu thành công!");
                 cart = {}; updateCartUI();
-                bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+                modal.hide();
+                
             } catch (e) {
                 alert("❌ " + e.message);
             } finally {
@@ -962,20 +1308,13 @@
                 btn.innerHTML = '<i class="bi bi-send-fill me-2"></i> Gửi Yêu Cầu';
             }
         });
+        
 
-        // Auto load menu khi mở modal
-        document.getElementById('orderModal').addEventListener('show.bs.modal', loadMenu);
-
-        // Đồng hồ
-        setInterval(() => {
-            if (sessionData.startTime) {
-                const diff = Math.floor((new Date() - sessionData.startTime) / 1000);
-                const h = Math.floor(diff / 3600).toString().padStart(2, '0');
-                const m = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');
-                document.getElementById('duration').textContent = `${h}:${m}`;
-            }
-        }, 1000);
-
-    </script>
+        // Auto load menu
+        document.getElementById('orderModal').addEventListener('show.bs.modal', () => {
+            if(menuItems.length === 0) loadMenu();
+        });
+loadChatHistory(); 
+    </script>   
 </body>
 </html>
