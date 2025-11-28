@@ -15,30 +15,87 @@
 <div class="row">
     <div class="col-lg-8">
         <div class="page-header">
-            <!-- <h3><i class="bi bi-grid-3x3-gap-fill me-2"></i>Sơ Đồ Máy</h3> -->
-            <div class="filter-tabs" id="filter-buttons">
-                <button type="button" class="btn btn-outline-secondary active" data-filter="all">Tất Cả</button>
-                <button type="button" class="btn btn-outline-success" data-filter="DANG_SU_DUNG">Đang sử dụng</button>
-                <button type="button" class="btn btn-outline-primary" data-filter="TRONG">Trống</button>
-                <button type="button" class="btn btn-outline-danger" data-filter="HONG">Hỏng</button>
+            <div class="machine-toolbar">
+                <div class="filter-tabs" id="filter-buttons">
+                    <button type="button" class="btn btn-outline-secondary active" data-filter="all">Tất Cả</button>
+                    <button type="button" class="btn btn-outline-success" data-filter="DANG_SU_DUNG">Đang dùng</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="TRONG">Trống</button>
+                    <button type="button" class="btn btn-outline-danger" data-filter="HONG">Hỏng</button>
+                </div>
+
+                <div class="machine-toolbar-right">
+                    <div class="btn-group me-2" role="group" aria-label="View Mode">
+                        <button type="button" class="btn btn-outline-secondary active" id="btn-view-grid" title="Xem dạng lưới">
+                            <i class="bi bi-grid-fill"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" id="btn-view-list" title="Xem dạng danh sách">
+                            <i class="bi bi-list-ul"></i>
+                        </button>
+                    </div>
+
+                    <div class="machine-search">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="machine-search-input" class="machine-search-input" placeholder="Tìm tên máy...">
+                    </div>
+
+                    <select id="machine-type-filter" class="machine-filter-select">
+                        <option value="all">Tất cả loại</option>
+                        <option value="normal">Máy thường</option>
+                        <option value="vip">Máy VIP</option>
+                        <option value="couple">Máy couple</option>
+                    </select>
+                </div>
             </div>
         </div>
-        <div class="may-grid" id="may-container">
-            <div class="text-center p-5 col-12">
-                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
-                <p class="mt-3">Đang tải dữ liệu máy...</p>
+
+        <div id="view-mode-grid">
+            <div class="may-grid" id="may-container">
+                <div class="text-center p-5 col-12">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-3">Đang tải dữ liệu máy...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-mode-list" class="d-none">
+            <div class="machine-table-wrapper mt-0">
+                <div class="machine-table-header">
+                    <div>
+                        <h5>Danh sách chi tiết</h5>
+                    </div>
+                    <span id="machine-count-text" class="machine-count-text">...</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table machine-table mb-0 align-middle table-hover">
+                        <thead>
+                            <tr>
+                                <th>Tên máy</th>
+                                <th>Loại</th>
+                                <th>Trạng thái</th>
+                                <th>Khách hàng</th>
+                                <th>Bắt đầu</th>
+                                <th>Thời gian</th>
+                                <th class="text-end">Tiền giờ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="machine-table-body">
+                            </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="col-lg-4">
         <div class="task-panel" id="task-panel">
             <div class="card shadow-sm" id="task-panel-placeholder">
                 <div class="card-body text-center py-5">
                     <i class="bi bi-pc-display fs-1" style="color: #3f3f46;"></i>
                     <h5 class="mt-2">Chọn máy để xem chi tiết</h5>
-                    <p class="text-muted small">Click vào một máy bất kỳ để bắt đầu</p>
+                    <p class="text-muted small">Click vào máy hoặc dòng trong bảng để thao tác</p>
                 </div>
             </div>
+            
             <div class="card shadow-sm d-none" id="task-panel-machine-view">
                 <div class="card-header"><h5 class="mb-0" id="machine-view-ten-may"></h5></div>
                 <div class="card-body">
@@ -51,7 +108,7 @@
                         <h6>Chi phí tạm tính</h6>
                         <p class="mb-1"><strong>Tiền giờ:</strong> <span id="machine-view-tien-gio">0 VNĐ</span></p>
                         <p class="mb-1"><strong>Tiền dịch vụ:</strong> <span id="machine-view-tien-dv">0 VNĐ</span></p>
-                        <p class="mb-1 text-success"><strong>Giảm giá dịch vụ:</strong> <span id="machine-view-tien-giam-gia" class="float-end">- 0 VNĐ</span></p>
+                        <p class="mb-1 text-success"><strong>Giảm giá:</strong> <span id="machine-view-tien-giam-gia" class="float-end">- 0 VNĐ</span></p>
                         <h5 class="text-danger mt-3">Tổng cộng: <span id="machine-view-tong-cong" class="fw-bold">0 VNĐ</span></h5>
                     </div>
                     <hr>
@@ -61,384 +118,7 @@
         </div>
     </div>
 </div>
-{% endblock %}
-{% block extra_js %}
-<script src="{% static 'js/machine_map.js' %}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script>
-    function openOrderWindowForSession(sessionId, machineName, hinhThuc) {
-        const url = `/pos/order/?phien_id=${sessionId}&may_ten=${encodeURIComponent(machineName)}&hinh_thuc=${hinhThuc}`;
-        window.open(url, 'OrderWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes');
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        // --- STATE & SELECTORS ---
-        let mayDataStore = [];
-        let customers = [];
-        let selectedMayId = null;
-        
-        const mayContainer = document.getElementById('may-container');
-        const taskPanelPlaceholder = document.getElementById('task-panel-placeholder');
-        const taskPanelMachineView = document.getElementById('task-panel-machine-view');
-        const filterButtons = document.getElementById('filter-buttons');
-        const API_BASE_URL = '/api';
-
-        // Modals & Forms
-        const depositModal = new bootstrap.Modal(document.getElementById('depositModal'));
-        const openForMemberModal = new bootstrap.Modal(document.getElementById('openForMemberModal'));
-        const depositForm = document.getElementById('depositForm');
-        
-        // --- END SHIFT MODAL ELEMENTS ---
-        const ketThucCaBtn = document.getElementById('ket-thuc-ca-btn');
-        const endShiftModalEl = document.getElementById('endShiftModal');
-        const endShiftModal = endShiftModalEl ? new bootstrap.Modal(endShiftModalEl) : null;
-        const endShiftForm = document.getElementById('endShiftForm');
-        // ---
-
-        // --- HELPER & API FUNCTIONS ---
-        function getCookie(name) { let cV = null; if (document.cookie && document.cookie !== '') { const c = document.cookie.split(';'); for (let i = 0; i < c.length; i++) { const cK = c[i].trim(); if (cK.substring(0, name.length + 1) === (name + '=')) { cV = decodeURIComponent(cK.substring(name.length + 1)); break; } } } return cV; }
-        const csrftoken = getCookie('csrftoken');
-        const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
-        const formatDateTime = (iso) => iso ? new Date(iso).toLocaleString('vi-VN') : 'N/A';
-        const formatDuration = (sec) => {
-            if (isNaN(sec) || sec < 0) return "00:00:00";
-            const h = Math.floor(sec / 3600).toString().padStart(2, '0');
-            const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
-            const s = Math.floor(sec % 60).toString().padStart(2, '0');
-            return `${h}:${m}:${s}`;
-        };
-
-        const apiRequest = async (url, options = {}) => {
-            try {
-                options.headers = { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken, ...options.headers };
-                const response = await fetch(`${API_BASE_URL}${url}`, options);
-                if (response.status === 204) return null;
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || JSON.stringify(result));
-                return result;
-            } catch (e) { throw e; }
-        };
-
-        // --- RENDER FUNCTIONS (Giữ nguyên) ---
-        function renderMayGrid(data, filter = 'all') {
-            const filteredData = filter === 'all' ? data : data.filter(may => may.trang_thai === filter);
-            mayContainer.innerHTML = '';
-            if (filteredData.length === 0) {
-                 mayContainer.innerHTML = '<p class="text-muted col-12 text-center">Không có máy nào ở trạng thái này.</p>';
-                 return;
-            }
-            filteredData.forEach(may => {
-                let statusClass, statusText, statusType;
-                switch (may.trang_thai) {
-                    case 'DANG_SU_DUNG': 
-                        statusClass = 'text-bg-success'; 
-                        statusText = 'Đang dùng'; 
-                        statusType = 'status-used';
-                        break;
-                    case 'TRONG': 
-                        statusClass = 'text-bg-primary'; 
-                        statusText = 'Trống'; 
-                        statusType = 'status-empty';
-                        break;
-                    case 'HONG': 
-                        statusClass = 'text-bg-danger'; 
-                        statusText = 'Hỏng'; 
-                        statusType = 'status-broken';
-                        break;
-                }
-                // --- PHÂN LOẠI LOẠI MÁY ---
-let typeClass = "";
-const loai = may.loai_may.ten_loai.toLowerCase();
-
-if (loai.includes("thường") || loai.includes("thuong")) {
-    typeClass = "type-normal";
-} else if (loai.includes("vip")) {
-    typeClass = "type-vip";
-} else if (loai.includes("couple")) {
-    typeClass = "type-couple";
-}
-                const isSelected = may.id === selectedMayId ? 'selected' : '';
-                const card = document.createElement('div');
-                card.className = `card may-card ${statusType} ${typeClass} ${isSelected}`;
-                card.dataset.mayId = may.id;
-                let phienHtml = '';
-                if (may.trang_thai === 'DANG_SU_DUNG' && may.phien_dang_chay) {
-                    phienHtml = `<div class="mt-2"><span class="time-used" data-start-time="${may.phien_dang_chay.thoi_gian_bat_dau}">00:00:00</span><p class="mb-0 small text-muted">${formatCurrency(may.loai_may.don_gia_gio)}/giờ</p></div>`;
-                }
-                card.innerHTML = `
-                    <div class="card-header">
-                        <span><i class="bi bi-pc-display me-1"></i> ${may.ten_may}</span>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text text-muted small">${may.loai_may.ten_loai}</p>
-                        <span class="badge ${statusClass}">
-                            <i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i>
-                            ${statusText}
-                        </span>
-                        ${phienHtml}
-                    </div>
-                `;
-                mayContainer.appendChild(card);
-            });
-        }
-        
-        function showTaskPanel(panelId) {
-            taskPanelPlaceholder.classList.toggle('d-none', !!panelId);
-            taskPanelMachineView.classList.toggle('d-none', panelId !== 'task-panel-machine-view');
-        }
-
-        async function renderTaskPanelForMachine(mayId) {
-            const may = mayDataStore.find(m => m.id === mayId);
-            if (!may) return;
-
-            const actionContainer = document.getElementById('machine-view-actions');
-            const infoPhienContainer = document.getElementById('machine-view-info-phien');
-
-            document.getElementById('machine-view-ten-may').innerHTML = `<i class="bi bi-pc-display me-2"></i>${may.ten_may}`;
-            
-            let statusBadge;
-            if (may.trang_thai === 'DANG_SU_DUNG') {
-                statusBadge = '<span class="badge text-bg-success"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> Đang dùng</span>';
-            } else if (may.trang_thai === 'TRONG') {
-                statusBadge = '<span class="badge text-bg-primary"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> Trống</span>';
-            } else {
-                statusBadge = '<span class="badge text-bg-danger"><i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> Hỏng</span>';
-            }
-            document.getElementById('machine-view-trang-thai').innerHTML = statusBadge;
-            
-            actionContainer.innerHTML = '';
-
-            if (may.trang_thai === 'TRONG') {
-                infoPhienContainer.style.display = 'none';
-                actionContainer.innerHTML = `
-                    <button class="btn btn-primary btn-lg" data-action="mo-may-vang-lai"><i class="bi bi-play-fill me-2"></i>Mở Máy (Vãng lai)</button>
-                    <button class="btn btn-info text-white btn-lg" data-action="mo-may-thanh-vien"><i class="bi bi-person-plus-fill me-2"></i>Mở Máy (Thành viên)</button>
-                `;
-            } else if (may.trang_thai === 'DANG_SU_DUNG' && may.phien_dang_chay) {
-                const phien = may.phien_dang_chay;
-                const phienData = await apiRequest(`/phien/${phien.id}/`);
-                
-                infoPhienContainer.style.display = 'block';
-                document.getElementById('machine-view-khach-hang').textContent = phien.khach_hang ? phien.khach_hang.username : 'Khách vãng lai';
-                document.getElementById('machine-view-bat-dau').textContent = formatDateTime(phien.thoi_gian_bat_dau);
-                
-                const startTime = new Date(phien.thoi_gian_bat_dau);
-                const durationSec = Math.floor((new Date() - startTime) / 1000);
-                const tienGio = (durationSec / 3600) * parseFloat(may.loai_may.don_gia_gio);
-                const tienDV = phienData ? parseFloat(phienData.cac_don_hang.reduce((sum, order) => sum + parseFloat(order.tong_tien), 0)) : 0;
-                const tienGiamGiaPhien = phienData ? parseFloat(phienData.tong_tien_giam_gia_phien) : 0;
-                
-                document.getElementById('machine-view-tien-gio').textContent = formatCurrency(tienGio);
-                document.getElementById('machine-view-tien-dv').textContent = formatCurrency(tienDV);
-                document.getElementById('machine-view-tien-giam-gia').textContent = `- ${formatCurrency(tienGiamGiaPhien)}`;
-                document.getElementById('machine-view-tong-cong').textContent = formatCurrency(tienGio + tienDV);
-
-                let depositButtonHtml = `<button class="btn btn-info text-white" disabled><i class="bi bi-cash-stack me-2"></i>Nạp Tiền</button>`;
-                if (phien.khach_hang) {
-                    depositButtonHtml = `<button class="btn btn-info text-white" data-action="nap-tien" data-customer-id="${phien.khach_hang.tai_khoan_id}" data-customer-name="${phien.khach_hang.username}"><i class="bi bi-cash-stack me-2"></i>Nạp Tiền</button>`;
-                }
-
-                actionContainer.innerHTML = `
-                    <button class="btn btn-success" onclick="openOrderWindowForSession(${phien.id}, '${may.ten_may}', '${phien.hinh_thuc}')"><i class="bi bi-cup-straw me-2"></i>Order Món</button>
-                    ${depositButtonHtml}
-                    <button class="btn btn-danger" data-action="tinh-tien"><i class="bi bi-x-circle me-2"></i>Tính Tiền & Đóng Máy</button>`;
-            } else {
-                infoPhienContainer.style.display = 'none';
-                actionContainer.innerHTML = `<div class="alert alert-danger">Máy đang hỏng</div>`;
-            }
-            showTaskPanel('task-panel-machine-view');
-        }
-
-        async function loadInitialData() {
-            try {
-                const [mayData, customerData] = await Promise.all([
-                    apiRequest('/may/'),
-                    apiRequest('/khach-hang/')
-                ]);
-                mayDataStore = mayData;
-                customers = customerData;
-                const activeFilter = filterButtons.querySelector('.active').dataset.filter;
-                renderMayGrid(mayDataStore, activeFilter);
-                if (selectedMayId) await renderTaskPanelForMachine(selectedMayId);
-            } catch (error) {
-                mayContainer.innerHTML = `<div class="alert alert-danger">Lỗi kết nối: ${error.message}</div>`;
-            }
-        }
-
-        function updateTimers() {
-            document.querySelectorAll('.time-used').forEach(el => {
-                const startTime = new Date(el.dataset.startTime);
-                const seconds = Math.floor((new Date() - startTime) / 1000);
-                el.textContent = formatDuration(seconds);
-                
-                if (selectedMayId && mayDataStore.length > 0) {
-                    const may = mayDataStore.find(m => m.id === selectedMayId);
-                    if (may && may.trang_thai === 'DANG_SU_DUNG' && may.phien_dang_chay) {
-                        const phien = may.phien_dang_chay;
-                        if(new Date(phien.thoi_gian_bat_dau).getTime() === startTime.getTime()) {
-                            const tienGio = (seconds / 3600) * parseFloat(may.loai_may.don_gia_gio);
-                            
-                            const tienDvText = document.getElementById('machine-view-tien-dv').textContent;
-                            const tienDV = parseFloat(tienDvText.replace(/[^\d,\.-]/g, '')) || 0;
-                            
-                            document.getElementById('machine-view-tien-gio').textContent = formatCurrency(tienGio);
-                            document.getElementById('machine-view-tong-cong').textContent = formatCurrency(tienGio + tienDV);
-                        }
-                    }
-                }
-            });
-        }
-
-        // --- EVENT HANDLERS ---
-        mayContainer.addEventListener('click', e => {
-            const card = e.target.closest('.may-card');
-            if (card) {
-                selectedMayId = parseInt(card.dataset.mayId);
-                const activeFilter = filterButtons.querySelector('.active').dataset.filter;
-                renderMayGrid(mayDataStore, activeFilter);
-                renderTaskPanelForMachine(selectedMayId);
-            }
-        });
-        
-        filterButtons.addEventListener('click', e => {
-            const button = e.target.closest('button');
-            if(button) {
-                filterButtons.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-                renderMayGrid(mayDataStore, button.dataset.filter);
-            }
-        });
-
-        taskPanelMachineView.addEventListener('click', async e => {
-            const button = e.target.closest('button');
-            if (!button) return;
-            const action = button.dataset.action;
-            const may = mayDataStore.find(m => m.id === selectedMayId);
-            if (!may) return;
-
-            if (action === 'mo-may-vang-lai') {
-                if (!confirm('Mở máy cho khách vãng lai?')) return;
-                try {
-                    const result = await apiRequest(`/may/${selectedMayId}/mo-may/`, { method: 'POST', body: JSON.stringify({}) });
-                    alert(result.success);
-                    await loadInitialData();
-                } catch (error) { alert(`Lỗi: ${error.message}`); }
-            } else if (action === 'mo-may-thanh-vien') {
-                document.getElementById('open-member-machine-id').value = selectedMayId;
-                document.getElementById('open-member-machine-name').textContent = may.ten_may;
-                document.getElementById('member-search-input').value = '';
-                document.getElementById('member-search-results').innerHTML = '';
-                openForMemberModal.show();
-            } else if (action === 'nap-tien') {
-                document.getElementById('deposit-modal-customer-id').value = button.dataset.customerId;
-                document.getElementById('deposit-modal-customer-name').textContent = button.dataset.customerName;
-                depositForm.reset();
-                document.getElementById('deposit-modal-error').classList.add('d-none');
-                depositModal.show();
-            } else if (action === 'tinh-tien' && may.phien_dang_chay) {
-                const phienId = may.phien_dang_chay.id;
-                if (!confirm(`Tính tiền và đóng máy ${may.ten_may}?`)) return;
-                try {
-                    const result = await apiRequest(`/phien/${phienId}/ket-thuc/`, { method: 'POST' });
-                    alert(`Đã kết thúc phiên thành công!\nTổng hóa đơn: ${formatCurrency(result.hoa_don.tong_tien)}\nGiảm giá: ${formatCurrency(result.hoa_don.tien_giam_gia)}`);
-                    selectedMayId = null;
-                    showTaskPanel(null);
-                    location.reload();
-                } catch (error) { alert(`Lỗi: ${error.message}`); }
-            }
-        });
-
-        depositForm.addEventListener('submit', async e => {
-            e.preventDefault();
-            const customerId = document.getElementById('deposit-modal-customer-id').value;
-            const amount = document.getElementById('deposit-modal-amount').value;
-            const errorDiv = document.getElementById('deposit-modal-error');
-            try {
-                await apiRequest(`/khach-hang/${customerId}/nap-tien/`, { method: 'POST', body: JSON.stringify({ so_tien: amount }) });
-                depositModal.hide();
-                alert(`Nạp ${formatCurrency(amount)} thành công!`);
-                location.reload();
-            } catch (error) {
-                errorDiv.textContent = error.message;
-                errorDiv.classList.remove('d-none');
-            }
-        });
-
-        document.getElementById('member-search-input').addEventListener('input', e => {
-            const searchTerm = e.target.value.toLowerCase();
-            const resultsContainer = document.getElementById('member-search-results');
-            resultsContainer.innerHTML = '';
-            if (!searchTerm) return;
-            const filtered = customers.filter(c => c.username.toLowerCase().includes(searchTerm));
-            filtered.forEach(c => {
-                resultsContainer.innerHTML += `<a href="#" class="list-group-item list-group-item-action member-select-item" data-id="${c.tai_khoan_id}" data-name="${c.username}">${c.username} - ${formatCurrency(c.so_du)}</a>`;
-            });
-        });
-
-        document.getElementById('member-search-results').addEventListener('click', async e => {
-            e.preventDefault();
-            const item = e.target.closest('.member-select-item');
-            if (item) {
-                const customerId = item.dataset.id;
-                const customerName = item.dataset.name;
-                const machineId = document.getElementById('open-member-machine-id').value;
-                if (!confirm(`Mở máy cho thành viên "${customerName}"?`)) return;
-                try {
-                    const result = await apiRequest(`/may/${machineId}/mo-may/`, { method: 'POST', body: JSON.stringify({ khach_hang_id: customerId }) });
-                    openForMemberModal.hide();
-                    alert(result.success);
-                    await loadInitialData();
-                } catch (error) { alert(`Lỗi: ${error.message}`); }
-            }
-        });
-
-        window.addEventListener('message', (event) => {
-            if (event.data === 'order_successful') {
-                location.reload();
-            }
-        });
-
-        function initialize() {
-            loadInitialData();
-            setInterval(loadInitialData, 30000);
-            setInterval(updateTimers, 1000);
-        }
-        initialize();
-        
-        // *** THÊM XỬ LÝ NÚT KẾT THÚC CA NGAY TẠI ĐÂY ***
-        const endShiftBtn = document.getElementById('ket-thuc-ca-btn');
-        async function endShift() {
-            if (!endShiftBtn) return;
-            if (!confirm('Bạn có chắc chắn muốn kết thúc ca làm việc hiện tại không?')) return;
-
-            endShiftBtn.disabled = true;
-            endShiftBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang kết thúc...';
-
-            try {
-                const response = await fetch(`${API_BASE_URL}/ca/ket-thuc/`, {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrftoken},
-                });
-                const data = await response.json();
-                if (!response.ok) throw new Error(data.error || JSON.stringify(data));
-                
-                alert(data.success || "Đã kết thúc ca làm việc thành công!");
-                location.reload();
-            } catch (err) {
-                alert("Lỗi kết thúc ca: " + err.message);
-                endShiftBtn.disabled = false;
-                endShiftBtn.innerHTML = '<i class="bi bi-door-closed-fill me-2"></i>Kết Thúc Ca';
-            }
-        }
-
-        if(endShiftBtn) {
-            endShiftBtn.addEventListener('click', endShift);
-        }
-        // ************************************************
-    });
-</script>
-<!-- ✅ Modal Nạp Tiền -->
 <div class="modal fade" id="depositModal" tabindex="-1" aria-labelledby="depositModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -466,4 +146,9 @@ if (loai.includes("thường") || loai.includes("thuong")) {
     </div>
   </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/machine_map.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 {% endblock %}
