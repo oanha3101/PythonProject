@@ -1,820 +1,323 @@
+.inventory-card { transition: all 0.2s ease-in-out; border-left-width: 4px; }
+.inventory-card.checked-item { background-color: #f8f9fa; border-left-color: #198754; }
+.inventory-card input[type=number] { font-size: 1.2rem; font-weight: bold; text-align: center; }
 /* ==== VIDEO BACKGROUND ==== */
-#bg-video {
+#bg-video{
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    filter: brightness(0.5) saturate(1.4) blur(0.8px);
+    object-fit: cover; 
+    z-index: -2;              /* dưới mọi thứ */
+    filter: brightness(0.45) saturate(1.5) blur(0.5px); 
 }
 
-/* Lớp phủ gradient sáng hơn */
-body::before {
-    content: "";
+/* lớp phủ tím neon */
+body::before{
+    content:"";
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    top:0; left:0; right:0; bottom:0;
     background: linear-gradient(
         180deg,
-        rgba(59, 130, 246, 0.12) 0%,
-        rgba(139, 92, 246, 0.15) 50%,
-        rgba(20, 30, 48, 0.25) 100%
+        rgba(99, 102, 241, 0.20) 0%,
+        rgba(168, 85, 247, 0.28) 50%,
+        rgba(39, 39, 42, 0.45) 100%
     );
-    z-index: -1;
+    z-index: -1; 
 }
-
-/* Hiệu ứng ánh sáng động */
-body::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(
-        circle at 50% 50%,
-        rgba(59, 130, 246, 0.08) 0%,
-        transparent 50%
-    );
-    animation: pulse 4s ease-in-out infinite;
-    z-index: -1;
-    pointer-events: none;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.05); }
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-/* ==== PAGE HEADER ==== */
-.page-header {
-    margin-bottom: 2rem;
-    backdrop-filter: blur(10px);
-    background: rgba(15, 23, 42, 0.4);
-    padding: 1.5rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(99, 102, 241, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.page-header h3 {
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.75rem;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 0 20px rgba(99, 102, 241, 0.8),
-                 0 0 40px rgba(99, 102, 241, 0.4);
-    letter-spacing: 0.5px;
-}
-
-/* ==== FILTER TABS ==== */
-.filter-tabs {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-.btn-outline-secondary,
-.btn-outline-success,
-.btn-outline-primary,
-.btn-outline-danger {
-    padding: 0.7rem 1.5rem;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1.5px solid rgba(148, 163, 184, 0.2);
-    color: #cbd5e1;
+/* ==== INVENTORY TABLE VIEW ==== */
+.inventory-table-wrapper {
+    background: rgba(15, 23, 42, 0.9);
     border-radius: 0.75rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 0.875rem;
+    padding: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.inventory-table {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.inventory-table thead th {
+    border-bottom-width: 1px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    color: #cbd5f5;
+    background: rgba(30, 64, 175, 0.55);
+}
+
+.inventory-table tbody tr td {
+    vertical-align: middle;
+}
+
+/* Hàng đã tick "Đã kiểm tra" */
+.inventory-row.checked-item,
+.inventory-row.checked-item td {
+    background: rgba(34, 197, 94, 0.08) !important;
+}
+
+.inventory-row.checked-item td:first-child {
+    border-left: 3px solid #22c55e;
+}
+
+.inventory-table .physical-count {
+    width: 110px;
     font-weight: 600;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-}
-
-.btn-outline-secondary::before,
-.btn-outline-success::before,
-.btn-outline-primary::before,
-.btn-outline-danger::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    transform: translate(-50%, -50%);
-    transition: width 0.5s, height 0.5s;
-}
-
-.btn-outline-secondary:hover::before,
-.btn-outline-success:hover::before,
-.btn-outline-primary:hover::before,
-.btn-outline-danger:hover::before {
-    width: 300px;
-    height: 300px;
-}
-
-.btn-outline-secondary:hover,
-.btn-outline-success:hover,
-.btn-outline-primary:hover,
-.btn-outline-danger:hover {
-    background: rgba(30, 41, 59, 0.8);
-    border-color: rgba(148, 163, 184, 0.4);
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
-}
-
-.btn-outline-secondary.active {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(79, 70, 229, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    border-color: rgba(99, 102, 241, 0.5);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(99, 102, 241, 0.6),
-                0 8px 24px rgba(99, 102, 241, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.btn-outline-success.active {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    border-color: rgba(16, 185, 129, 0.5);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(16, 185, 129, 0.6),
-                0 8px 24px rgba(16, 185, 129, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.btn-outline-primary.active {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(29, 78, 216, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    border-color: rgba(37, 99, 235, 0.5);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(37, 99, 235, 0.6),
-                0 8px 24px rgba(37, 99, 235, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.btn-outline-danger.active {
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(220, 38, 38, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    border-color: rgba(239, 68, 68, 0.5);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.6),
-                0 8px 24px rgba(239, 68, 68, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-/* ==== MACHINE GRID ==== */
-.may-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.5rem;
-}
-
-
-@keyframes selectedGlow {
-    0%, 100% { 
-        box-shadow: 0 0 50px rgba(99, 102, 241, 0.6),
-                    0 0 100px rgba(99, 102, 241, 0.3),
-                    0 12px 32px rgba(0, 0, 0, 0.5);
-    }
-    50% { 
-        box-shadow: 0 0 60px rgba(99, 102, 241, 0.8),
-                    0 0 120px rgba(99, 102, 241, 0.4),
-                    0 12px 32px rgba(0, 0, 0, 0.5);
-    }
-}
-
-
-.may-card .card-header {
-    font-weight: 700;
-    color: #fff;
-    font-size: 1.1rem;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-    padding: 0.875rem;
-    margin: -1.5rem -1.5rem 1rem -1.5rem;
-    border-radius: 0.875rem 0.875rem 0 0;
-    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
-}
-
-.may-card .card-body {
-    padding: 0.5rem 0 0 0;
-}
-
-.card-text {
-    font-size: 0.85rem;
-    color: #94a3b8 !important;
-    margin-bottom: 0.875rem;
-    font-weight: 500;
-}
-
-/* ==== BADGES ==== */
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.75rem;
-    border-radius: 0.6rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    backdrop-filter: blur(10px);
-    border: 1px solid;
-}
-
-.text-bg-success {
-    background: rgba(16, 185, 129, 0.25) !important;
-    color: #6ee7b7 !important;
-    border-color: rgba(16, 185, 129, 0.3) !important;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
-}
-
-.text-bg-primary {
-    background: rgba(99, 102, 241, 0.25) !important;
-    color: #a5b4fc !important;
-    border-color: rgba(99, 102, 241, 0.3) !important;
-    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
-}
-
-.text-bg-danger {
-    background: rgba(239, 68, 68, 0.25) !important;
-    color: #fca5a5 !important;
-    border-color: rgba(239, 68, 68, 0.3) !important;
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
-}
-
-/* ==== TIME DISPLAY ==== */
-.time-used {
-    font-family: 'Courier New', 'Consolas', monospace;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #fff;
-    display: block;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 2px solid rgba(99, 102, 241, 0.3);
-    text-shadow: 0 0 20px rgba(99, 102, 241, 0.8),
-                 0 0 40px rgba(99, 102, 241, 0.4);
-    letter-spacing: 2px;
-}
-
-/* ==== TASK PANEL ==== */
-.task-panel {
-    position: sticky;
-    top: 1.5rem;
-}
-
-.task-panel .card {
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
-    backdrop-filter: blur(20px);
-    border: 2px solid rgba(99, 102, 241, 0.3);
-    border-radius: 1rem;
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.3),
-                0 12px 40px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.task-panel .card-header {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(79, 70, 229, 0.9) 100%) !important;
-    backdrop-filter: blur(10px);
-    padding: 1.3rem;
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.2rem;
-    border: none !important;
-    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-}
-
-.task-panel .card-body {
-    padding: 1.75rem;
-    color: #e2e8f0;
-}
-
-/* ==== INFO ROWS ==== */
-.info-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 0;
-    border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
-}
-
-.info-row:last-child {
-    border-bottom: none;
-}
-
-.info-label {
-    color: #94a3b8;
-    font-size: 0.9rem;
-    font-weight: 600;
-    min-width: 120px;
-}
-
-.info-value {
-    color: #e2e8f0;
-    font-weight: 600;
-    font-size: 0.9rem;
     text-align: right;
-    flex: 1;
 }
 
-/* ==== COST SECTION ==== */
-.cost-section {
-    margin: 1.75rem 0;
-    padding: 1.5rem;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
-    backdrop-filter: blur(10px);
-    border-radius: 0.875rem;
-    border: 1.5px solid rgba(99, 102, 241, 0.3);
-    box-shadow: inset 0 0 20px rgba(99, 102, 241, 0.1);
+.inventory-table .check-inventory {
+    transform: scale(1.05);
 }
 
-.cost-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
-    font-size: 0.9rem;
-    color: #cbd5e1;
+/* Responsive nhẹ cho mobile */
+@media (max-width: 576px) {
+    .inventory-table thead {
+        font-size: 0.7rem;
+    }
+    .inventory-table .physical-count {
+        width: 90px;
+        font-size: 0.8rem;
+    }
+}
+/* Wrapper cho bảng kiểm kê – dùng full width */
+.inventory-grid {
+    display: block;      /* bỏ layout dạng grid */
+    width: 100%;
 }
 
-.total-cost {
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #6ee7b7;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1.5px solid rgba(99, 102, 241, 0.4);
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
-}
-
-/* ==== BUTTONS ==== */
-.btn {
-    padding: 0.9rem 1.2rem;
-    border: none;
+/* Card chứa bảng */
+.inventory-table-wrapper {
+    background: rgba(15, 23, 42, 0.9);
     border-radius: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 0.9rem;
-    position: relative;
+    padding: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    width: 100%;         /* cho chắc chắn full chiều rộng */
+}
+/* ==== LẠI MẶT BẰNG TABLE CHO DỄ ĐỌC ==== */
+
+/* Bỏ layout dạng grid card, cho wrapper full width */
+.inventory-grid {
+    display: block;
+    width: 100%;
+}
+
+/* Khung chứa bảng */
+.inventory-table-wrapper {
+    margin-top: 1.5rem;
+    border-radius: 1rem;
+    padding: 0;
     overflow: hidden;
+    background: linear-gradient(135deg, rgba(15,23,42,0.97), rgba(15,23,42,0.9));
+    box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    border: 1px solid rgba(129,140,248,0.45);
 }
 
-.btn::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    transform: translate(-50%, -50%);
-    transition: width 0.5s, height 0.5s;
+/* Header bảng */
+.inventory-table thead {
+    background: linear-gradient(90deg, #1d4ed8, #a855f7);
+    color: #f9fafb;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.8rem;
 }
 
-.btn:hover::before {
-    width: 400px;
-    height: 400px;
+.inventory-table thead th {
+    border-bottom: none;
+    padding: 0.6rem 0.75rem;
+    white-space: nowrap;
 }
 
-.btn-primary {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(29, 78, 216, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    border: 1px solid rgba(37, 99, 235, 0.5);
-    box-shadow: 0 0 20px rgba(37, 99, 235, 0.5),
-                0 8px 16px rgba(37, 99, 235, 0.3);
+/* Body bảng */
+.inventory-table tbody tr {
+    background: rgba(15,23,42,0.96);
+    border-bottom: 1px solid rgba(30,64,175,0.45);
 }
 
-.btn-primary:hover {
-    background: linear-gradient(135deg, rgba(29, 78, 216, 1) 0%, rgba(30, 64, 175, 1) 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(37, 99, 235, 0.7),
-                0 12px 24px rgba(37, 99, 235, 0.4);
+.inventory-table tbody tr:nth-child(2n) {
+    background: rgba(15,23,42,0.9);
 }
 
-.btn-success {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    border: 1px solid rgba(16, 185, 129, 0.5);
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5),
-                0 8px 16px rgba(16, 185, 129, 0.3);
+.inventory-table tbody tr:hover {
+    background: rgba(30,64,175,0.55);
 }
 
-.btn-success:hover {
-    background: linear-gradient(135deg, rgba(5, 150, 105, 1) 0%, rgba(4, 120, 87, 1) 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(16, 185, 129, 0.7),
-                0 12px 24px rgba(16, 185, 129, 0.4);
+.inventory-table tbody td {
+    color: #e5e7eb;
+    padding: 0.55rem 0.75rem;
+    vertical-align: middle;
 }
 
-.btn-info {
-    background: linear-gradient(135deg, rgba(6, 182, 212, 0.9) 0%, rgba(8, 145, 178, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    border: 1px solid rgba(6, 182, 212, 0.5);
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5),
-                0 8px 16px rgba(6, 182, 212, 0.3);
+/* Cố định độ rộng các cột cho cân */
+.inventory-table th:first-child,
+.inventory-table td:first-child {
+    width: 60px;
+    text-align: center;
 }
 
-.btn-info:hover {
-    background: linear-gradient(135deg, rgba(8, 145, 178, 1) 0%, rgba(14, 116, 144, 1) 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(6, 182, 212, 0.7),
-                0 12px 24px rgba(6, 182, 212, 0.4);
+.inventory-table th:nth-child(3),
+.inventory-table td:nth-child(3) {
+    width: 110px;
+    text-align: center;
 }
 
-.btn-danger {
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(220, 38, 38, 0.9) 100%);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    border: 1px solid rgba(239, 68, 68, 0.5);
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5),
-                0 8px 16px rgba(239, 68, 68, 0.3);
+.inventory-table th:nth-child(4),
+.inventory-table td:nth-child(4),
+.inventory-table th:nth-child(5),
+.inventory-table td:nth-child(5) {
+    width: 130px;
+    text-align: right;
 }
 
-.btn-danger:hover {
-    background: linear-gradient(135deg, rgba(220, 38, 38, 1) 0%, rgba(185, 28, 28, 1) 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.7),
-                0 12px 24px rgba(239, 68, 68, 0.4);
+/* Cột tên nguyên liệu – không cho tràn, quá dài thì "..." */
+.inventory-table td:nth-child(2) .fw-semibold {
+    max-width: 420px;              /* chỉnh lớn/nhỏ tùy màn hình */
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* ==== UTILITIES ==== */
-.d-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+/* Dòng đã kiểm tra – highlight nhẹ + line bên trái */
+.inventory-table tbody tr.checked-item {
+    background: rgba(5,150,105,0.25);
+    box-shadow: inset 3px 0 0 #22c55e;
 }
 
-.spinner-border {
-    border-color: rgba(99, 102, 241, 0.2);
-    border-right-color: #6366f1;
+/* Ô nhập số lượng thực tế */
+.inventory-table .physical-count {
+    background: #020617;
+    border: 1px solid rgba(148,163,184,0.65);
+    color: #f9fafb;
+    font-weight: 600;
+    text-align: right;
 }
 
-.text-center { text-align: center; }
-.text-muted { color: #64748b !important; }
-.text-success { color: #6ee7b7 !important; }
-.text-danger { color: #fca5a5 !important; }
-.fw-bold { font-weight: 700 !important; }
-.fs-1 { font-size: 3rem; }
-.mt-2 { margin-top: 0.5rem; }
-.mt-3 { margin-top: 1rem; }
-.mb-0 { margin-bottom: 0; }
-.mb-1 { margin-bottom: 0.25rem; }
-.mb-3 { margin-bottom: 1rem; }
-.py-5 { padding-top: 3rem; padding-bottom: 3rem; }
-.small { font-size: 0.875rem; }
-
-hr {
-    border-color: rgba(148, 163, 184, 0.2);
+.inventory-table .physical-count:disabled {
     opacity: 0.5;
-    margin: 1rem 0;
 }
 
-h5, h6 {
-    color: #e2e8f0;
-    font-weight: 700;
-    margin-bottom: 1rem;
+/* Checkbox */
+.inventory-table .check-inventory {
+    transform: scale(1.1);
 }
 
-/* ==== MODALS ==== */
-.modal-content {
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
-    backdrop-filter: blur(20px);
-    border: 2px solid rgba(99, 102, 241, 0.3);
-    color: #e2e8f0;
-    border-radius: 1rem;
-    box-shadow: 0 0 60px rgba(99, 102, 241, 0.4),
-                0 20px 60px rgba(0, 0, 0, 0.6);
-}
-
-.modal-header {
-    border-bottom: 2px solid rgba(148, 163, 184, 0.2);
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.8) 0%, rgba(79, 70, 229, 0.8) 100%);
-    backdrop-filter: blur(10px);
-    padding: 1.3rem;
-}
-
-.modal-header .btn-close {
-    filter: brightness(0) invert(1);
-    opacity: 0.8;
-}
-
-.modal-header .btn-close:hover {
-    opacity: 1;
-}
-
-.modal-footer {
-    border-top: 2px solid rgba(148, 163, 184, 0.2);
-}
-
-/* ==== FORM ELEMENTS ==== */
-.form-control,
-.input-group-text {
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1.5px solid rgba(148, 163, 184, 0.2);
-    color: #e2e8f0;
-    border-radius: 0.6rem;
-}
-
-.form-control::placeholder {
-    color: #64748b;
-}
-
-.form-control:focus {
-    background: rgba(30, 41, 59, 0.8);
-    border-color: rgba(99, 102, 241, 0.6);
-    color: #fff;
-    box-shadow: 0 0 0 0.3rem rgba(99, 102, 241, 0.25),
-                0 0 20px rgba(99, 102, 241, 0.3);
-}
-
-.form-label {
-    color: #cbd5e1;
-    font-weight: 600;
-}
-
-/* ==== LIST ITEMS ==== */
-.list-group-item {
-    background: rgba(30, 41, 59, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    color: #e2e8f0;
-    transition: all 0.3s ease;
-}
-
-.list-group-item:hover {
-    background: rgba(30, 58, 138, 0.4);
-    border-color: rgba(99, 102, 241, 0.4);
-    transform: translateX(6px);
-    box-shadow: -4px 0 15px rgba(99, 102, 241, 0.3);
-}
-
-/* ==== ALERTS ==== */
-.alert-danger {
-    background: rgba(239, 68, 68, 0.2);
-    backdrop-filter: blur(10px);
-    border: 1.5px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5;
+/* Search bar cho dễ nhìn hơn */
+#inventory-search {
+    background: rgba(15,23,42,0.95);
     border-radius: 0.75rem;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(148,163,184,0.5);
+    color: #f9fafb;
 }
 
-/* ==== RESPONSIVE ==== */
-@media (max-width: 1024px) {
-    .task-panel {
-        position: relative;
-        top: 0;
-        margin-top: 2rem;
-    }
-
-    .may-grid {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 1.25rem;
-    }
+#inventory-search::placeholder {
+    color: rgba(156,163,175,0.85);
+}
+/* Mô tả dưới tiêu đề – cho sáng hơn */
+.container-fluid > .row:first-child p.text-muted {
+    color: rgba(209,213,219,0.85) !important;
 }
 
-@media (max-width: 768px) {
-    .page-header h3 {
-        font-size: 1.5rem;
-    }
-
-    .may-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 1rem;
-    }
-
-    .may-card {
-        padding: 1rem;
-    }
+/* Hàng chứa ô tìm kiếm + progress */
+.inventory-toolbar {
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
 }
 
-/* ==== SCROLLBAR STYLING ==== */
-::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+/* ===== SEARCH BAR ===== */
+.inventory-search-group .input-group-text {
+    background: #020617;
+    border: 1px solid rgba(148,163,184,0.6);
+    border-right: none;
+    color: #9ca3af;
+    border-radius: 999px 0 0 999px;
+    padding-inline: 0.9rem;
 }
 
-::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.5);
-    border-radius: 10px;
+.inventory-search-group #inventory-search {
+    background: #020617;
+    border: 1px solid rgba(148,163,184,0.6);
+    border-left: none;
+    border-radius: 0 999px 999px 0;
+    color: #e5e7eb;
+    padding-left: 0.4rem;
+    padding-right: 1.2rem;
 }
 
-/* Máy thường - cyan */
-.type-normal {
-    border-left: 4px solid #22d3ee !important;
-    box-shadow: -4px 0 20px rgba(34, 211, 238, 0.4) !important;
+.inventory-search-group #inventory-search::placeholder {
+    color: rgba(156,163,175,0.9);
 }
 
-/* Máy VIP - tím neon */
-.type-vip {
-    border-left: 4px solid #a855f7 !important;
-    box-shadow: -4px 0 20px rgba(168, 85, 247, 0.5) !important;
+.inventory-search-group #inventory-search:focus {
+    box-shadow: 0 0 0 1px rgba(129,140,248,0.9);
+    border-color: rgba(129,140,248,0.9);
 }
 
-/* Máy couple - hồng neon */
-.type-couple {
-    border-left: 4px solid #f472b6 !important;
-    box-shadow: -4px 0 20px rgba(244, 114, 182, 0.5) !important;
+/* ===== PROGRESS BAR ===== */
+.inventory-progress-wrapper {
+    gap: 0.5rem;
 }
-
-/* PANEL DETAIL - border + glow theo loại máy */
-#task-panel-machine-view.type-normal {
-    border-color: #22d3ee !important;
-    box-shadow: 0 0 40px rgba(34,211,238,0.4) !important;
-}
-
-#task-panel-machine-view.type-vip {
-    border-color: #a855f7 !important;
-    box-shadow: 0 0 40px rgba(168,85,247,0.4) !important;
-}
-
-#task-panel-machine-view.type-couple {
-    border-color: #f472b6 !important;
-    box-shadow: 0 0 40px rgba(244,114,182,0.4) !important;
-}
-
-/* Header đổi màu */
-#task-panel-machine-view.type-normal .card-header {
-    background: linear-gradient(135deg,#22d3ee,#0891b2) !important;
-}
-#task-panel-machine-view.type-vip .card-header {
-    background: linear-gradient(135deg,#a855f7,#7e22ce) !important;
-}
-#task-panel-machine-view.type-couple .card-header {
-    background: linear-gradient(135deg,#f472b6,#be185d) !important;
-}
-
-/* =========================
-   OVERRIDE CARD MÁY – FLAT
-   ========================= */
-
-/* Card máy: nền sáng, KHÔNG glass */
-.may-card {
-    background: #f9fafb !important;          /* trắng xám dịu */
-    border: 1px solid #e5e7eb !important;
-    border-radius: 1rem;
-    padding: 1.4rem 1.4rem 1.2rem;
-    color: #111827 !important;               /* chữ tối */
-    box-shadow: 0 8px 18px rgba(15,23,42,.18);
-    cursor: pointer;
-    position: relative;
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-/* Tắt shine / glass cũ */
-.may-card::before {
-    content: none !important;
-}
-
-/* Hover nhẹ, không phát sáng */
-.may-card:hover {
-    transform: translateY(-4px);
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 10px 22px rgba(15,23,42,.24);
-}
-
-/* Card được chọn */
-.may-card.selected {
-    border-color: #6366f1 !important;
-    box-shadow: 0 0 0 1px rgba(99,102,241,.4),
-                0 12px 26px rgba(15,23,42,.3);
-}
-
-/* Header của card máy: màu trơn, chữ tối */
-.may-card .card-header {
-    background: #e5e7eb !important;
-    border-bottom: 1px solid #d1d5db;
-    margin: -1.4rem -1.4rem 0.9rem -1.4rem;
-    padding: 0.7rem 1rem;
-    border-radius: 1rem 1rem 0 0;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    color: #111827 !important;
-}
-
-/* Chữ bên trong card máy */
-.may-card h5,
-.may-card .machine-name {
-    color: #111827 !important;
-}
-
-.may-card .card-text,
-.may-card .info-label,
-.may-card .info-value {
-    color: #4b5563 !important;
-}
-
-/* Icon + badge loại máy vẫn giữ màu nhưng không glass */
-.machine-icon {
-    background: #e5e7eb;
-    color: #111827;
-    border-radius: .6rem;
-}
-
-.machine-type-label {
-    font-size: .75rem;
-    font-weight: 600;
-    padding: .18rem .6rem;
+/* ===== PROGRESS BAR V2 – sáng hơn, chữ nằm giữa thanh ===== */
+.inventory-progress {
+    background: rgba(15,23,42,0.95);
     border-radius: 999px;
-    background: #e5e7eb;
-    color: #111827;
+    overflow: hidden;
+    height: 18px;
+    box-shadow: inset 0 0 0 1px rgba(55,65,81,0.8);
 }
 
-/* Border màu theo loại máy – không neon, chỉ nhấn nhẹ */
-.may-card.type-normal {
-    border-left: 4px solid #38bdf8 !important;
-}
-.may-card.type-vip {
-    border-left: 4px solid #a855f7 !important;
-}
-.may-card.type-couple {
-    border-left: 4px solid #f973b6 !important;
-}
-/* =========================
-   PANEL CHI TIẾT MÁY – FLAT
-   ========================= */
-
-.task-panel {
-    position: sticky;
-    top: 1.5rem;
+#inventory-progress-bar {
+    background-image: linear-gradient(90deg, #3b82f6, #a855f7);
+    background-color: #3b82f6;
+    color: #f9fafb;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 18px;       /* = height để text nằm giữa */
+    text-align: center;
+    white-space: nowrap;
 }
 
-/* Card panel chi tiết */
-.task-panel .card {
-    background: #f9fafb !important;
-    border: 1px solid #e5e7eb !important;
-    border-radius: 1rem;
-    color: #0f172a !important;
-    box-shadow: 0 10px 22px rgba(15,23,42,.22);
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+/* Text 3/10 bên phải */
+.inventory-progress-text {
+    color: #f9fafb;
+    font-weight: 700;
+    font-size: 0.85rem;
+    min-width: 52px;
+    text-align: right;
+}
+/* ===== PROGRESS BAR V2 – sáng hơn, chữ nằm giữa thanh ===== */
+.inventory-progress {
+    background: rgba(15,23,42,0.95);
+    border-radius: 999px;
+    overflow: hidden;
+    height: 18px;
+    box-shadow: inset 0 0 0 1px rgba(55,65,81,0.8);
 }
 
-/* Header panel chi tiết */
-.task-panel .card-header {
-    background: #e5e7eb !important;
-    border-bottom: 1px solid #d1d5db !important;
-    color: #111827 !important;
-    text-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+#inventory-progress-bar {
+    background-image: linear-gradient(90deg, #3b82f6, #a855f7);
+    background-color: #3b82f6;
+    color: #f9fafb;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 18px;       /* = height để text nằm giữa */
+    text-align: center;
+    white-space: nowrap;
 }
 
-/* Text trong body panel */
-.task-panel .card-body,
-.task-panel .card-body h5,
-.task-panel .card-body h6,
-.task-panel .card-body p,
-.task-panel .info-label,
-.task-panel .info-value {
-    color: #111827 !important;
+/* Text 3/10 bên phải */
+.inventory-progress-text {
+    color: #f9fafb;
+    font-weight: 700;
+    font-size: 0.85rem;
+    min-width: 52px;
+    text-align: right;
 }
 
-/* Cost section trong panel – cũng sáng, bỏ glass */
-.cost-section {
-    background: #eef2ff !important;
-    border-color: #c7d2fe !important;
-    box-shadow: none !important;
-}
-
-/* Tổng tiền */
-.total-cost {
-    color: #16a34a !important;
-    text-shadow: none !important;
-}
-.status-pill,
-.badge-status {
-    background: #e5e7eb !important;
-    color: #111827 !important;
-    border: 1px solid #d1d5db !important;
-    box-shadow: none !important;
-}

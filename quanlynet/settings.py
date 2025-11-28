@@ -117,17 +117,16 @@ DATABASES = {
 # ==============================================================================
 # 5. CHANNEL LAYERS (REDIS CHO WEBSOCKET)
 # ==============================================================================
-
-# quanlynet/settings.py
-
 CHANNEL_LAYERS = {
-    'default': {
-        'BACKEND': 'channels_redis.core.RedisChannelLayer',
-        'CONFIG': {
-            "hosts": [('127.0.0.1', 6379)], # Đảm bảo là 6379
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("127.0.0.1", 6379)],
         },
     },
 }
+
+
 
 # ==============================================================================
 # 6. XÁC THỰC (AUTH)

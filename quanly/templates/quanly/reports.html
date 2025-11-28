@@ -1,55 +1,93 @@
 {% extends 'quanly/pos_base.html' %}
+{% load static %}
 
 {% block title %}Báo Cáo & Lịch Sử Ca{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reports.css' %}">
+{% endblock %}
+
 {% block content %}
+<video autoplay muted loop id="bg-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
 <div class="row g-4">
-    <!-- Cột Lịch sử ca -->
+    <!-- Cột Lịch sử ca (Trái) -->
     <div class="col-lg-5">
-        <div class="card shadow-sm">
+        <div class="card shadow-sm h-100">
             <div class="card-header"><h5 class="mb-0">Lịch Sử Ca Làm Việc</h5></div>
-            <div class="card-body">
+            <div class="card-body d-flex flex-column">
                 <form id="filter-form" class="row g-2 mb-3">
                     <div class="col-sm-6"><input type="date" class="form-control form-control-sm" id="start_date"></div>
                     <div class="col-sm-6"><input type="date" class="form-control form-control-sm" id="end_date"></div>
                 </form>
-                <div id="shift-list" class="list-group" style="max-height: 65vh; overflow-y: auto;">
+                <div id="shift-list" class="list-group flex-grow-1" style="overflow-y: auto;">
+                    <!-- Loading spinner -->
                     <div class="text-center p-5"><div class="spinner-border"></div></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Cột Chi tiết Báo cáo -->
+    <!-- Cột Chi tiết Báo cáo (Phải) -->
     <div class="col-lg-7">
-        <div id="report-detail-panel" class="card shadow-sm position-sticky" style="top: 1.5rem;">
-            <!-- Placeholder -->
-            <div id="report-placeholder" class="card-body text-center p-5">
-                <i class="bi bi-graph-up" style="font-size: 4rem; color: #adb5bd;"></i>
-                <h4 class="mt-3">Xem Chi Tiết Báo Cáo</h4>
-                <p class="text-muted">Chọn một ca làm việc từ danh sách bên trái để xem báo cáo chi tiết.</p>
-            </div>
+        <div id="report-placeholder" class="card-body">
+    <div class="placeholder-content">
+        <i class="bi bi-graph-up placeholder-icon"></i>
+        <h4>Xem Chi Tiết Báo Cáo</h4>
+        <p>Chọn một ca làm việc từ danh sách bên trái để xem báo cáo chi tiết.</p>
+    </div>
+</div>
             
-            <!-- Detail View -->
+            <!-- Detail View (Nội dung chính) -->
             <div id="report-view" class="d-none">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">Báo Cáo Ca: <span id="report-shift-name" class="text-primary"></span></h5>
-                    <button class="btn btn-success btn-sm" id="export-shift-excel-btn"><i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Excel</button>
+                <div class="card-header">
+                    <h5 class="mb-0">Báo Cáo Ca: <span id="report-shift-name" class="text-info"></span></h5>
+                    <button class="btn btn-success btn-sm" id="export-shift-excel-btn">
+                        <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Excel
+                    </button>
                 </div>
-                <div class="card-body" style="max-height: 75vh; overflow-y: auto;">
-                    <h6>Tổng Kết Doanh Thu</h6>
-                    <div class="row">
-                        <div class="col-sm-6"><p class="mb-1"><strong>Tổng tiền giờ:</strong> <span id="report-revenue-time" class="float-end"></span></p></div>
-                        <div class="col-sm-6"><p class="mb-1"><strong>Tổng tiền dịch vụ:</strong> <span id="report-revenue-service" class="float-end"></span></p></div>
-                        <div class="col-12"><hr class="my-2"><p class="mb-1 fs-5"><strong>Tổng cộng:</strong> <span id="report-revenue-total" class="float-end text-danger fw-bold"></span></p></div>
+                <div class="card-body" style="max-height: 80vh; overflow-y: auto;">
+                    <!-- Phần Tổng Kết Doanh Thu (Đã được làm lại) -->
+                    <div class="revenue-summary">
+                        <h6 class="summary-title">Tổng Kết Doanh Thu</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <div class="summary-item">
+                                    <span>Tổng tiền giờ:</span>
+                                    <strong id="report-revenue-time">0 VNĐ</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="summary-item">
+                                    <span>Tổng tiền dịch vụ:</span>
+                                    <strong id="report-revenue-service">0 VNĐ</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="summary-total">
+                            <span>Tổng cộng:</span>
+                            <strong id="report-revenue-total" class="total-amount">0 VNĐ</strong>
+                        </div>
                     </div>
-                    <hr>
-                    <h6>Chi Tiết Doanh Thu Dịch Vụ</h6>
-                    <div class="table-responsive">
-                        <table class="table table-sm table-striped">
-                            <thead><tr><th>Tên Món</th><th class="text-center">Số Lượng</th><th class="text-end">Doanh Thu</th></tr></thead>
-                            <tbody id="report-service-details"></tbody>
-                        </table>
+
+                    <!-- Phần Chi Tiết Dịch Vụ -->
+                    <div class="service-details">
+                         <h6 class="details-title">Chi Tiết Doanh Thu Dịch Vụ</h6>
+                        <div class="table-responsive">
+                            <!-- Bỏ class table-striped -->
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Tên Món</th>
+                                        <th class="text-center">Số Lượng</th>
+                                        <th class="text-end">Doanh Thu</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-service-details"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>

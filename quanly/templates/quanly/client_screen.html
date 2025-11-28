@@ -40,6 +40,213 @@
             50% { box-shadow: 0 0 10px var(--primary-neon), 0 0 30px var(--primary-neon), inset 0 0 15px rgba(0, 242, 255, 0.2); }
         }
 
+        /* Thêm header chính cho giao diện */
+        .main-header {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border-bottom: 2px solid var(--primary-neon);
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+            z-index: 200;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px var(--primary-neon);
+            letter-spacing: 1px;
+        }
+
+        .header-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .header-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .header-logo-sub {
+            font-family: 'Audiowide', sans-serif;
+            font-size: 0.7rem;
+            color: rgba(0, 242, 255, 0.7);
+            letter-spacing: 0.5px;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .info-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .info-badge i {
+            color: var(--primary-neon);
+        }
+
+        .info-badge.time {
+            color: var(--primary-neon);
+        }
+
+        .info-badge.balance {
+            color: var(--warning-gaming);
+            font-weight: bold;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-info-header {
+            background: rgba(0, 242, 255, 0.15);
+            color: var(--primary-neon);
+            border: 1px solid var(--primary-neon);
+        }
+
+        .btn-info-header:hover {
+            background: var(--primary-neon);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-warning-header {
+            background: var(--warning-gaming);
+            color: var(--dark-bg);
+            border: 1px solid var(--warning-gaming);
+        }
+
+        .btn-warning-header:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary-header {
+            background: var(--secondary-neon);
+            color: white;
+            border: 1px solid var(--secondary-neon);
+        }
+
+        .btn-secondary-header:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .badge-notification {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary-neon);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Tạo navigation menu ngang */
+        .main-nav {
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.7), rgba(10, 14, 27, 0.7));
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 0;
+            display: flex;
+            gap: 0;
+            z-index: 150;
+        }
+
+        .nav-item {
+            flex: 1;
+            padding: 12px 15px;
+            text-align: center;
+            color: rgba(226, 232, 240, 0.7);
+            cursor: pointer;
+            border-right: 1px solid rgba(0, 242, 255, 0.1);
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item:hover {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary-neon);
+            box-shadow: inset 0 0 10px rgba(0, 242, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), transparent);
+            color: var(--primary-neon);
+            border-bottom: 2px solid var(--primary-neon);
+            box-shadow: 0 -2px 10px rgba(0, 242, 255, 0.2);
+        }
+
+        .nav-item i {
+            font-size: 1rem;
+            color: var(--warning-gaming);
+        }
+
         #lock-screen {
             position: absolute;
             inset: 0;
@@ -89,6 +296,17 @@
             flex-direction: column;
         }
 
+        .desktop-header {
+            display: flex;
+            width: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
         .desktop-area {
             flex: 1;
             padding: 40px;
@@ -128,20 +346,23 @@
             border-color: var(--secondary-neon);
         }
 
+        /* Cấu trúc layout chính: sidebar trái, area giữa, giỏ hàng phải */
+        .modal-main-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
         .sidebar-info {
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 380px;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(26, 40, 71, 0.95) 100%);
-            border-left: 3px solid var(--primary-neon);
+            width: 300px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%);
+            border-right: 2px solid var(--primary-neon);
             padding: 25px;
             display: flex;
             flex-direction: column;
-            gap: 25px;
-            box-shadow: -10px 0 40px rgba(0, 242, 255, 0.15), inset -5px 0 15px rgba(0, 242, 255, 0.05);
-            z-index: 100;
+            gap: 20px;
+            box-shadow: 5px 0 20px rgba(0, 242, 255, 0.15);
+            overflow-y: auto;
         }
 
         .user-card {
@@ -184,99 +405,31 @@
             border-radius: 0 !important;
         }
 
-        .info-box {
-            background: rgba(30, 41, 59, 0.4);
-            border-radius: 0;
-            padding: 20px;
-            border: 2px solid rgba(0, 242, 255, 0.3);
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.1), inset 0 0 10px rgba(0, 242, 255, 0.05);
+        .category-section {
+            margin-top: 10px;
         }
 
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
-            font-size: 0.95rem;
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-row span:last-child {
+        .category-title {
+            font-weight: 700;
             color: var(--primary-neon);
-            font-family: 'Orbitron', sans-serif;
-            font-weight: bold;
-            text-shadow: 0 0 5px var(--primary-neon);
-        }
-
-        .floating-btn {
-            width: 100%;
-            padding: 18px;
-            border-radius: 0;
-            font-weight: 900;
-            font-size: 1.2rem;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            background: linear-gradient(135deg, var(--secondary-neon), var(--accent-gaming));
-            border: 2px solid var(--secondary-neon);
-            color: white;
-            box-shadow: 0 0 30px rgba(255, 0, 110, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
-            transition: all 0.3s;
-            font-family: 'Audiowide', sans-serif;
-            cursor: pointer;
-        }
-
-        .floating-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 50px var(--secondary-neon), 0 0 100px rgba(255, 0, 110, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.2);
-        }
-
-        .menu-modal .modal-content {
-            background: rgba(15, 23, 42, 0.98);
-            color: #fff;
-            border: 3px solid var(--primary-neon);
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: 0 0 60px rgba(0, 242, 255, 0.3), inset 0 0 30px rgba(0, 242, 255, 0.05);
-        }
-
-        .menu-modal .modal-header {
-            border-bottom: 2px solid var(--primary-neon);
-            background: linear-gradient(90deg, rgba(0, 242, 255, 0.1), transparent);
-            padding: 25px;
-        }
-
-        .menu-modal .modal-header h5 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary-neon);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 900;
-            text-shadow: 0 0 10px var(--primary-neon);
-        }
-
-        .menu-modal .modal-body {
-            padding: 0;
+            letter-spacing: 0.5px;
             display: flex;
-            height: 75vh;
+            align-items: center;
+            gap: 8px;
         }
 
-        .category-sidebar {
-            width: 250px;
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
-            border-right: 2px solid var(--primary-neon);
-            padding: 20px;
-            overflow-y: auto;
-            box-shadow: inset 5px 0 20px rgba(0, 242, 255, 0.05);
+        .category-title i {
+            color: var(--warning-gaming);
         }
 
         .cat-btn {
             display: block;
             width: 100%;
-            padding: 14px 18px;
-            margin-bottom: 10px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
             text-align: left;
             background: transparent;
             border: 2px solid rgba(0, 242, 255, 0.2);
@@ -288,6 +441,7 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             cursor: pointer;
+            font-size: 0.8rem;
         }
 
         .cat-btn:hover {
@@ -298,40 +452,63 @@
         }
 
         .cat-btn.active {
-            background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), transparent);
-            color: var(--primary-neon);
-            border-color: var(--secondary-neon);
-            box-shadow: 0 0 20px var(--secondary-neon), inset 0 0 10px rgba(255, 0, 110, 0.1);
-        }
-
-        .cat-btn i {
-            margin-right: 12px;
-            width: 22px;
-            text-align: center;
-            color: var(--warning-gaming);
+            background: linear-gradient(90deg, var(--primary-neon), transparent);
+            color: var(--dark-bg);
+            border-color: var(--primary-neon);
+            font-weight: 900;
+            box-shadow: 0 0 20px var(--primary-neon), inset 0 0 10px rgba(0, 242, 255, 0.2);
         }
 
         .menu-area {
             flex: 1;
             padding: 25px;
             overflow-y: auto;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.5), rgba(30, 41, 59, 0.3));
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.3));
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        #search-menu {
+            background: rgba(15, 23, 42, 0.7) !important;
+            border: 2px solid rgba(0, 242, 255, 0.3) !important;
+            color: var(--primary-neon) !important;
+            padding: 12px 15px !important;
+            border-radius: 4px !important;
+            font-size: 0.9rem !important;
+        }
+
+        #search-menu:focus {
+            background: rgba(15, 23, 42, 0.9) !important;
+            border-color: var(--primary-neon) !important;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3) !important;
+            color: var(--primary-neon) !important;
+        }
+
+        #search-menu::placeholder {
+            color: rgba(148, 163, 184, 0.5) !important;
         }
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 18px;
+            flex: 1;
         }
 
         .menu-item {
-            background: rgba(30, 41, 59, 0.6);
+            background: rgba(30, 41, 59, 0.7);
             border: 2px solid rgba(0, 242, 255, 0.3);
-            border-radius: 0;
+            border-radius: 4px;
             overflow: hidden;
             cursor: pointer;
             transition: all 0.3s;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .menu-item:hover {
@@ -341,7 +518,7 @@
         }
 
         .menu-img {
-            height: 120px;
+            height: 110px;
             width: 100%;
             object-fit: cover;
             background: #020617;
@@ -349,20 +526,23 @@
         }
 
         .menu-info {
-            padding: 14px;
+            padding: 12px;
             text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .menu-name {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: var(--primary-neon);
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            height: 2.7em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -370,7 +550,7 @@
         .menu-price {
             color: var(--warning-gaming);
             font-weight: 900;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-family: 'Orbitron', sans-serif;
             text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
         }
@@ -400,7 +580,7 @@
 
         .cart-sidebar {
             width: 340px;
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
             border-left: 2px solid var(--primary-neon);
             display: flex;
             flex-direction: column;
@@ -463,10 +643,11 @@
         }
 
         .cart-footer .fs-5 {
-            color: var(--primary-neon);
+            color: var(--warning-gaming);
             font-family: 'Orbitron', sans-serif;
             text-transform: uppercase;
             letter-spacing: 1px;
+            font-weight: 900;
         }
 
         .qty-btn {
@@ -492,21 +673,89 @@
         }
 
         #btn-send-order {
-            background: linear-gradient(135deg, var(--success-neon), var(--primary-neon)) !important;
-            border: 2px solid var(--success-neon) !important;
-            color: var(--dark-bg) !important;
+            background: linear-gradient(135deg, var(--secondary-neon), var(--accent-gaming)) !important;
+            border: 2px solid var(--secondary-neon) !important;
+            color: white !important;
             font-weight: 900 !important;
             text-transform: uppercase !important;
             letter-spacing: 1px !important;
             font-family: 'Audiowide', sans-serif !important;
             border-radius: 0 !important;
             transition: all 0.3s !important;
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3) !important;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3) !important;
+            padding: 14px 20px !important;
         }
 
         #btn-send-order:hover:not(:disabled) {
             transform: translateY(-3px) !important;
-            box-shadow: 0 0 40px var(--success-neon), 0 0 80px rgba(0, 255, 136, 0.2) !important;
+            box-shadow: 0 0 40px var(--secondary-neon), 0 0 80px rgba(255, 0, 110, 0.2) !important;
+        }
+
+        .floating-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 0;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, var(--accent-gaming), var(--primary-neon));
+            border: 2px solid var(--accent-gaming);
+            color: white;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            font-family: 'Audiowide', sans-serif;
+            cursor: pointer;
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px var(--accent-gaming), 0 0 80px rgba(124, 58, 237, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .menu-modal .modal-content {
+            background: rgba(15, 23, 42, 0.98);
+            color: #fff;
+            border: 3px solid var(--primary-neon);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 242, 255, 0.3), inset 0 0 30px rgba(0, 242, 255, 0.05);
+        }
+
+        .menu-modal .modal-header {
+            border-bottom: 2px solid var(--primary-neon);
+            background: linear-gradient(90deg, rgba(0, 242, 255, 0.1), transparent);
+            padding: 25px;
+        }
+
+        .menu-modal .modal-header h5 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        .menu-modal .modal-body {
+            padding: 0;
+            display: flex;
+            height: 75vh;
+        }
+
+        .category-sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+            border-right: 2px solid var(--primary-neon);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: inset 5px 0 20px rgba(0, 242, 255, 0.05);
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(124, 58, 237, 0.1)) !important;
+            border: 2px solid rgba(0, 242, 255, 0.3) !important;
+            color: var(--primary-neon) !important;
         }
 
         ::-webkit-scrollbar {
@@ -527,28 +776,6 @@
             box-shadow: 0 0 15px var(--secondary-neon);
         }
 
-        .input-group-text {
-            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(124, 58, 237, 0.1)) !important;
-            border: 2px solid rgba(0, 242, 255, 0.3) !important;
-            color: var(--primary-neon) !important;
-        }
-
-        #search-menu {
-            background: rgba(15, 23, 42, 0.7) !important;
-            border: 2px solid rgba(0, 242, 255, 0.3) !important;
-            color: var(--primary-neon) !important;
-        }
-
-        #search-menu:focus {
-            background: rgba(15, 23, 42, 0.9) !important;
-            border-color: var(--primary-neon) !important;
-            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3) !important;
-            color: var(--primary-neon) !important;
-        }
-
-        #search-menu::placeholder {
-            color: rgba(148, 163, 184, 0.5) !important;
-        }
         .chat-widget {
             position: fixed;
             bottom: 30px;
@@ -556,6 +783,7 @@
             z-index: 10000;
             font-family: 'Inter', sans-serif;
         }
+
         .chat-toggle-btn {
             width: 60px;
             height: 60px;
@@ -569,18 +797,25 @@
             transition: transform 0.2s;
             position: relative;
         }
-        .chat-toggle-btn:hover { transform: scale(1.1); }
-        
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
         .notification-badge {
             position: absolute;
-            top: 0; right: 0;
+            top: 0;
+            right: 0;
             background: #ff006e;
             color: white;
-            width: 20px; height: 20px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             font-size: 12px;
             font-weight: bold;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .chat-box {
@@ -600,77 +835,100 @@
         }
 
         .chat-header {
-            background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), transparent);
-            padding: 15px;
+            background: linear-gradient(90deg, #1a2847, #0f1729);
             color: #00f2ff;
+            padding: 15px;
+            border-bottom: 1px solid #00f2ff;
             font-weight: bold;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+            text-align: center;
         }
 
         .chat-messages {
             flex: 1;
-            padding: 15px;
             overflow-y: auto;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        .chat-msg {
-            padding: 8px 12px;
-            border-radius: 10px;
-            max-width: 80%;
-            font-size: 14px;
+        .chat-message {
+            padding: 10px 12px;
+            border-radius: 8px;
             word-wrap: break-word;
         }
-        .chat-msg.system {
-            align-self: center;
-            background: rgba(255, 255, 255, 0.1);
-            color: #aaa;
-            font-size: 12px;
-        }
-        .chat-msg.sent {
-            align-self: flex-end;
+
+        .chat-message.user {
             background: rgba(0, 242, 255, 0.2);
-            border: 1px solid #00f2ff;
-            color: #fff;
-            border-bottom-right-radius: 0;
+            color: #00f2ff;
+            text-align: right;
         }
-        .chat-msg.received {
-            align-self: flex-start;
+
+        .chat-message.bot {
             background: rgba(255, 0, 110, 0.2);
-            border: 1px solid #ff006e;
-            color: #fff;
-            border-bottom-left-radius: 0;
+            color: #ff006e;
         }
 
         .chat-input-area {
-            padding: 15px;
-            border-top: 1px solid rgba(0, 242, 255, 0.3);
+            padding: 10px;
+            border-top: 1px solid #00f2ff;
             display: flex;
             gap: 10px;
         }
-        .chat-input-area input {
+
+        .chat-input {
             flex: 1;
-            background: rgba(0,0,0,0.5);
+            background: rgba(15, 23, 42, 0.7);
             border: 1px solid #00f2ff;
+            color: #00f2ff;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: 'Audiowide', sans-serif;
+        }
+
+        .chat-send {
+            background: #ff006e;
+            border: none;
             color: white;
             padding: 8px 12px;
-            border-radius: 20px;
-            outline: none;
-        }
-        .chat-input-area button {
-            background: #00f2ff;
-            border: none;
-            width: 35px; height: 35px;
-            border-radius: 50%;
             cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
         }
+
+        .info-box {
+            background: rgba(30, 41, 59, 0.4);
+            border-radius: 0;
+            padding: 20px;
+            border: 2px solid rgba(0, 242, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.1), inset 0 0 10px rgba(0, 242, 255, 0.05);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+            font-size: 0.95rem;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span:last-child {
+            color: var(--primary-neon);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--primary-neon);
+        }
+        
     </style>
-    <!-- Paste lại toàn bộ CSS cũ của bạn vào đây nếu bạn copy đè -->
 </head>
+
 <body>
+
+
 
     <!-- ================= MÀN HÌNH KHÓA (LOGIN FORM) ================= -->
     <div id="lock-screen">

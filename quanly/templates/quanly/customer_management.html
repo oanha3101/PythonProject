@@ -5,271 +5,210 @@
 {% block title %}Quản Lý Khách Hàng - Quán Net Pro{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/customer.css' %}">
 <style>
- /* =========== CUSTOMER MANAGEMENT - DARK SPACE THEME (FIXED) =========== */
 
-/* ==== LAYOUT CHÍNH ==== */
+/* ======================= DARK SPACE NEON THEME ======================= */
+:root {
+    --bg: #050816;
+    --panel: rgba(15, 23, 42, 0.75);
+    --panel-solid: rgba(11, 15, 32, 0.95);
+    --violet: #a855f7;
+    --cyan: #22d3ee;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+}
+
+/* Background video */
+#bg-video {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.45) saturate(1.4) blur(0.6px);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(99,102,241,0.18),
+        rgba(168,85,247,0.25),
+        rgba(15,23,42,0.55)
+    );
+    z-index: -1;
+}
+
+/* ======================= PAGE STRUCTURE ======================= */
 .customer-container {
-    padding: 18px 24px 28px;
+    padding: 20px;
     position: relative;
-    z-index: 1;
-    min-height: 100vh;
 }
 
 .customer-wrapper {
     max-width: 1600px;
-    margin: 0 auto;
+    margin: auto;
 }
 
 .customer-main {
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-/* ==== PAGE HEADER ==== */
+/* ======================= HEADER ======================= */
 .customer-page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.customer-page-title {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    background: var(--panel-solid);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 16px;
+    padding: 20px 26px;
+    backdrop-filter: blur(12px);
 }
 
 .title-icon {
     width: 56px;
     height: 56px;
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(34, 211, 238, 0.3));
+    border: 1px solid rgba(168, 85, 247, 0.5);
     border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    color: #7de9ff;
-    border: 1px solid rgba(168, 85, 247, 0.5);
+    color: var(--cyan);
+    font-size: 30px;
 }
 
 .customer-page-title h2 {
     font-size: 2rem;
-    font-weight: 800;
-    color: #f0e1ff;
-    text-shadow: 0 0 12px rgba(217, 70, 239, 0.8);
     margin: 0;
+    font-weight: 800;
+    color: var(--text);
+    text-shadow: 0 0 10px rgba(217,70,239,0.7);
 }
 
 .customer-page-title p {
-    color: #7de9ff;
-    font-size: 0.95rem;
+    color: var(--cyan);
     margin: 4px 0 0 0;
 }
 
+/* Add customer button */
 .btn-add-customer {
     background: linear-gradient(90deg, #c026d3, #a855f7);
     border: none;
-    color: #fff;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
     font-weight: 700;
-    box-shadow: 0 0 18px rgba(168, 85, 247, 0.7);
-    border-radius: 0.8rem;
-    padding: 0.75rem 1.5rem;
-    display: inline-flex;
-    align-items: center;
+    display: flex;
     gap: 8px;
+    align-items: center;
+    box-shadow: 0 0 12px rgba(168,85,247,0.6);
     cursor: pointer;
-    transition: all 0.2s ease;
 }
 
-.btn-add-customer:hover {
-    filter: brightness(1.05);
-    box-shadow: 0 0 26px rgba(168, 85, 247, 0.9);
-    transform: translateY(-1px);
-}
-
-/* ==== FILTERS & SEARCH ==== */
+/* ======================= FILTERS ======================= */
 .customer-filters {
     display: flex;
+    gap: 14px;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-    align-items: center;
 }
 
 .search-container {
     flex: 1;
-    min-width: 280px;
+    min-width: 300px;
     position: relative;
 }
 
 .search-container i {
     position: absolute;
-    left: 1rem;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #7de9ff;
-    pointer-events: none;
-    z-index: 1;
+    color: var(--cyan);
 }
 
 .search-input {
-    background: rgba(11, 18, 32, 0.95);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    color: #e5e7eb;
-    padding: 0.6rem 1rem 0.6rem 2.8rem;
-    border-radius: 999px;
     width: 100%;
-    font-size: 0.9rem;
-}
-
-.search-input:focus {
-    outline: none;
-    border-color: var(--violet, #a855f7);
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
-}
-
-.search-input::placeholder {
-    color: #94a3b8;
+    padding: 10px 18px 10px 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(0,0,0,0.45);
+    color: var(--text);
 }
 
 .filter-select {
-    background: rgba(11, 18, 32, 0.95);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    color: #e5e7eb;
-    padding: 0.6rem 2.5rem 0.6rem 1rem;
+    padding: 10px 18px;
     border-radius: 999px;
-    min-width: 180px;
-    cursor: pointer;
-    font-size: 0.9rem;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(0,0,0,0.45);
+    color: var(--text);
 }
 
-.filter-select:focus {
-    outline: none;
-    border-color: var(--violet, #a855f7);
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
-}
-
-/* ==== MAIN CONTENT GRID ==== */
+/* ======================= GRID ======================= */
 .customer-main-content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 20px;
+    grid-template-columns: 1fr 380px;
+    gap: 22px;
 }
 
-/* ==== TABLE WRAPPER ==== */
+/* ======================= TABLE ======================= */
 .customer-table-wrapper {
-    background: rgba(11, 15, 32, 0.95);
-    border-radius: 18px;
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    box-shadow: 
-        0 0 18px rgba(15, 23, 42, 0.95),
-        0 0 24px rgba(168, 85, 247, 0.4);
-    backdrop-filter: blur(16px);
-    overflow: hidden;
+    background: var(--panel-solid);
+    border: 1px solid rgba(168,85,247,0.45);
+    padding: 0;
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(15,23,42,0.8);
 }
 
 .table-meta {
     padding: 16px 20px;
-    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    border-bottom: 1px solid rgba(168,85,247,0.3);
+    color: var(--cyan);
 }
 
-.table-meta span {
-    font-size: 0.9rem;
-    color: #7de9ff;
-    font-weight: 600;
-}
-
-/* ==== TABLE CONTAINER ==== */
 .table-container {
-    max-height: 65vh;
+    max-height: 66vh;
     overflow-y: auto;
-    overflow-x: auto;
 }
 
-/* Scrollbar styling */
-.table-container::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-}
-
-.table-container::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.9);
-    border-radius: 999px;
-}
-
-.table-container::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.9);
-    border-radius: 999px;
-    border: 2px solid rgba(15, 23, 42, 0.9);
-}
-
-.table-container::-webkit-scrollbar-thumb:hover {
-    background: rgba(209, 213, 219, 0.95);
-}
-
-/* ==== TABLE STYLING ==== */
 .customer-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
 }
 
 .customer-table thead {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(16, 21, 43, 0.98);
+    background: rgba(15,23,42,0.95);
 }
 
 .customer-table th {
-    padding: 14px 16px;
-    text-align: left;
-    font-weight: 700;
-    font-size: 0.85rem;
+    padding: 14px;
+    color: var(--cyan);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #7de9ff;
-    border-bottom: 2px solid rgba(168, 85, 247, 0.5);
-    white-space: nowrap;
-}
-
-.customer-table th.text-right {
-    text-align: right;
-}
-
-.customer-table tbody tr {
-    background: rgba(11, 15, 32, 0.6);
-    border-bottom: 1px solid rgba(168, 85, 247, 0.15);
-    transition: all 0.2s ease;
-    cursor: pointer;
-}
-
-.customer-table tbody tr:hover {
-    background: rgba(168, 85, 247, 0.15);
-}
-
-.customer-table tbody tr.selected {
-    background: rgba(168, 85, 247, 0.25);
-    border-left: 3px solid #a855f7;
+    font-size: 0.8rem;
 }
 
 .customer-table td {
-    padding: 14px 16px;
-    color: #e5e7eb;
-    font-size: 0.9rem;
+    padding: 14px;
+    color: var(--text);
+    border-top: 1px solid rgba(168,85,247,0.2);
 }
 
-/* ==== CUSTOMER NAME CELL ==== */
+.customer-table tr:hover {
+    background: rgba(168,85,247,0.16);
+}
+
 .customer-name-cell {
     display: flex;
-    align-items: center;
     gap: 12px;
+    align-items: center;
 }
 
 .customer-avatar {
@@ -281,365 +220,137 @@
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 1.1rem;
-    color: #fff;
-    flex-shrink: 0;
+    color: white;
 }
 
 .customer-name-main {
+    color: white;
     font-weight: 600;
-    color: #f0e1ff;
-    font-size: 0.95rem;
 }
 
 .customer-name-sub {
     font-size: 0.8rem;
-    color: #94a3b8;
-    margin-top: 2px;
+    color: var(--text-muted);
 }
 
-/* ==== STATUS PILLS ==== */
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* ==== TABLE DETAIL BUTTON ==== */
+/* “Chi tiết” button */
 .table-detail-btn {
-    background: rgba(34, 211, 238, 0.2);
-    color: #22d3ee;
-    border: 1px solid rgba(34, 211, 238, 0.4);
+    background: rgba(34,211,238,0.25);
+    border: 1px solid rgba(34,211,238,0.5);
     padding: 6px 16px;
-    border-radius: 0.6rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
+    border-radius: 8px;
+    color: var(--cyan);
     cursor: pointer;
+    font-weight: 600;
 }
 
-.table-detail-btn:hover {
-    background: rgba(34, 211, 238, 0.3);
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
-    transform: translateY(-1px);
-}
-
-/* ==== DETAIL PANEL ==== */
+/* ======================= DETAIL PANEL ======================= */
 .detail-panel {
-    background: rgba(11, 15, 32, 0.95);
-    border-radius: 18px;
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    box-shadow: 
-        0 0 18px rgba(15, 23, 42, 0.95),
-        0 0 24px rgba(168, 85, 247, 0.4);
-    backdrop-filter: blur(16px);
-    padding: 24px;
+    background: var(--panel-solid);
+    border: 1px solid rgba(168,85,247,0.45);
+    border-radius: 14px;
+    padding: 22px;
     position: sticky;
     top: 20px;
-    max-height: calc(100vh - 40px);
+    height: calc(100vh - 40px);
     overflow-y: auto;
 }
 
-/* ==== PLACEHOLDER ==== */
 .detail-placeholder {
     text-align: center;
-    padding: 60px 20px;
+    padding: 10px 10px;
 }
 
 .placeholder-icon {
     font-size: 4rem;
-    color: rgba(168, 85, 247, 0.3);
-    margin-bottom: 20px;
+    color: rgba(168,85,247,0.4);
 }
 
-.placeholder-title {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #f0e1ff;
-    margin-bottom: 12px;
-}
-
-.placeholder-subtitle {
-    color: #9ca3af;
-    font-size: 0.9rem;
-    margin: 0;
-    line-height: 1.5;
-}
-
-/* ==== DETAIL VIEW ==== */
-.detail-view {
-    display: block;
-}
-
-.detail-view.hidden {
-    display: none;
-}
+/* DETAIL */
+.detail-view.hidden { display: none; }
 
 .detail-header {
     text-align: center;
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(168,85,247,0.4);
 }
 
 .detail-username {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #f0e1ff;
-    margin-bottom: 12px;
+    font-size: 1.6rem;
+    font-weight: 800;
 }
 
-.detail-status {
-    display: flex;
-    justify-content: center;
-}
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.status-badge.active {
-    background: rgba(74, 222, 128, 0.2);
-    color: #4ade80;
-    border: 1px solid rgba(74, 222, 128, 0.4);
-}
-
-/* ==== DETAIL STATS ==== */
 .detail-stats {
-    margin-bottom: 24px;
+    margin-top: 20px;
 }
 
 .stat-card {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.2));
-    border: 2px solid rgba(168, 85, 247, 0.5);
-    border-radius: 12px;
-    padding: 20px;
+    background: rgba(168,85,247,0.18);
+    border: 1px solid rgba(168,85,247,0.5);
+    border-radius: 14px;
+    padding: 16px;
     display: flex;
-    align-items: center;
     gap: 16px;
-}
-
-.stat-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    flex-shrink: 0;
-}
-
-.stat-icon.success {
-    background: rgba(16, 185, 129, 0.2);
-    color: #10b981;
-}
-
-.stat-content {
-    flex: 1;
-}
-
-.stat-label {
-    color: #7de9ff;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
 }
 
 .stat-value {
     font-size: 1.8rem;
-    font-weight: 800;
-    color: #f0e1ff;
-    text-shadow: 0 0 12px rgba(217, 70, 239, 0.8);
-    font-family: 'Courier New', monospace;
-    margin: 0;
+    color: white;
+    font-weight: 900;
 }
 
-/* ==== DETAIL ACTIONS ==== */
 .detail-actions {
     margin-top: 24px;
-}
-
-.actions-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #7de9ff;
-    margin-bottom: 16px;
-}
-
-.actions-grid {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .action-btn {
-    width: 100%;
-    padding: 14px 18px;
-    border-radius: 0.8rem;
+    background: rgba(0,0,0,0.45);
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(34,211,238,0.5);
+    color: var(--text);
     font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 12px;
-    transition: all 0.2s ease;
+    gap: 10px;
     cursor: pointer;
-    border: 1px solid;
-}
-
-.btn-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-}
-
-.btn-text {
-    flex: 1;
-    text-align: left;
-}
-
-.btn-label {
-    font-size: 0.95rem;
 }
 
 .action-btn.btn-deposit {
     background: linear-gradient(90deg, #10b981, #059669);
-    border-color: #10b981;
-    color: #fff;
-    box-shadow: 0 0 18px rgba(16, 185, 129, 0.5);
-}
-
-.action-btn.btn-deposit:hover {
-    box-shadow: 0 0 26px rgba(16, 185, 129, 0.7);
-    transform: translateY(-2px);
+    border-color: #059669;
 }
 
 .action-btn.btn-password {
-    background: rgba(34, 211, 238, 0.2);
-    border-color: rgba(34, 211, 238, 0.5);
-    color: #22d3ee;
-}
-
-.action-btn.btn-password:hover {
-    background: rgba(34, 211, 238, 0.3);
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
-    transform: translateY(-2px);
+    border-color: var(--cyan);
+    color: var(--cyan);
 }
 
 .action-btn.btn-delete {
-    background: rgba(251, 113, 133, 0.2);
-    border-color: rgba(251, 113, 133, 0.5);
+    border-color: #fb7185;
     color: #fb7185;
 }
 
-.action-btn.btn-delete:hover {
-    background: rgba(251, 113, 133, 0.3);
-    box-shadow: 0 0 16px rgba(251, 113, 133, 0.5);
-    transform: translateY(-2px);
-}
-
-/* ==== LOADING STATE ==== */
-.loading-spinner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-}
-
+/* Loading */
 .spinner {
-    border: 4px solid rgba(168, 85, 247, 0.2);
-    border-top: 4px solid #a855f7;
+    border: 4px solid rgba(168,85,247,0.25);
+    border-top-color: var(--violet);
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
+    width: 40px;
+    height: 40px;
+    animation: spin .8s linear infinite;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* ==== UTILITIES ==== */
-.hidden {
-    display: none !important;
-}
-
-.text-right {
-    text-align: right;
-}
-
-/* ==== RESPONSIVE ==== */
-@media (max-width: 1200px) {
-    .customer-main-content {
-        grid-template-columns: 1fr;
-    }
-    
-    .detail-panel {
-        position: relative;
-        top: 0;
-        max-height: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .customer-page-header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    
-    .btn-add-customer {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .customer-filters {
-        flex-direction: column;
-    }
-    
-    .search-container,
-    .filter-select {
-        width: 100%;
-        min-width: 100%;
-    }
-    
-    .table-container {
-        max-height: 50vh;
-    }
-    
-    .customer-table th,
-    .customer-table td {
-        padding: 10px 12px;
-        font-size: 0.8rem;
-    }
-    
-    .customer-name-cell {
-        gap: 8px;
-    }
-    
-    .customer-avatar {
-        width: 32px;
-        height: 32px;
-        font-size: 0.9rem;
-    }
-}
 </style>
 {% endblock %}
+
 
 {% block content %}
 
@@ -651,56 +362,51 @@
   <div class="customer-wrapper">
     <main class="customer-main">
 
-      <!-- Header -->
+      <!-- HEADER -->
       <div class="customer-page-header">
         <div class="customer-page-title">
-          <div class="title-icon">
-            <i class="bi bi-people-fill"></i>
-          </div>
+          <div class="title-icon"><i class="bi bi-people-fill"></i></div>
           <div>
             <h2>Danh Sách Khách Hàng</h2>
-            <p>Quản lý tài khoản, số dư và trạng thái khách hàng.</p>
+            <p>Quản lý tài khoản, số dư và trạng thái.</p>
           </div>
         </div>
 
-        <button class="btn-add-customer" id="add-customer-btn" title="Thêm khách hàng mới">
-          <i class="bi bi-plus-lg me-1"></i>
-          Thêm khách hàng
+        <button class="btn-add-customer" id="add-customer-btn">
+          <i class="bi bi-plus-lg"></i> Thêm khách hàng
         </button>
       </div>
 
-      <!-- Thanh lọc + tìm kiếm -->
+      <!-- FILTERS -->
       <div class="customer-filters">
         <div class="search-container">
-          <i class="bi bi-search"></i>
-          <input
-            type="text"
-            id="customer-search-input"
-            class="search-input"
-            placeholder="Tìm kiếm theo tên, ID..."
-          >
+            <i class="bi bi-search"></i>
+            <input type="text" id="customer-search-input" class="search-input"
+                   placeholder="Tìm theo tên, ID, email...">
         </div>
 
         <select id="status-filter" class="filter-select">
-          <option value="all">Tất cả trạng thái</option>
+          <option value="all">Tất cả</option>
           <option value="online">Đang chơi</option>
           <option value="offline">Offline</option>
           <option value="locked">Đã khóa</option>
         </select>
 
         <select id="sort-select" class="filter-select">
-          <option value="name">Sắp xếp theo tên</option>
-          <option value="balance_desc">Số dư cao → thấp</option>
-          <option value="balance_asc">Số dư thấp → cao</option>
-          <option value="revenue_desc">Tổng doanh thu cao → thấp</option>
-          <option value="revenue_asc">Tổng doanh thu thấp → cao</option>
+          <option value="name">Tên</option>
+          <option value="balance_desc">Số dư ↓</option>
+          <option value="balance_asc">Số dư ↑</option>
+          <option value="revenue_desc">Doanh thu ↓</option>
+          <option value="revenue_asc">Doanh thu ↑</option>
         </select>
       </div>
 
-      <!-- Khu vực chính: Bảng + Panel chi tiết -->
+      <!-- MAIN CONTENT GRID -->
       <div class="customer-main-content">
-        <!-- Bảng danh sách khách hàng -->
+
+        <!-- TABLE -->
         <section class="customer-table-wrapper">
+
           <div class="table-meta">
             <span id="customer-count-text">Tìm thấy 0 khách hàng</span>
           </div>
@@ -709,97 +415,73 @@
             <table class="customer-table">
               <thead>
                 <tr>
-                  <th>Tên Khách Hàng</th>
-                  <th class="text-right">Tổng Doanh Thu</th>
+                  <th>Tên</th>
+                  <th class="text-right">Tổng Chi</th>
                   <th class="text-right">Số Dư</th>
-                  <th>Lần Cuối</th>
-                  <th>Trạng Thái</th>
-                  <th class="text-right">Hành Động</th>
+                  <th>Lần cuối</th>
+                  <th>Trạng thái</th>
+                  <th class="text-right">Hành động</th>
                 </tr>
               </thead>
+
               <tbody id="customer-table-body">
                 <tr>
-                  <td colspan="7">
-                    <div class="loading-spinner">
-                      <div class="spinner"></div>
-                    </div>
+                  <td colspan="6">
+                    <div class="loading-spinner"><div class="spinner"></div></div>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
+
         </section>
 
-        <!-- Panel chi tiết -->
+        <!-- DETAIL PANEL -->
         <aside class="detail-panel" id="detail-panel">
-          <!-- Placeholder khi chưa chọn khách -->
+
+          <!-- Placeholder -->
           <div id="detail-placeholder" class="detail-placeholder">
-            <div class="placeholder-icon">
-              <i class="bi bi-person-bounding-box"></i>
-            </div>
-            <h3 class="placeholder-title">Chọn một khách hàng</h3>
-            <p class="placeholder-subtitle">
-              Chọn một khách hàng từ bảng bên trái để xem thông tin và thực hiện các thao tác.
-            </p>
+            <div class="placeholder-icon"><i class="bi bi-person-bounding-box"></i></div>
+            <h3>Chọn khách hàng</h3>
+            <p>Chọn từ bảng để xem chi tiết.</p>
           </div>
 
-          <!-- Detail View -->
+          <!-- DETAIL VIEW -->
           <div id="detail-view" class="detail-view hidden">
+
             <div class="detail-header">
-              <h2 id="detail-username" class="detail-username"></h2>
-              <div class="detail-status">
-                <span class="status-badge active">
-                  <i class="bi bi-circle-fill"></i>
-                  Hoạt động
-                </span>
-              </div>
+              <h2 id="detail-username"></h2>
             </div>
 
             <div class="detail-stats">
               <div class="stat-card">
-                <div class="stat-icon success">
-                  <i class="bi bi-wallet2"></i>
-                </div>
                 <div class="stat-content">
-                  <p class="stat-label">Số Dư Hiện Tại</p>
+                  <p class="stat-label">Số dư hiện tại</p>
                   <h3 id="detail-balance" class="stat-value"></h3>
                 </div>
               </div>
             </div>
 
             <div class="detail-actions">
-              <h3 class="actions-title">Hành Động</h3>
-              <div class="actions-grid">
-                <button class="action-btn btn-deposit" id="deposit-btn">
-                  <div class="btn-icon">
-                    <i class="bi bi-wallet-fill"></i>
-                  </div>
-                  <div class="btn-text">
-                    <span class="btn-label">Nạp Tiền</span>
-                  </div>
-                </button>
 
-                <button class="action-btn btn-password" id="change-password-btn">
-                  <div class="btn-icon">
-                    <i class="bi bi-key-fill"></i>
-                  </div>
-                  <div class="btn-text">
-                    <span class="btn-label">Đổi Mật Khẩu</span>
-                  </div>
-                </button>
+              <button class="action-btn btn-deposit" id="deposit-btn">
+                <i class="bi bi-wallet-fill"></i> Nạp tiền
+              </button>
 
-                <button class="action-btn btn-delete" id="delete-customer-btn">
-                  <div class="btn-icon">
-                    <i class="bi bi-trash3-fill"></i>
-                  </div>
-                  <div class="btn-text">
-                    <span class="btn-label">Xóa Khách Hàng</span>
-                  </div>
-                </button>
-              </div>
+              <button class="action-btn btn-password" id="change-password-btn">
+                <i class="bi bi-key-fill"></i> Đổi mật khẩu
+              </button>
+
+              <button class="action-btn btn-delete" id="delete-customer-btn">
+                <i class="bi bi-trash3-fill"></i> Xóa khách hàng
+              </button>
+
             </div>
+
           </div>
+
         </aside>
+
       </div>
     </main>
   </div>
@@ -811,399 +493,274 @@
 
 {% endblock %}
 
+
+
 {% block extra_js %}
 <script>
-/**
- * Customer Management Page JavaScript - Fixed ID Undefined Error
- */
-document.addEventListener('DOMContentLoaded', function () {
-  // ===== DOM ELEMENTS =====
-  const customerTableBody = document.getElementById('customer-table-body');
-  const searchInput = document.getElementById('customer-search-input');
-  const statusFilter = document.getElementById('status-filter');
-  const sortSelect = document.getElementById('sort-select');
-  const customerCountText = document.getElementById('customer-count-text');
 
-  const detailPlaceholder = document.getElementById('detail-placeholder');
-  const detailView = document.getElementById('detail-view');
+/* ============================= JS FULL HANDLING ============================= */
 
-  // Buttons & Modals
-  const addCustomerBtn = document.getElementById('add-customer-btn');
-  const depositBtn = document.getElementById('deposit-btn');
-  const changePasswordBtn = document.getElementById('change-password-btn');
-  const deleteCustomerBtn = document.getElementById('delete-customer-btn');
+document.addEventListener("DOMContentLoaded", () => {
 
-  const bootstrap = window.bootstrap;
-  const addCustomerModal = new bootstrap.Modal(document.getElementById('addCustomerModal'));
-  const depositModal = new bootstrap.Modal(document.getElementById('depositModal'));
-  const changePasswordModal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
+    /* DOM */
+    const tableBody = document.getElementById("customer-table-body");
+    const searchInput = document.getElementById("customer-search-input");
+    const statusFilter = document.getElementById("status-filter");
+    const sortSelect  = document.getElementById("sort-select");
+    const countText   = document.getElementById("customer-count-text");
 
-  const addCustomerForm = document.getElementById('addCustomerForm');
-  const depositForm = document.getElementById('depositForm');
-  const changePasswordForm = document.getElementById('changePasswordForm');
+    const detailView = document.getElementById("detail-view");
+    const detailPlaceholder = document.getElementById("detail-placeholder");
 
-  // ===== STATE =====
-  let customers = [];
-  let selectedCustomerId = null;
-  const API_BASE_URL = '/pos/api';
+    const depositBtn = document.getElementById("deposit-btn");
+    const changePwBtn = document.getElementById("change-password-btn");
+    const deleteBtn = document.getElementById("delete-customer-btn");
 
-  // ===== UTILITY FUNCTIONS =====
-  const formatCurrency = (value) => Math.ceil(value || 0).toLocaleString('vi-VN') + ' đ';
+    const addCustomerBtn = document.getElementById("add-customer-btn");
 
-  function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-      const cookies = document.cookie.split(';');
-      for (let i = 0; i < cookies.length; i++) {
-        const cookie = cookies[i].trim();
-        if (cookie.substring(0, name.length + 1) === name + '=') {
-          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-          break;
-        }
-      }
-    }
-    return cookieValue;
-  }
+    const addCustomerModal = new bootstrap.Modal(document.getElementById("addCustomerModal"));
+    const depositModal = new bootstrap.Modal(document.getElementById("depositModal"));
+    const changePwModal = new bootstrap.Modal(document.getElementById("changePasswordModal"));
 
-  const apiRequest = async (url, options = {}) => {
-    try {
-      options.headers = {
-        'Content-Type': 'application/json',
-        'X-CSRFToken': getCookie('csrftoken'),
-        ...options.headers,
-      };
-      const response = await fetch(`${API_BASE_URL}${url}`, options);
-      if (response.status === 204) return null;
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || JSON.stringify(result));
-      return result;
-    } catch (error) {
-      throw error;
-    }
-  };
+    const addCustomerForm = document.getElementById("addCustomerForm");
+    const depositForm = document.getElementById("depositForm");
+    const changePwForm = document.getElementById("changePasswordForm");
 
-  // ===== TABLE RENDER =====
-  function renderCustomerTable(data) {
-    customerTableBody.innerHTML = '';
+    /* STATE */
+    let customers = [];
+    let selectedId = null;
 
-    if (!data || data.length === 0) {
-      customerTableBody.innerHTML =
-        '<tr><td colspan="6" style="text-align:center; padding:24px; font-size:13px; color:#94a3b8;">Không tìm thấy khách hàng nào.</td></tr>';
-      return;
-    }
+    const API = "/pos/api";
 
-    const rowsHtml = data
-      .map((customer) => {
-        const customerId = customer.tai_khoan_id || customer.id;
-        const isSelected = selectedCustomerId && customerId == selectedCustomerId;
-        const activeClass = isSelected ? 'selected' : '';
+    /* UTILS */
+    const currency = num => Number(num || 0).toLocaleString("vi-VN") + " đ";
 
-        const name = customer.username || 'Không tên';
-        const firstChar = name.trim().charAt(0).toUpperCase() || '?';
-        const revenue = customer.tong_doanh_thu || 0;
-        const balance = customer.so_du || 0;
-        const lastSeen = customer.lan_cuoi || 'Chưa truy cập';
+    const getCSRF = (name = "csrftoken") => {
+        return document.cookie
+            .split(";")
+            .map(x => x.trim())
+            .find(x => x.startsWith(name + "="))
+            ?.split("=")[1];
+    };
 
-        let statusHtml = '';
-        if (customer.is_active === false) {
-          statusHtml =
-            '<span class="status-pill" style="background:rgba(239,68,68,0.1); color:#ef4444; border:1px solid rgba(239,68,68,0.2);">Đã khóa</span>';
-        } else if (customer.is_online) {
-          statusHtml =
-            '<span class="status-pill" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.3);"><i class="bi bi-circle-fill" style="font-size:8px; margin-right:4px;"></i>Đang chơi</span>';
-        } else {
-          statusHtml =
-            '<span class="status-pill" style="background:rgba(148,163,184,0.1); color:#94a3b8; border:1px solid rgba(148,163,184,0.2);">Offline</span>';
+    const api = async (url, opt = {}) => {
+        opt.headers = {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCSRF(),
+            ...opt.headers
+        };
+        let res = await fetch(API + url, opt);
+        if (res.status === 204) return null;
+        let json = await res.json();
+        if (!res.ok) throw new Error(json.error || "Lỗi API");
+        return json;
+    };
+
+    /* ================ RENDER TABLE ================ */
+    function renderTable(data) {
+        if (!data.length) {
+            tableBody.innerHTML = `
+                <tr><td colspan="6" style="text-align:center; padding:20px; color:#94a3b8;">
+                    Không tìm thấy khách hàng
+                </td></tr>`;
+            return;
         }
 
-        return `
-        <tr class="${activeClass}" data-id="${customerId}">
-          <td>
-            <div class="customer-name-cell">
-              <div class="customer-avatar">${firstChar}</div>
-              <div style="text-align: left;">
-                <div class="customer-name-main">${name}</div>
-                <div class="customer-name-sub">ID: ${customerId}</div>
-              </div>
-            </div>
-          </td>
-          <td style="color: var(--text-muted);">${formatCurrency(revenue)}</td>
-          <td style="font-weight: 600; color: #10b981;">${formatCurrency(balance)}</td>
-          <td>${lastSeen}</td>
-          <td>${statusHtml}</td>
-          <td>
-            <button class="table-detail-btn" type="button" data-id="${customerId}">
-              Chi tiết
-            </button>
-          </td>
-        </tr>`;
-      })
-      .join('');
+        tableBody.innerHTML = data.map(c => {
 
-    customerTableBody.innerHTML = rowsHtml;
-  }
+            const id = c.tai_khoan_id || c.id;
+            const status =
+                c.is_active === false ? 
+                    `<span class='status-pill' style='color:#ef4444;'>Đã khóa</span>` :
+                c.is_online ?
+                    `<span class='status-pill' style='color:#10b981;'>Đang chơi</span>` :
+                    `<span class='status-pill' style='color:#94a3b8;'>Offline</span>`;
 
-  // ===== CLICK BẢNG =====
-  customerTableBody.addEventListener('click', function (e) {
-    const target = e.target;
+            return `
+            <tr data-id="${id}">
+                <td>
+                    <div class="customer-name-cell">
+                        <div class="customer-avatar">${c.username[0]}</div>
+                        <div>
+                            <div class="customer-name-main">${c.username}</div>
+                            <div class="customer-name-sub">ID: ${id}</div>
+                        </div>
+                    </div>
+                </td>
 
-    const detailBtn = target.closest('.table-detail-btn');
-    if (detailBtn) {
-      const id = detailBtn.dataset.id;
-      if (!id || id === 'undefined') return;
-      handleSelectCustomer(id);
-      e.stopPropagation();
-      return;
+                <td class="text-right">${currency(c.tong_doanh_thu || 0)}</td>
+                <td class="text-right" style="color:#10b981;">${currency(c.so_du)}</td>
+                <td>${c.lan_cuoi || "--"}</td>
+                <td>${status}</td>
+
+                <td class="text-right">
+                    <button class="table-detail-btn" data-id="${id}">Chi tiết</button>
+                </td>
+            </tr>`;
+        }).join("");
     }
 
-    const row = target.closest('tr');
-    if (row) {
-      const id = row.dataset.id;
-      if (!id || id === 'undefined') return;
-      handleSelectCustomer(id);
-    }
-  });
-
-  function handleSelectCustomer(id) {
-    selectedCustomerId = id;
-
-    const rows = customerTableBody.querySelectorAll('tr');
-    rows.forEach((r) => {
-      if (r.dataset.id == id) r.classList.add('selected');
-      else r.classList.remove('selected');
+    /* ================ CLICK HANDLER ================ */
+    tableBody.addEventListener("click", (e) => {
+        const btn = e.target.closest(".table-detail-btn");
+        if (!btn) return;
+        let id = btn.dataset.id;
+        selectCustomer(id);
     });
 
-    renderDetailView();
-  }
-
-  function renderDetailView() {
-    if (!selectedCustomerId) {
-      detailPlaceholder.classList.remove('hidden');
-      detailView.classList.add('hidden');
-      return;
+    function selectCustomer(id) {
+        selectedId = id;
+        renderDetail();
     }
 
-    const customer = customers.find((c) => (c.tai_khoan_id || c.id) == selectedCustomerId);
-    if (!customer) {
-      console.warn('Không tìm thấy dữ liệu khách hàng ID:', selectedCustomerId);
-      return;
+    /* ================ DETAIL VIEW ================ */
+    function renderDetail() {
+        const c = customers.find(x => (x.tai_khoan_id || x.id) == selectedId);
+        if (!c) return;
+
+        detailPlaceholder.classList.add("hidden");
+        detailView.classList.remove("hidden");
+
+        document.getElementById("detail-username").textContent = c.username;
+        document.getElementById("detail-balance").textContent = currency(c.so_du);
     }
 
-    document.getElementById('detail-username').textContent = customer.username || 'Không tên';
-    document.getElementById('detail-balance').textContent = formatCurrency(customer.so_du);
+    /* ================ FILTERS ================ */
+    function applyFilters() {
+        let t = searchInput.value.toLowerCase();
+        let st = statusFilter.value;
+        let sortKey = sortSelect.value;
 
-    detailPlaceholder.classList.add('hidden');
-    detailView.classList.remove('hidden');
-  }
+        let data = customers.filter(c => {
+            let id = c.tai_khoan_id || c.id;
+            let hay = `${c.username} ${id}`.toLowerCase();
+            if (t && !hay.includes(t)) return false;
 
-  // ===== FILTER + SORT =====
-  function applyFiltersAndRender() {
-    const term = (searchInput.value || '').trim().toLowerCase();
-    const status = statusFilter.value;
-    const sortBy = sortSelect.value;
+            if (st === "online"  && !c.is_online) return false;
+            if (st === "offline" && c.is_online) return false;
+            if (st === "locked"  && c.is_active !== false) return false;
 
-    let filtered = customers.filter((c) => {
-      const cid = c.tai_khoan_id || c.id || '';
-      const haystack = [c.username, c.email, c.phone, cid]
-        .map((val) => String(val || '').toLowerCase())
-        .join(' ');
-      if (term && !haystack.includes(term)) return false;
+            return true;
+        });
 
-      const isLocked = c.is_active === false;
-      const isOnline = !!c.is_online;
+        /* sort */
+        data.sort((a,b)=>{
+            if (sortKey === "name") return a.username.localeCompare(b.username);
+            if (sortKey === "balance_desc") return b.so_du - a.so_du;
+            if (sortKey === "balance_asc")  return a.so_du - b.so_du;
+            if (sortKey === "revenue_desc") return b.tong_doanh_thu - a.tong_doanh_thu;
+            if (sortKey === "revenue_asc")  return a.tong_doanh_thu - b.tong_doanh_thu;
+        });
 
-      if (status === 'online') {
-        if (!isOnline || isLocked) return false;
-      } else if (status === 'offline') {
-        if (isOnline || isLocked) return false;
-      } else if (status === 'locked') {
-        if (!isLocked) return false;
-      }
+        countText.textContent = `Tìm thấy ${data.length} khách hàng`;
+        renderTable(data);
+    }
 
-      return true;
+    searchInput.addEventListener("input", applyFilters);
+    statusFilter.addEventListener("change", applyFilters);
+    sortSelect.addEventListener("change", applyFilters);
+
+    /* ================ LOAD DATA ================ */
+    function loadInitial() {
+        try {
+            const raw = document.getElementById("customer-json-data").textContent;
+            customers = JSON.parse(raw).map(c => ({
+                ...c,
+                tai_khoan_id: c.tai_khoan_id || c.id
+            }));
+            applyFilters();
+        } catch (err) {
+            console.error("JSON error", err);
+        }
+    }
+
+    /* ================ ACTION BUTTONS ================ */
+    addCustomerBtn.addEventListener("click", () => {
+        addCustomerForm.reset();
+        addCustomerModal.show();
     });
 
-    filtered.sort((a, b) => {
-      const revA = a.tong_doanh_thu || 0;
-      const revB = b.tong_doanh_thu || 0;
-      const balA = a.so_du || 0;
-      const balB = b.so_du || 0;
-
-      switch (sortBy) {
-        case 'name':
-          return (a.username || '').localeCompare(b.username || '');
-        case 'balance_desc':
-          return balB - balA;
-        case 'balance_asc':
-          return balA - balB;
-        case 'revenue_desc':
-          return revB - revA;
-        case 'revenue_asc':
-          return revA - revB;
-        default:
-          return 0;
-      }
+    depositBtn.addEventListener("click", () => {
+        let c = customers.find(x=>x.tai_khoan_id==selectedId);
+        document.getElementById("deposit-customer-name").textContent = c.username;
+        depositForm.reset();
+        depositModal.show();
     });
 
-    customerCountText.textContent = `Tìm thấy ${filtered.length} khách hàng`;
-    renderCustomerTable(filtered);
-  }
+    changePwBtn.addEventListener("click", () => {
+        let c = customers.find(x=>x.tai_khoan_id==selectedId);
+        document.getElementById("change-password-customer-name").textContent = c.username;
+        changePwForm.reset();
+        changePwModal.show();
+    });
 
-  // ===== LOAD DATA =====
-  function loadInitialData() {
-    const scriptTag = document.getElementById('customer-json-data');
-    if (scriptTag && scriptTag.textContent) {
-      try {
-        customers = JSON.parse(scriptTag.textContent);
-        customers = customers.map((c) => ({
-          ...c,
-          tai_khoan_id: c.tai_khoan_id || c.id,
+    deleteBtn.addEventListener("click", async () => {
+        if (!confirm("Xóa khách hàng này?")) return;
+        try {
+            await api(`/khach-hang/${selectedId}/`, { method:"DELETE" });
+            alert("Đã xóa!");
+            selectedId = null;
+            detailView.classList.add("hidden");
+            detailPlaceholder.classList.remove("hidden");
+            loadFresh();
+        } catch (err) { alert(err.message); }
+    });
+
+    /* SUBMIT FORMS */
+    addCustomerForm.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        try{
+            await api("/khach-hang/",{
+                method:"POST",
+                body:JSON.stringify({
+                    username:document.getElementById("new-username").value,
+                    password:document.getElementById("new-password").value
+                })
+            });
+            addCustomerModal.hide();
+            loadFresh();
+        }catch(err){ alert(err.message); }
+    });
+
+    depositForm.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        try{
+            await api(`/khach-hang/${selectedId}/nap-tien/`, {
+                method:"POST",
+                body:JSON.stringify({
+                    so_tien:document.getElementById("deposit-amount").value
+                })
+            });
+            depositModal.hide();
+            loadFresh();
+        } catch(err){ alert(err.message); }
+    });
+
+    changePwForm.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        try{
+            await api(`/khach-hang/${selectedId}/`,{
+                method:"PATCH",
+                body:JSON.stringify({
+                    new_password:document.getElementById("change-password-new").value
+                })
+            });
+            changePwModal.hide();
+            alert("Đổi mật khẩu thành công");
+        } catch(err){ alert(err.message); }
+    });
+
+    async function loadFresh(){
+        const raw = await api("/khach-hang/");
+        customers = raw.map(c=>({
+            ...c,
+            tai_khoan_id: c.tai_khoan_id || c.id
         }));
-        applyFiltersAndRender();
-        return true;
-      } catch (e) {
-        console.error('Lỗi JSON:', e);
-        return false;
-      }
+        applyFilters();
     }
-    return false;
-  }
 
-  async function fetchCustomersFromApi() {
-    customerTableBody.innerHTML =
-      '<tr><td colspan="5"><div class="loading-spinner"><div class="spinner"></div></div></td></tr>';
-    try {
-      const rawData = await apiRequest('/khach-hang/');
-      customers = rawData.map((c) => ({
-        ...c,
-        tai_khoan_id: c.tai_khoan_id || c.id,
-        id: c.id || c.tai_khoan_id,
-        tong_doanh_thu: c.tong_doanh_thu || c.total_spent || 0,
-      }));
-      applyFiltersAndRender();
-      if (selectedCustomerId) renderDetailView();
-    } catch (error) {
-      customerTableBody.innerHTML =
-        '<tr><td colspan="5" style="text-align:center; color:#ef4444;">Lỗi tải: ' +
-        error.message +
-        '</td></tr>';
-    }
-  }
-
-  function initCustomerPage() {
-    if (!loadInitialData()) {
-      fetchCustomersFromApi();
-    }
-  }
-
-  // ===== EVENT LISTENERS =====
-  addCustomerBtn.addEventListener('click', () => {
-    addCustomerForm.reset();
-    document.getElementById('add-customer-error')?.classList.add('d-none');
-    addCustomerModal.show();
-  });
-
-  const findCustomerById = (id) =>
-    customers.find((c) => (c.tai_khoan_id || c.id) == id);
-
-  depositBtn.addEventListener('click', () => {
-    const customer = findCustomerById(selectedCustomerId);
-    if (!customer) return;
-    document.getElementById('deposit-customer-name').textContent = customer.username;
-    document.getElementById('deposit-error').classList.add('d-none');
-    depositForm.reset();
-    depositModal.show();
-  });
-
-  changePasswordBtn.addEventListener('click', () => {
-    const customer = findCustomerById(selectedCustomerId);
-    if (!customer) return;
-    document.getElementById('change-password-customer-name').textContent = customer.username;
-    document.getElementById('change-password-error').classList.add('d-none');
-    changePasswordForm.reset();
-    changePasswordModal.show();
-  });
-
-  deleteCustomerBtn.addEventListener('click', async () => {
-    const customer = findCustomerById(selectedCustomerId);
-    if (!customer) return;
-
-    if (
-      !confirm(
-        `Bạn có chắc chắn muốn xóa vĩnh viễn khách hàng "${customer.username}"? Hành động này không thể hoàn tác.`
-      )
-    )
-      return;
-
-    try {
-      await apiRequest(`/khach-hang/${selectedCustomerId}/`, { method: 'DELETE' });
-      alert('Đã xóa thành công.');
-      selectedCustomerId = null;
-      renderDetailView();
-      await fetchCustomersFromApi();
-    } catch (error) {
-      alert(`Lỗi xóa: ${error.message}`);
-    }
-  });
-
-  searchInput.addEventListener('input', applyFiltersAndRender);
-  statusFilter.addEventListener('change', applyFiltersAndRender);
-  sortSelect.addEventListener('change', applyFiltersAndRender);
-
-  addCustomerForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      await apiRequest('/khach-hang/', {
-        method: 'POST',
-        body: JSON.stringify({
-          username: document.getElementById('new-username').value,
-          password: document.getElementById('new-password').value,
-        }),
-      });
-      addCustomerModal.hide();
-      await fetchCustomersFromApi();
-    } catch (err) {
-      const errEl = document.getElementById('add-customer-error');
-      if (errEl) {
-        errEl.textContent = err.message;
-        errEl.classList.remove('d-none');
-      }
-    }
-  });
-
-  depositForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      await apiRequest(`/khach-hang/${selectedCustomerId}/nap-tien/`, {
-        method: 'POST',
-        body: JSON.stringify({ so_tien: document.getElementById('deposit-amount').value }),
-      });
-      depositModal.hide();
-      await fetchCustomersFromApi();
-    } catch (err) {
-      document.getElementById('deposit-error').textContent = err.message;
-      document.getElementById('deposit-error').classList.remove('d-none');
-    }
-  });
-
-  changePasswordForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      await apiRequest(`/khach-hang/${selectedCustomerId}/`, {
-        method: 'PATCH',
-        body: JSON.stringify({
-          new_password: document.getElementById('change-password-new').value,
-        }),
-      });
-      changePasswordModal.hide();
-      alert('Đổi mật khẩu thành công');
-    } catch (err) {
-      document.getElementById('change-password-error').textContent = err.message;
-      document.getElementById('change-password-error').classList.remove('d-none');
-    }
-  });
-
-  initCustomerPage();
+    loadInitial();
 });
+
 </script>
 {% endblock %}

@@ -185,14 +185,21 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // --- CÁC HÀM RENDER GIAO DIỆN ---
     function renderMenuItems() {
+        const menuContainer = document.getElementById('menu-items-container');
         menuContainer.innerHTML = '';
+
+        // 1. Kiểm tra dữ liệu trống
         if (allMenuItems.length === 0) {
-            menuContainer.innerHTML = '<div class="alert alert-info">Chưa có món nào trong thực đơn.</div>';
+            menuContainer.innerHTML = `
+                <div class="alert alert-info text-center p-4">
+                    <i class="bi bi-info-circle fs-4 d-block mb-2"></i>
+                    Chưa có món nào trong thực đơn. Hãy thêm món mới!
+                </div>`;
             return;
         }
 
+        // 2. Nhóm món ăn theo Danh Mục (Category)
         const itemsByCat = {};
         allMenuItems.forEach(item => {
             const catName = item.danh_muc_ten || 'Chưa phân loại';
@@ -200,39 +207,110 @@ document.addEventListener('DOMContentLoaded', function() {
             itemsByCat[catName].push(item);
         });
 
+        // 3. Sắp xếp tên danh mục A-Z
         const sortedCategories = Object.keys(itemsByCat).sort();
 
+        // 4. Duyệt từng danh mục và vẽ HTML
         for (const category of sortedCategories) {
-            let categoryHtml = `<h4 class="mt-4 mb-3 border-bottom pb-2">${category}</h4><div class="row g-3">`;
-            itemsByCat[category].forEach(item => {
-                // Logic hiển thị ảnh
-                let imgHtml = '';
-                if (item.hinh_anh) {
-                    imgHtml = `<img src="${item.hinh_anh}" class="card-img-top" alt="${item.ten_mon}" style="height: 150px; object-fit: cover;">`;
-                } else {
-                    imgHtml = `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 150px;">
-                                    <i class="bi bi-image text-secondary fs-1"></i>
-                               </div>`;
-                }
+            // Tạo tiêu đề danh mục
+            let categoryHtml = `
+                <div class="category-section mb-5">
+                    <h4 class="mb-3 pb-2 border-bottom text-primary fw-bold">
+                        <i class="bi bi-bookmark-fill me-2"></i>${category}
+                    </h4>
+                    <div class="row g-3">
+            `;
 
+            // Duyệt từng món trong danh mục đó
+            itemsByCat[category].forEach(item => {
+  // ... Trong vòng lặp itemsByCat[category].forEach ...
+
+// --- XỬ LÝ ẢNH (LOGIC MỚI) ---
+let imgUrl = '';
+
+// 1. Kiểm tra dữ liệu có tồn tại và không rỗng
+if (item.hinh_anh && item.hinh_anh !== "") {
+    
+    // 2. Nếu API trả về đường dẫn tuyệt đối (http://...) hoặc đã có /media/
+    if (item.hinh_anh.startsWith('http') || item.hinh_anh.startsWith('/media/')) {
+        imgUrl = item.hinh_anh;
+    } 
+    // 3. Nếu API chỉ trả về tên file (ví dụ: menu_images/abc.jpg)
+    else {
+        // Đảm bảo không bị trùng dấu gạch chéo
+        const cleanPath = item.hinh_anh.startsWith('/') ? item.hinh_anh.substring(1) : item.hinh_anh;
+        imgUrl = `/media/${cleanPath}`;
+    }
+}
+
+let imgHtml = '';
+if (imgUrl) {
+    // Có ảnh -> Render thẻ IMG
+    imgHtml = `
+        <div style="height: 160px; overflow: hidden; border-bottom: 1px solid #eee; background-color: #f8f9fa;">
+            <img src="${imgUrl}" 
+                 alt="${item.ten_mon}" 
+                 style="width: 100%; height: 100%; object-fit: cover;"
+                 onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'d-flex align-items-center justify-content-center h-100 w-100 text-secondary\'><i class=\'bi bi-image-alt fs-1 opacity-25\'></i></div>';">
+        </div>
+    `;
+} else {
+    // Không có ảnh -> Render Icon mặc định
+    imgHtml = `
+        <div class="card-img-top bg-light d-flex align-items-center justify-content-center border-bottom" style="height: 160px;">
+            <i class="bi bi-camera-video-off fs-1 text-secondary opacity-25"></i>
+        </div>
+    `;
+}
+
+// ... (Tiếp tục phần HTML của card như cũ) ...
+
+                // Badge trạng thái (Đang bán / Tạm ngưng)
+                const statusBadge = item.is_available
+                    ? '<span class="badge bg-success position-absolute top-0 end-0 m-2 shadow-sm">Đang bán</span>'
+                    : '<span class="badge bg-secondary position-absolute top-0 end-0 m-2 shadow-sm">Ngưng bán</span>';
+
+                // Format giá tiền
+                const priceFormatted = parseFloat(item.don_gia).toLocaleString('vi-VN');
+
+                // HTML của từng Card món ăn
                 categoryHtml += `
-                    <div class="col-md-4 col-lg-3">
-                        <div class="card h-100 shadow-sm">
-                            ${imgHtml}
-                            <div class="card-body d-flex flex-column">
-                                <h6 class="card-title fw-bold">${item.ten_mon}</h6>
-                                <p class="card-text text-primary fw-bold mb-2">${parseFloat(item.don_gia).toLocaleString('vi-VN')} VNĐ</p>
-                                <div class="mt-auto pt-2">
-                                    <button class="btn btn-sm btn-outline-primary w-100 edit-item-btn" data-id="${item.id}">
-                                        <i class="bi bi-pencil-square me-1"></i> Chỉnh sửa
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-0 item-card">
+            <div class="position-relative">
+                ${imgHtml}
+                <!-- Badge trạng thái hiển thị trên ảnh -->
+                <span class="badge position-absolute top-0 end-0 m-2 shadow-sm ${item.is_available ? 'bg-success' : 'bg-secondary'}">
+                    ${item.is_available ? 'Đang bán' : 'Ngưng bán'}
+                </span>
+            </div>
+            
+            <div class="card-body d-flex flex-column p-3">
+                <h6 class="card-title fw-bold text-dark text-truncate" title="${item.ten_mon}">
+                    ${item.ten_mon}
+                </h6>
+                <p class="card-text text-danger fw-bold mb-2">
+                    ${parseFloat(item.don_gia).toLocaleString('vi-VN')} đ
+                </p>
+                
+                <div class="mt-auto d-grid gap-2">
+                    <!-- Nút Chỉnh Sửa -->
+                    <button class="btn btn-sm btn-outline-primary edit-item-btn" data-id="${item.id}">
+                        <i class="bi bi-pencil-square"></i> Sửa
+                    </button>
+                    
+                    <!-- Nút Xóa (Chỉ xóa nếu chưa bán bao giờ) -->
+                    <button class="btn btn-sm btn-outline-danger delete-item-btn" data-id="${item.id}">
+                        <i class="bi bi-trash"></i> Xóa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+`;
             });
-            categoryHtml += '</div>';
+
+            categoryHtml += `</div></div>`; // Đóng row và category-section
             menuContainer.innerHTML += categoryHtml;
         }
     }
@@ -361,86 +439,141 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- XỬ LÝ SUBMIT (LOGIC 2 BƯỚC: JSON -> ẢNH) ---
     itemForm.addEventListener('submit', async e => {
-        e.preventDefault();
-        const submitBtn = itemForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Đang lưu...";
+    e.preventDefault();
+    
+    const submitBtn = itemForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Đang lưu...";
 
-        const url = currentEditingItemId ? `/api/dashboard/menu/items/${currentEditingItemId}/` : '/api/dashboard/menu/items/';
-        const method = currentEditingItemId ? 'PUT' : 'POST';
+    // A. Chuẩn bị dữ liệu JSON cho thông tin cơ bản
+    const dinhLuongPayload = [];
+    document.querySelectorAll('.dinh-luong-row').forEach(row => {
+        const nguyenLieuId = row.querySelector('.nguyen-lieu-select').value;
+        const soLuong = row.querySelector('.so-luong-input').value;
+        if (nguyenLieuId && soLuong) {
+            dinhLuongPayload.push({
+                nguyen_lieu: parseInt(nguyenLieuId),
+                so_luong_can: parseFloat(soLuong)
+            });
+        }
+    });
 
-        // 1. Lấy dữ liệu định lượng
-        const dinhLuongPayload = [];
-        document.querySelectorAll('.dinh-luong-row').forEach(row => {
-            const nguyenLieuId = row.querySelector('.nguyen-lieu-select').value;
-            const soLuong = row.querySelector('.so-luong-input').value;
-            if (nguyenLieuId && soLuong) {
-                dinhLuongPayload.push({
-                    nguyen_lieu: parseInt(nguyenLieuId),
-                    so_luong_can: parseFloat(soLuong)
-                });
-            }
+    const basicData = {
+        ten_mon: document.getElementById('itemName').value,
+        don_gia: document.getElementById('itemPrice').value,
+        danh_muc: document.getElementById('itemCategory').value,
+        is_available: document.getElementById('itemIsAvailable').checked,
+        dinh_luong: dinhLuongPayload
+    };
+
+    try {
+        // BƯỚC 1: Gửi thông tin cơ bản (JSON)
+        let url = '/api/dashboard/menu/items/';
+        let method = 'POST';
+        
+        if (currentEditingItemId) {
+            url = `/api/dashboard/menu/items/${currentEditingItemId}/`;
+            method = 'PUT'; // Dùng PUT để cập nhật toàn bộ thông tin trừ ảnh
+        }
+
+        // Gọi API lưu thông tin
+        const savedItem = await apiClient(url, {
+            method: method,
+            body: JSON.stringify(basicData)
         });
 
-        // 2. Payload JSON cơ bản
-        const payload = {
-            ten_mon: document.getElementById('itemName').value,
-            don_gia: document.getElementById('itemPrice').value,
-            danh_muc: document.getElementById('itemCategory').value,
-            is_available: document.getElementById('itemIsAvailable').checked,
-            dinh_luong: dinhLuongPayload
-        };
-
-        try {
-            // BƯỚC 1: Lưu thông tin cơ bản + định lượng (JSON)
-            const savedItem = await apiClient(url, { method: method, body: JSON.stringify(payload) });
-            const itemIdToUpload = savedItem.id;
-
-            // BƯỚC 2: Upload ảnh (nếu người dùng chọn ảnh mới)
-            if (itemImageInput.files.length > 0) {
-                submitBtn.textContent = "Đang tải ảnh lên...";
-                const formData = new FormData();
-                formData.append('hinh_anh', itemImageInput.files[0]);
-
-                // Dùng fetch thuần (không qua apiClient) để gửi FormData
-                await fetch(`/api/dashboard/menu/items/${itemIdToUpload}/`, {
-                    method: 'PATCH',
-                    headers: {
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: formData
-                });
-            }
-
-            itemModal.hide();
-            await loadInitialData(); // Tải lại danh sách để cập nhật ảnh mới
+        // BƯỚC 2: Upload ảnh (Nếu người dùng có chọn file)
+        const fileInput = document.getElementById('itemImage');
+        if (fileInput.files.length > 0) {
+            submitBtn.textContent = "Đang tải ảnh...";
             
-        } catch (error) {
-            alert(`Lỗi: ${error.message}`);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalText;
+            const formData = new FormData();
+            formData.append('hinh_anh', fileInput.files[0]);
+
+            // Lưu ý: Dùng fetch thuần để trình duyệt tự set Content-Type multipart
+            const uploadRes = await fetch(`/api/dashboard/menu/items/${savedItem.id}/`, {
+                method: 'PATCH', // PATCH chỉ để update 1 trường ảnh
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: formData
+            });
+
+            if (!uploadRes.ok) throw new Error("Lỗi khi upload ảnh");
         }
-    });
-    
-    deleteItemBtn.addEventListener('click', async () => {
-        if (!USER_ROLE_CONTEXT.is_admin) {
-            alert('Chỉ Admin mới có quyền xóa món.');
-            return;
+
+        // Thành công
+        itemModal.hide();
+        await loadInitialData();
+        alert("Lưu món thành công!");
+
+    } catch (error) {
+        console.error(error);
+        alert(`Có lỗi xảy ra: ${error.message}`);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+});
+
+// 2. XỬ LÝ NÚT XÓA VÀ SỬA (DELEGATION)
+menuContainer.addEventListener('click', async e => {
+    // A. Nút Sửa
+    const editBtn = e.target.closest('.edit-item-btn');
+    if (editBtn) {
+        const itemId = editBtn.dataset.id;
+        const item = allMenuItems.find(i => i.id == itemId);
+        if (item) {
+            currentEditingItemId = itemId;
+            // ... (Code điền dữ liệu vào form giữ nguyên như cũ) ...
+            // Nhớ reset input file ảnh
+            document.getElementById('itemImage').value = '';
+            document.getElementById('image-preview-container').style.display = item.hinh_anh ? 'block' : 'none';
+            document.getElementById('image-preview').src = item.hinh_anh || '';
+            
+            // Điền các trường khác
+            document.getElementById('itemModalLabel').textContent = "Sửa Món";
+            document.getElementById('itemName').value = item.ten_mon;
+            document.getElementById('itemPrice').value = item.don_gia;
+            document.getElementById('itemCategory').value = item.danh_muc;
+            document.getElementById('itemIsAvailable').checked = item.is_available;
+            
+            // Ẩn nút xóa trong modal (vì đã có nút xóa ở ngoài)
+            document.getElementById('deleteItemBtn').style.display = 'none'; 
+            
+            itemModal.show();
         }
-        if (!currentEditingItemId) return;
-        if (confirm('Bạn có chắc muốn xóa món này không?')) {
+    }
+
+    // B. Nút Xóa
+    const delBtn = e.target.closest('.delete-item-btn');
+    if (delBtn) {
+        const itemId = delBtn.dataset.id;
+        if (confirm("Bạn muốn xóa vĩnh viễn món này?")) {
             try {
-                await apiClient(`/api/dashboard/menu/items/${currentEditingItemId}/`, { method: 'DELETE' });
-                itemModal.hide();
-                await loadInitialData();
+                const res = await fetch(`/api/dashboard/menu/items/${itemId}/`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                });
+
+                if (res.status === 204) {
+                    alert("Đã xóa thành công!");
+                    await loadInitialData();
+                } else {
+                    const data = await res.json();
+                    // Nếu backend trả về lỗi (do ProtectedError)
+                    alert("KHÔNG THỂ XÓA: " + data.error);
+                }
             } catch (error) {
-                alert(`Lỗi khi xóa: ${error.message}`);
+                alert("Lỗi kết nối: " + error.message);
             }
         }
-    });
-
+    }
+});
     // Xử lý danh mục
     categoryModalEl.addEventListener('shown.bs.modal', () => {
         renderCategories();

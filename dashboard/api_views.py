@@ -13,6 +13,8 @@ from quanly.models import CaLamViec, ChiTietDonHang, HoaDon, LoaiMay, May # Thê
 # <<< THÊM COALESCE VÀO ĐÂY >>>
 from django.db.models.functions import Coalesce 
 from decimal import Decimal
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser # <--- Thêm Parser
+from django.db.models import ProtectedError # <--- THÊM DÒNG NÀY
 
 # Import các serializer đã có (ĐÃ CẬP NHẬT)
 from quanly.serializers import (
@@ -63,7 +65,7 @@ class MenuItemDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MenuItem
-        fields = ['id', 'ten_mon', 'don_gia', 'danh_muc', 'danh_muc_ten', 'is_available', 'dinh_luong']
+        fields = ['id', 'ten_mon', 'don_gia', 'danh_muc', 'danh_muc_ten', 'is_available', 'dinh_luong','hinh_anh']
 
     @transaction.atomic
     def create(self, validated_data):
@@ -223,8 +225,12 @@ class MenuItemListCreateAPIView(generics.ListCreateAPIView):
 class MenuItemDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAdminRole]
     serializer_class = MenuItemDetailSerializer
-    queryset = MenuItem.objects.select_related('danh_muc').prefetch_related('dinh_luong__nguyen_lieu').all()
+    queryset = MenuItem.objects.all()
+    
+    # 1. CHO PHÉP NHẬN FILE ẢNH
+    parser_classes = [MultiPartParser, FormParser, JSONParser] 
 
+    
 # -----------------------------------------------------------------------------
 # API VIEWS CHO QUẢN LÝ KHO (TỒN KHO & NHẬP HÀNG)
 # -----------------------------------------------------------------------------

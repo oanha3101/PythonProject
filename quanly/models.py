@@ -270,10 +270,12 @@ class DonHangDichVu(models.Model):
 
 class ChiTietDonHang(models.Model):
     don_hang = models.ForeignKey(DonHangDichVu, on_delete=models.CASCADE, related_name='chi_tiet')
-    mon = models.ForeignKey(MenuItem, on_delete=models.PROTECT)
+    
+    # 👇 SỬA DÒNG NÀY: Đổi PROTECT thành SET_NULL và thêm null=True
+    mon = models.ForeignKey(MenuItem, on_delete=models.SET_NULL, null=True, blank=True)
+    
     so_luong = models.PositiveIntegerField(default=1)
     thanh_tien = models.DecimalField(max_digits=12, decimal_places=2)
-
 class HoaDon(models.Model):
     phien_su_dung = models.OneToOneField(PhienSuDung, on_delete=models.PROTECT, related_name='hoa_don', null=True, blank=True)
     ca_lam_viec = models.ForeignKey(CaLamViec, on_delete=models.PROTECT, related_name='cac_hoa_don')
