@@ -477,9 +477,19 @@
         const debtListContainer = document.getElementById('debt-orders-list');
         const totalDebtEl = document.getElementById('total-debt-amount');
 
-        // Modals
-        const startShiftModal = new bootstrap.Modal(document.getElementById('startShiftModal'));
-        const endShiftModal = new bootstrap.Modal(document.getElementById('endShiftModal'));
+        let startShiftModal = null;
+let endShiftModal = null;
+
+const startModalEl = document.getElementById('startShiftModal');
+const endModalEl = document.getElementById('endShiftModal');
+
+if (startModalEl) {
+    startShiftModal = new bootstrap.Modal(startModalEl);
+}
+if (endModalEl) {
+    endShiftModal = new bootstrap.Modal(endModalEl);
+}
+  
 
         // Offsets
         function applyOffsets(){

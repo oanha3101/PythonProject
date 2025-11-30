@@ -496,6 +496,9 @@ class ReportSummaryAPIView(APIView):
         tong_gia_von = 0
         # Dùng select_related và prefetch_related để tối ưu truy vấn
         for chi_tiet in chi_tiet_ban_hang.select_related('mon').prefetch_related('mon__dinh_luong__nguyen_lieu'):
+             # Nếu món bị xoá hoặc không tồn tại → bỏ qua
+            if not chi_tiet.mon:
+                continue
             gia_von_mon = 0
             for dinh_luong in chi_tiet.mon.dinh_luong.all():
                 # Chuyển đổi an toàn sang float
@@ -562,6 +565,9 @@ class ProductPerformanceAPIView(APIView):
         # Tạo một dictionary để tra cứu giá vốn nhanh
         gia_von_lookup = {}
         for mon in menu_items_with_dinh_luong:
+            if mon is None:
+                continue
+
             gia_von_mon = 0
             for dl in mon.dinh_luong.all():
                 gia_von_mon += float(dl.so_luong_can) * float(dl.nguyen_lieu.gia_von)

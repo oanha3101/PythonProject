@@ -1,5 +1,4 @@
 {% extends 'dashboard/dashboard_base.html' %}
-
 {% block title %}Bảng Điều Khiển{% endblock %}
 
 {% block content %}
@@ -7,62 +6,112 @@
     <!-- Loading state -->
     <div id="loading-view" class="text-center p-5">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
-        <p class="mt-3">Đang tải dữ liệu tổng quan...</p>
+        <p class="mt-3 text-muted">Đang kết nối tới máy chủ...</p>
     </div>
 
-    <!-- Main content (hidden by default) -->
+    <!-- Main content -->
     <div id="main-view" class="d-none">
-        <h3 class="mb-4">Tổng quan hôm nay</h3>
-        <div class="row">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">TỔNG QUAN HÔM NAY</h3>
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2 rounded-pill">
+                <i class="bi bi-broadcast me-2"></i>Live Update
+            </span>
+        </div>
+
+        <!-- 4 Thẻ Summary -->
+        <div class="row g-4 mb-4">
             <div class="col-md-3">
-                <div class="card text-white bg-primary mb-3">
+                <div class="card border-primary border-opacity-25 h-100 bg-gradient-dark">
                     <div class="card-body">
-                        <h6 class="card-title"><i class="bi bi-cash-coin me-2"></i>DOANH THU</h6>
-                        <h3 class="card-text fw-bold" id="summary-revenue">0 VNĐ</h3>
+                        <h6 class="card-subtitle mb-2 text-primary opacity-75"><i class="bi bi-coin me-2"></i>DOANH THU</h6>
+                        <h3 class="card-title fw-bold mb-0 text-white" id="summary-revenue">0 VNĐ</h3>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card text-white bg-success mb-3">
+                <div class="card border-success border-opacity-25 h-100">
                     <div class="card-body">
-                        <h6 class="card-title"><i class="bi bi-display-fill me-2"></i>MÁY ĐANG CHẠY</h6>
-                        <h3 class="card-text fw-bold" id="summary-active-machines">0 / 0</h3>
+                        <h6 class="card-subtitle mb-2 text-success opacity-75"><i class="bi bi-pc-display me-2"></i>MÁY HOẠT ĐỘNG</h6>
+                        <h3 class="card-title fw-bold mb-0 text-white" id="summary-active-machines">0 / 0</h3>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card text-white bg-warning mb-3">
+                <div class="card border-warning border-opacity-25 h-100">
                     <div class="card-body">
-                        <h6 class="card-title"><i class="bi bi-box-seam-fill me-2"></i>CẢNH BÁO KHO</h6>
-                        <h3 class="card-text fw-bold" id="summary-inventory-warnings">0</h3>
+                        <h6 class="card-subtitle mb-2 text-warning opacity-75"><i class="bi bi-exclamation-triangle me-2"></i>CẢNH BÁO KHO</h6>
+                        <h3 class="card-title fw-bold mb-0 text-white" id="summary-inventory-warnings">0</h3>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card text-white bg-danger mb-3">
+                <div class="card border-danger border-opacity-25 h-100">
                     <div class="card-body">
-                        <h6 class="card-title"><i class="bi bi-clipboard-check-fill me-2"></i>KIỂM KÊ CHỜ XỬ LÝ</h6>
-                        <h3 class="card-text fw-bold" id="summary-pending-stocktakes">0</h3>
+                        <h6 class="card-subtitle mb-2 text-danger opacity-75"><i class="bi bi-clipboard-check me-2"></i>CHỜ KIỂM KÊ</h6>
+                        <h3 class="card-title fw-bold mb-0 text-white" id="summary-pending-stocktakes">0</h3>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row">
+        <!-- Hàng Biểu Đồ 1: Doanh thu & Danh mục -->
+        <div class="row g-4 mb-4">
+            <!-- Biểu đồ Doanh thu (Lớn) -->
             <div class="col-lg-8">
-                <div class="card shadow-sm mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-transparent border-bottom border-secondary d-flex justify-content-between">
+                        <h5 class="mb-0 text-primary"><i class="bi bi-graph-up me-2"></i>Xu Hướng Doanh Thu (7 Ngày)</h5>
+                    </div>
                     <div class="card-body">
-                        <h5 class="card-title">Doanh thu 7 ngày gần nhất</h5>
-                        <canvas id="revenueChart"></canvas>
+                        <div style="height: 350px;">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
+            
+            <!-- Biểu đồ Danh mục (Tròn/Doughnut) -->
             <div class="col-lg-4">
-                <div class="card shadow-sm mb-3">
-                    <div class="card-header">Cảnh báo tồn kho thấp</div>
-                    <ul class="list-group list-group-flush" id="inventory-warning-list">
-                        <li class="list-group-item">Đang tải...</li>
-                    </ul>
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-transparent border-bottom border-secondary">
+                        <h5 class="mb-0 text-info"><i class="bi bi-pie-chart me-2"></i>Tỷ Lệ Danh Mục</h5>
+                    </div>
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <div style="height: 280px; width: 100%;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng Biểu Đồ 2: Top Sản Phẩm & Cảnh Báo Kho -->
+        <div class="row g-4">
+            <!-- Top Sản Phẩm (Bar Chart Ngang) -->
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-transparent border-bottom border-secondary">
+                        <h5 class="mb-0 text-warning"><i class="bi bi-trophy me-2"></i>Top 5 Món Bán Chạy Hôm Nay</h5>
+                    </div>
+                    <div class="card-body">
+                        <div style="height: 250px;">
+                            <canvas id="topProductsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh Sách Cảnh Báo Kho -->
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-transparent border-bottom border-secondary text-danger">
+                        <h5 class="mb-0"><i class="bi bi-box-seam me-2"></i>Cảnh Báo Tồn Kho Thấp</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush bg-transparent" id="inventory-warning-list">
+                            <li class="list-group-item bg-transparent text-muted text-center py-4">Đang tải dữ liệu...</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -74,101 +123,187 @@
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // --- Biến & Hằng ---
     const loadingView = document.getElementById('loading-view');
     const mainView = document.getElementById('main-view');
-    // const API_BASE_URL = '/api/dashboard'; // KHÔNG DÙNG NỮA
-    let revenueChartInstance = null;
     
-    // --- Hàm tiện ích ---
-    const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
+    // Biến lưu instances của biểu đồ để destroy trước khi vẽ lại (tránh lỗi chồng biểu đồ)
+    let charts = {
+        revenue: null,
+        category: null,
+        topProducts: null
+    };
+
+    // --- CẤU HÌNH WEBSOCKET ---
+    const wsHost = window.location.host; 
+    // Nếu chạy local có thể cần thêm port, ví dụ: window.location.hostname + ":8000";
+    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    const wsUrl = wsProtocol + wsHost + "/ws/dashboard/summary/";
     
-    // --- LẮNG NGHE WEBSOCKET ---
-    
-    // Xây dựng URL WebSocket (sử dụng ws:// hoặc wss://)
-  const wsHost = window.location.host.split(':')[0]; 
-const wsPort = "8000"; // <<< CỐ ĐỊNH CỔNG CỦA DAPHNE >>>
-const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-const wsUrl = wsProtocol + wsHost + ":" + wsPort + "/ws/dashboard/summary/";
+    console.log("Connecting to WS:", wsUrl);
+    const dashboardSocket = new WebSocket(wsUrl);
 
-console.log("Connecting to:", wsUrl); // (Debug)
-const dashboardSocket = new WebSocket(wsUrl);
+    // --- HÀM HELPER FORMAT TIỀN ---
+    const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN');
 
-    // Hàm cập nhật toàn bộ giao diện từ dữ liệu nhận được
-    function updateDashboardUI(data) {
-        // Cập nhật summary cards
-        document.getElementById('summary-revenue').textContent = formatCurrency(data.summary_today.doanh_thu);
-        document.getElementById('summary-active-machines').textContent = `${data.summary_today.so_may_dang_chay} / ${data.summary_today.tong_so_may}`;
-        document.getElementById('summary-inventory-warnings').textContent = data.inventory_warnings.length;
-        document.getElementById('summary-pending-stocktakes').textContent = data.summary_today.kiem_ke_cho_xu_ly;
+    // --- HÀM VẼ BIỂU ĐỒ ---
+    function updateCharts(data) {
+        // 1. BIỂU ĐỒ DOANH THU (Area Line Chart - Gradient)
+        const ctxRev = document.getElementById('revenueChart').getContext('2d');
+        if (charts.revenue) charts.revenue.destroy();
 
-        // Cập nhật danh sách cảnh báo kho
-        const warningList = document.getElementById('inventory-warning-list');
-        warningList.innerHTML = '';
-        if (data.inventory_warnings.length > 0) {
-            data.inventory_warnings.forEach(item => {
-                warningList.innerHTML += `<li class="list-group-item d-flex justify-content-between align-items-center">${item.ten} <span class="badge bg-danger rounded-pill">${item.ton_kho} ${item.don_vi}</span></li>`;
-            });
-        } else {
-            warningList.innerHTML = '<li class="list-group-item">Không có cảnh báo nào.</li>';
-        }
+        // Tạo Gradient màu tím
+        let gradientRev = ctxRev.createLinearGradient(0, 0, 0, 400);
+        gradientRev.addColorStop(0, 'rgba(168, 85, 247, 0.5)'); // Tím đậm
+        gradientRev.addColorStop(1, 'rgba(168, 85, 247, 0.0)'); // Trong suốt
 
-        // Vẽ/Cập nhật biểu đồ
-        const ctx = document.getElementById('revenueChart').getContext('2d');
-        if (revenueChartInstance) revenueChartInstance.destroy(); // Hủy biểu đồ cũ nếu có
-        
-        revenueChartInstance = new Chart(ctx, {
-            type: 'bar',
+        charts.revenue = new Chart(ctxRev, {
+            type: 'line',
             data: {
                 labels: data.revenue_chart.labels,
                 datasets: [{
                     label: 'Doanh thu (VNĐ)',
                     data: data.revenue_chart.data,
-                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1
+                    borderColor: '#a855f7', // Tím Neon
+                    backgroundColor: gradientRev,
+                    borderWidth: 2,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#a855f7',
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.4 // Làm mượt đường cong
                 }]
             },
-            options: { scales: { y: { beginAtZero: true } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { callback: function(value) { return formatCurrency(value); } }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
         });
 
-        // Hiển thị nội dung chính
-        loadingView.classList.add('d-none');
-        mainView.classList.remove('d-none');
+        // 2. BIỂU ĐỒ DANH MỤC (Doughnut Chart)
+        // Nếu backend chưa gửi data category_chart, dùng data giả để demo giao diện
+        const catData = data.category_chart || { 
+            labels: ['Nước Ngọt', 'Đồ Ăn', 'Thẻ Game', 'Combo'], 
+            data: [0, 0, 0, 0] // Nếu 0 hết sẽ hiện trống
+        };
+        
+        const ctxCat = document.getElementById('categoryChart').getContext('2d');
+        if (charts.category) charts.category.destroy();
+
+        charts.category = new Chart(ctxCat, {
+            type: 'doughnut',
+            data: {
+                labels: catData.labels,
+                datasets: [{
+                    data: catData.data,
+                    backgroundColor: [
+                        '#22d3ee', // Cyan
+                        '#a855f7', // Violet
+                        '#f472b6', // Pink
+                        '#34d399', // Green
+                        '#fbbf24'  // Yellow
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { color: '#e5e7eb', boxWidth: 15 } }
+                },
+                cutout: '70%', // Độ mỏng của vòng tròn
+            }
+        });
+
+        // 3. BIỂU ĐỒ TOP SẢN PHẨM (Horizontal Bar)
+        // Nếu backend chưa gửi, dùng data giả demo
+        const prodData = data.top_products_chart || {
+            labels: [], data: []
+        };
+
+        const ctxProd = document.getElementById('topProductsChart').getContext('2d');
+        if (charts.topProducts) charts.topProducts.destroy();
+
+        charts.topProducts = new Chart(ctxProd, {
+            type: 'bar',
+            data: {
+                labels: prodData.labels,
+                datasets: [{
+                    label: 'Số lượng bán',
+                    data: prodData.data,
+                    backgroundColor: 'rgba(34, 211, 238, 0.7)', // Cyan mờ
+                    borderColor: '#22d3ee',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    barThickness: 20
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Chuyển thành biểu đồ ngang
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
     }
 
-    dashboardSocket.onopen = function(e) {
-        console.log("WebSocket connection established.");
-        // Không cần gửi gì, Consumer sẽ tự động gửi Initial Data
-    };
-
+    // --- XỬ LÝ DỮ LIỆU TỪ SOCKET ---
     dashboardSocket.onmessage = function(e) {
-        const data = JSON.parse(e.data);
+        const payload = JSON.parse(e.data);
         
-        if (data.type === 'initial_summary' || data.type === 'summary_update') {
-            updateDashboardUI(data.data);
-            
-            // Xử lý khi có cập nhật, có thể thêm thông báo nhỏ cho Admin
-            if (data.type === 'summary_update') {
-                console.log("Real-time update received!");
-                // (Optional: Thêm logic toast/alert để báo Admin)
+        // Kiểm tra loại message
+        if (payload.type === 'initial_summary' || payload.type === 'summary_update') {
+            const data = payload.data;
+
+            // 1. Update Cards
+            document.getElementById('summary-revenue').textContent = formatCurrency(data.summary_today.doanh_thu) + ' VNĐ';
+            document.getElementById('summary-active-machines').textContent = `${data.summary_today.so_may_dang_chay} / ${data.summary_today.tong_so_may}`;
+            document.getElementById('summary-inventory-warnings').textContent = data.inventory_warnings.length;
+            document.getElementById('summary-pending-stocktakes').textContent = data.summary_today.kiem_ke_cho_xu_ly;
+
+            // 2. Update Inventory List
+            const warningList = document.getElementById('inventory-warning-list');
+            warningList.innerHTML = '';
+            if (data.inventory_warnings.length > 0) {
+                data.inventory_warnings.forEach(item => {
+                    warningList.innerHTML += `
+                        <li class="list-group-item bg-transparent text-light d-flex justify-content-between align-items-center border-bottom border-secondary px-0">
+                            <span><i class="bi bi-caret-right-fill text-danger me-2"></i>${item.ten}</span>
+                            <span class="badge bg-danger rounded-pill">${item.ton_kho} ${item.don_vi}</span>
+                        </li>`;
+                });
+            } else {
+                warningList.innerHTML = '<li class="list-group-item bg-transparent text-muted text-center py-4"><i class="bi bi-check-circle text-success fs-4 d-block mb-2"></i>Kho hàng ổn định</li>';
             }
+
+            // 3. Update Charts
+            updateCharts(data);
+
+            // Show UI
+            loadingView.classList.add('d-none');
+            mainView.classList.remove('d-none');
         }
     };
 
-    dashboardSocket.onclose = function(e) {
-        console.error('WebSocket closed unexpectedly');
-        // Có thể thêm logic tự động kết nối lại ở đây
-        loadingView.innerHTML = `<div class="alert alert-danger">Mất kết nối với Real-time Server. Vui lòng tải lại trang hoặc kiểm tra Server.</div>`;
+    dashboardSocket.onclose = function() {
+        console.error('WebSocket closed.');
+        // Không hiện lỗi ngay để tránh nháy, có thể thêm logic reconnect
     };
-
-    dashboardSocket.onerror = function(e) {
-        console.error('WebSocket error:', e);
-    };
-
-    // --- KHỞI CHẠY ---
-    // Hủy bỏ hàm loadDashboardData() cũ, mọi thứ được xử lý bởi WebSocket
-    // Không cần code gọi API ban đầu, chỉ cần đợi WebSocket gửi dữ liệu.
 });
 </script>
 {% endblock %}
