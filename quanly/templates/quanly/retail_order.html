@@ -311,7 +311,11 @@
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // --- KHAI BÁO BIẾN ---
+    // --- CẤU HÌNH ---
+    // Đảm bảo đường dẫn này khớp với urls.py của bạn
+    const API_BASE_URL = '/pos/api'; 
+    
+    // --- DOM ELEMENTS ---
     const categoryList      = document.getElementById('category-list');
     const menuGrid          = document.getElementById('menu-grid');
     const searchBar         = document.getElementById('search-bar');
@@ -322,69 +326,67 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let menuData = [];
     let cart = {};
-    const API_BASE_URL = '/pos/api';
 
-    // --- CÁC HÀM TIỆN ÍCH ---
-    const formatCurrency = (v) =>
-        Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
+    // --- TIỆN ÍCH ---
+    const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
 
     function getCookie(name) {
-        let cV = null;
+        let cookieValue = null;
         if (document.cookie && document.cookie !== '') {
-            const c = document.cookie.split(';');
-            for (let i = 0; i < c.length; i++) {
-                const cK = c[i].trim();
-                if (cK.substring(0, name.length + 1) === (name + '=')) {
-                    cV = decodeURIComponent(cK.substring(name.length + 1));
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
                     break;
                 }
             }
         }
-        return cV;
+        return cookieValue;
     }
 
-    // --- CÁC HÀM RENDER ---
+    // --- RENDER FUNCTIONS ---
     function renderCategories(categories) {
-        categoryList.innerHTML =
-            `<a href="#" class="list-group-item list-group-item-action active" data-category="all">Tất Cả</a>`;
+        // Luôn có nút "Tất cả"
+        let html = `<a href="#" class="list-group-item list-group-item-action active" data-category="all">
+                        <i class="bi bi-grid-fill me-2"></i>Tất Cả
+                    </a>`;
         categories.forEach(cat => {
-            categoryList.innerHTML += `
-                <a href="#" class="list-group-item list-group-item-action" data-category="${cat}">
-                    ${cat}
-                </a>`;
+            if(cat){ // Chỉ render nếu danh mục không null
+                html += `<a href="#" class="list-group-item list-group-item-action" data-category="${cat}">
+                            <i class="bi bi-tag me-2"></i>${cat}
+                        </a>`;
+            }
         });
+        categoryList.innerHTML = html;
     }
 
     function renderMenu(items) {
         menuGrid.innerHTML = '';
-        if (items.length === 0) {
-            menuGrid.innerHTML =
-                '<p class="text-muted text-center col-12 p-5">Không tìm thấy món ăn nào.</p>';
+        if (!items || items.length === 0) {
+            menuGrid.innerHTML = `<div class="col-12 text-center text-muted p-5">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    Không tìm thấy món ăn nào.
+                                  </div>`;
             return;
         }
 
         items.forEach(item => {
-            // Ảnh món ăn
-            let imgHtml;
-            if (item.hinh_anh) {
-                imgHtml = `<img src="${item.hinh_anh}" class="menu-item-img" alt="${item.ten_mon}">`;
-            } else {
-                imgHtml = `
-                    <div class="menu-item-img d-flex align-items-center justify-content-center text-secondary">
+            const imgHtml = item.hinh_anh 
+                ? `<img src="${item.hinh_anh}" class="menu-item-img" alt="${item.ten_mon}">`
+                : `<div class="menu-item-img d-flex align-items-center justify-content-center bg-dark text-secondary">
                         <i class="bi bi-image fs-1 opacity-25"></i>
-                    </div>`;
-            }
+                   </div>`;
 
             menuGrid.innerHTML += `
-                <div class="card menu-item shadow-sm" data-item-id="${item.id}">
+                <div class="card menu-item shadow-sm h-100" data-item-id="${item.id}">
                     ${imgHtml}
-                    <div class="menu-item-body">
-                        <h6 class="card-title small fw-bold mb-1" title="${item.ten_mon}">
-                            ${item.ten_mon}
-                        </h6>
-                        <p class="card-text small text-primary fw-bold m-0">
-                            ${formatCurrency(item.don_gia)}
-                        </p>
+                    <div class="menu-item-body p-3 d-flex flex-column">
+                        <h6 class="card-title fw-bold mb-1 text-truncate w-100" title="${item.ten_mon}">${item.ten_mon}</h6>
+                        <div class="mt-auto d-flex justify-content-between align-items-center w-100">
+                            <span class="text-primary fw-bold">${formatCurrency(item.don_gia)}</span>
+                            <button class="btn btn-sm btn-outline-primary rounded-circle"><i class="bi bi-plus"></i></button>
+                        </div>
                     </div>
                 </div>`;
         });
@@ -395,31 +397,32 @@ document.addEventListener('DOMContentLoaded', function() {
         let total = 0;
         const items = Object.values(cart);
 
-        emptyCartMessage.style.display = items.length === 0 ? 'block' : 'none';
+        if (items.length === 0) {
+            emptyCartMessage.style.display = 'block';
+            cartTotalEl.textContent = '0 VNĐ';
+            return;
+        }
+        
+        emptyCartMessage.style.display = 'none';
 
         items.forEach(item => {
             const itemTotal = parseFloat(item.data.don_gia) * item.so_luong;
             total += itemTotal;
 
             cartContainer.innerHTML += `
-                <div class="list-group-item px-3 py-2">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="me-2 flex-grow-1">
-                            <div class="fw-bold small">${item.data.ten_mon}</div>
-                            <div class="text-muted small">${formatCurrency(item.data.don_gia)}</div>
+                <div class="list-group-item bg-transparent border-bottom border-secondary">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <div class="fw-bold text-white">${item.data.ten_mon}</div>
+                            <small class="text-muted">${formatCurrency(item.data.don_gia)}</small>
                         </div>
-                        <div class="text-end">
-                            <div class="fw-bold text-primary small mb-1">
-                                ${formatCurrency(itemTotal)}
-                            </div>
-                            <div class="input-group input-group-sm" style="width: 90px;">
-                                <button class="btn btn-outline-secondary cart-item-controls"
-                                        data-item-id="${item.data.id}" data-action="decrease">-</button>
-                                <input type="text" class="form-control text-center px-0"
-                                       value="${item.so_luong}" readonly>
-                                <button class="btn btn-outline-secondary cart-item-controls"
-                                        data-item-id="${item.data.id}" data-action="increase">+</button>
-                            </div>
+                        <div class="fw-bold text-primary">${formatCurrency(itemTotal)}</div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <div class="input-group input-group-sm w-auto">
+                            <button class="btn btn-outline-secondary cart-item-controls" data-item-id="${item.data.id}" data-action="decrease">-</button>
+                            <input type="text" class="form-control text-center bg-dark text-white border-secondary" value="${item.so_luong}" readonly style="width: 40px;">
+                            <button class="btn btn-outline-secondary cart-item-controls" data-item-id="${item.data.id}" data-action="increase">+</button>
                         </div>
                     </div>
                 </div>`;
@@ -428,27 +431,13 @@ document.addEventListener('DOMContentLoaded', function() {
         cartTotalEl.textContent = formatCurrency(total);
     }
 
-    // --- CÁC HÀM LOGIC GIỎ HÀNG ---
-    function updateCart(itemId, action) {
-        itemId = parseInt(itemId);
-        if (action === 'increase') {
-            if (cart[itemId]) cart[itemId].so_luong++;
-        } else if (action === 'decrease') {
-            if (cart[itemId] && cart[itemId].so_luong > 1) {
-                cart[itemId].so_luong--;
-            } else if (cart[itemId] && cart[itemId].so_luong === 1) {
-                delete cart[itemId];
-            }
-        }
-        renderCart();
-    }
-
+    // --- LOGIC ---
     function addToCart(itemId) {
         itemId = parseInt(itemId);
         if (cart[itemId]) {
             cart[itemId].so_luong++;
         } else {
-            const itemData = menuData.find(item => item.id === itemId);
+            const itemData = menuData.find(i => i.id === itemId);
             if (itemData) {
                 cart[itemId] = { data: itemData, so_luong: 1 };
             }
@@ -456,127 +445,125 @@ document.addEventListener('DOMContentLoaded', function() {
         renderCart();
     }
 
-    // --- CHECKOUT ---
-    async function checkout() {
-        const items = Object.values(cart).map(item => ({
-            id: item.data.id,
-            so_luong: item.so_luong
-        }));
+    function updateCart(itemId, action) {
+        itemId = parseInt(itemId);
+        if (!cart[itemId]) return;
 
-        if (items.length === 0) {
-            alert('Giỏ hàng đang trống!');
-            return;
+        if (action === 'increase') {
+            cart[itemId].so_luong++;
+        } else if (action === 'decrease') {
+            if (cart[itemId].so_luong > 1) {
+                cart[itemId].so_luong--;
+            } else {
+                delete cart[itemId];
+            }
         }
+        renderCart();
+    }
+
+    async function checkout() {
+        const items = Object.values(cart).map(i => ({ id: i.data.id, so_luong: i.so_luong }));
+        if (items.length === 0) return alert('Giỏ hàng trống!');
 
         checkoutBtn.disabled = true;
-        checkoutBtn.querySelector('.spinner-border').classList.remove('d-none');
+        const originalText = checkoutBtn.innerHTML;
+        checkoutBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Đang xử lý...';
 
         try {
-            const response = await fetch(`${API_BASE_URL}/order/tao-moi/`, {
+            const res = await fetch(`${API_BASE_URL}/order/tao-moi/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRFToken': getCookie('csrftoken')
                 },
-                body: JSON.stringify({
-                    items,
-                    loai_don_hang: 'BAN_LE',
-                    phien_id: null
-                })
+                body: JSON.stringify({ items, loai_don_hang: 'BAN_LE' })
             });
 
-            const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data.error || 'Lỗi không xác định.');
-            }
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Lỗi thanh toán');
 
             alert('Thanh toán thành công!');
             cart = {};
             renderCart();
-            // Thông báo cho trang POS chính cập nhật doanh thu nếu đang mở
-            if (window.opener) {
-                window.opener.postMessage('order_successful', '*');
-            }
-        } catch (error) {
-            alert(`Lỗi: ${error.message}`);
+            if (window.opener) window.opener.postMessage('order_successful', '*');
+
+        } catch (err) {
+            alert(err.message);
+            console.error('Checkout Error:', err);
         } finally {
             checkoutBtn.disabled = false;
-            checkoutBtn.querySelector('.spinner-border').classList.add('d-none');
+            checkoutBtn.innerHTML = originalText;
         }
     }
 
-    // --- INIT ---
+    // --- KHỞI TẠO ---
     async function initialize() {
         try {
-            const response = await fetch(`${API_BASE_URL}/menu/`);
-            if (!response.ok) {
-                throw new Error('Không thể tải menu.');
+            // Log đường dẫn để debug
+            console.log('Fetching menu from:', `${API_BASE_URL}/menu/`);
+            
+            const res = await fetch(`${API_BASE_URL}/menu/`);
+            
+            if (!res.ok) {
+                // Nếu server trả về 500, throw lỗi để catch bắt được
+                throw new Error(`Server Error: ${res.status} ${res.statusText}`);
             }
-            menuData = await response.json();
 
-            const categories = [...new Set(menuData.map(item => item.danh_muc))];
-            categories.sort();
+            menuData = await res.json();
+            
+            if(!Array.isArray(menuData)){
+                throw new Error('Dữ liệu trả về không phải là danh sách món ăn.');
+            }
+
+            const categories = [...new Set(menuData.map(i => i.danh_muc))].filter(Boolean).sort();
             renderCategories(categories);
             renderMenu(menuData);
-        } catch (error) {
-            menuGrid.innerHTML =
-                `<div class="alert alert-danger col-12">${error.message}</div>`;
-            categoryList.innerHTML = '';
+
+        } catch (err) {
+            console.error(err);
+            menuGrid.innerHTML = `
+                <div class="alert alert-danger col-12 text-center">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Lỗi tải menu</h5>
+                    <p>${err.message}</p>
+                    <small>Vui lòng kiểm tra Terminal (Server Log) để biết chi tiết lỗi 500.</small>
+                </div>`;
         }
     }
 
-    // --- GẮN EVENT ---
-    categoryList.addEventListener('click', (e) => {
-        e.preventDefault();
+    // --- EVENT LISTENERS ---
+    categoryList.addEventListener('click', e => {
         const link = e.target.closest('a');
         if (!link) return;
-
+        e.preventDefault();
+        
         categoryList.querySelectorAll('a').forEach(a => a.classList.remove('active'));
         link.classList.add('active');
-
-        const category = link.dataset.category;
+        
+        const cat = link.dataset.category;
         searchBar.value = '';
-
-        if (category === 'all') {
-            renderMenu(menuData);
-        } else {
-            const filteredItems = menuData.filter(item => item.danh_muc === category);
-            renderMenu(filteredItems);
-        }
+        renderMenu(cat === 'all' ? menuData : menuData.filter(i => i.danh_muc === cat));
     });
 
-    searchBar.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const activeCategoryLink = categoryList.querySelector('a.active');
-        const activeCategory = activeCategoryLink ? activeCategoryLink.dataset.category : 'all';
-
-        let itemsToSearch = menuData;
-        if (activeCategory !== 'all') {
-            itemsToSearch = menuData.filter(item => item.danh_muc === activeCategory);
-        }
-
-        const filteredItems = itemsToSearch.filter(item =>
-            item.ten_mon.toLowerCase().includes(searchTerm)
-        );
-        renderMenu(filteredItems);
+    searchBar.addEventListener('input', e => {
+        const term = e.target.value.toLowerCase();
+        const activeCat = categoryList.querySelector('a.active').dataset.category;
+        let list = activeCat === 'all' ? menuData : menuData.filter(i => i.danh_muc === activeCat);
+        renderMenu(list.filter(i => i.ten_mon.toLowerCase().includes(term)));
     });
 
-    menuGrid.addEventListener('click', (e) => {
-        const card = e.target.closest('.menu-item');
-        if (card) {
-            addToCart(parseInt(card.dataset.itemId));
-        }
+    menuGrid.addEventListener('click', e => {
+        const item = e.target.closest('.menu-item');
+        if (item) addToCart(item.dataset.itemId);
     });
 
-    cartContainer.addEventListener('click', (e) => {
-        const button = e.target.closest('.cart-item-controls');
-        if (button) {
-            updateCart(button.dataset.itemId, button.dataset.action);
-        }
+    cartContainer.addEventListener('click', e => {
+        const btn = e.target.closest('.cart-item-controls');
+        if (btn) updateCart(btn.dataset.itemId, btn.dataset.action);
     });
 
     checkoutBtn.addEventListener('click', checkout);
 
+    // Chạy khởi tạo
     initialize();
 });
 </script>

@@ -107,6 +107,208 @@
         .pos-chat-list { width: 100%; }
         .pos-chat-content { position: absolute; inset: 0; z-index: 10; background: #0b1022; }
     }
+    /* Tinh chỉnh icon trong Nav */
+.neon-nav .nav-link i {
+    font-size: 1.1rem;      /* Tăng kích thước icon lên một chút */
+    vertical-align: -2px;   /* Căn giữa icon so với dòng chữ */
+    transition: transform 0.2s ease;
+}
+
+/* Hiệu ứng khi hover vào menu */
+.neon-nav .nav-link:hover i {
+    transform: scale(1.2);  /* Phóng to icon nhẹ khi di chuột vào */
+    color: #22d3ee;         /* Đổi màu icon sang màu Cyan neon */
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+
+/* Icon của tab đang Active */
+.neon-nav .nav-link.active i {
+    color: #a855f7;         /* Màu tím cho tab đang chọn */
+}
+/* Style cho khung chứa Logo */
+.brand-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;       /* Kích thước vòng tròn */
+    height: 50px;
+    background: linear-gradient(135deg, #2e1065, #000); /* Nền tối tím thẫm */
+    border: 2px solid #d900ff; /* Viền tím Neon */
+    border-radius: 12px; /* Bo góc vuông nhẹ kiểu Gaming (hoặc để 50% nếu thích tròn) */
+    margin-right: 15px;
+    
+    /* Hiệu ứng phát sáng */
+    box-shadow: 0 0 15px #d900ff, inset 0 0 10px rgba(217, 0, 255, 0.3);
+    
+    /* Màu icon bên trong */
+    color: #fff;
+    font-size: 24px; /* Kích thước icon */
+    
+    /* Animation nhịp thở */
+    animation: logoPulse 3s infinite alternate;
+}
+
+/* Style cho SVG nếu dùng cách 2 */
+.brand-badge svg {
+    width: 28px;
+    height: 28px;
+    stroke: #fff; /* Màu nét vẽ */
+    filter: drop-shadow(0 0 5px #d900ff); /* SVG tự phát sáng */
+}
+
+/* Hiệu ứng động */
+@keyframes logoPulse {
+    0% {
+        box-shadow: 0 0 10px #d900ff;
+        transform: scale(1);
+    }
+    100% {
+        box-shadow: 0 0 25px #d900ff, 0 0 50px #7c00ff;
+        transform: scale(1.05);
+    }
+}
+/* ============================================================
+   POS BRANDING: NEON CYBERPUNK STYLE
+   Paste vào cuối file client_screen.css
+   ============================================================ */
+
+:root {
+    --brand-cyan: #00f2ff;
+    --brand-pink: #ff00ff;
+    --brand-purple: #bc13fe;
+}
+
+/* 1. Container chính trong Header */
+.pos-brand-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Khoảng cách giữa Logo và Chữ */
+    padding-right: 20px;
+    border-right: 1px solid rgba(0, 242, 255, 0.1); /* Vạch ngăn cách nhẹ */
+}
+
+/* 2. Hộp chứa Logo (Vuông bo góc) */
+.pos-logo-box {
+    position: relative;
+    width: 50px;  /* Kích thước Logo trên Header */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3. Hiệu ứng 4 góc (Crosshair) */
+.cross-mark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--brand-cyan);
+    opacity: 0.8;
+    transition: all 0.3s;
+}
+.pos-logo-box:hover .cross-mark { opacity: 1; transform: scale(1.2); }
+
+.cross-mark.tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+.cross-mark.tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+.cross-mark.bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+.cross-mark.br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* 4. Vòng tròn Logo & Chữ Q */
+.logo-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    /* Viền Gradient */
+    background-image: linear-gradient(#0f1729, #0f1729), 
+                      linear-gradient(135deg, var(--brand-cyan), var(--brand-pink));
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    border: 2px solid transparent;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3); /* Glow nhẹ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-q-shape {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--brand-cyan);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset 0 0 5px var(--brand-cyan);
+}
+/* Đuôi chữ Q */
+.logo-q-shape::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 8px;
+    height: 2px;
+    background: var(--brand-pink);
+    transform: rotate(45deg);
+    box-shadow: 0 0 5px var(--brand-pink);
+}
+
+/* 5. Typography (Phần chữ) */
+.pos-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Tên quán: Gradient Neon */
+.text-neon-gradient {
+    font-family: 'Montserrat', 'Audiowide', sans-serif;
+    font-size: 1.5rem; /* Cỡ chữ vừa phải cho Header */
+    font-weight: 900;
+    margin: 0;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    
+    background: linear-gradient(90deg, var(--brand-cyan), #ffffff, var(--brand-pink));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    
+    /* Animation chữ chạy màu */
+    animation: shineText 3s linear infinite;
+    text-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+}
+
+/* Slogan nhỏ bên dưới */
+.sub-text-glow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.g-text {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--brand-pink);
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+}
+
+.g-line {
+    height: 1px;
+    width: 15px;
+    background: linear-gradient(90deg, transparent, var(--brand-cyan));
+}
+.sub-text-glow .g-line:last-child {
+    background: linear-gradient(90deg, var(--brand-cyan), transparent);
+}
+
+/* --- Keyframes --- */
+@keyframes shineText {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
   </style>
 
   {% block extra_css %}{% endblock %}
@@ -126,13 +328,28 @@
   <!-- ===== HEADER ===== -->
   <div class="top-bar" id="topBar">
     <div class="brand-row">
-      <div class="brand-left">
-        <div class="brand-badge">⚔️</div>
-        <div>
-          <h1 class="brand-title">QUÁN NET PRO</h1>
-          <div class="brand-sub">Gaming Arena Management System</div>
+      <div class="brand-left pos-brand-container">
+    
+    <div class="pos-logo-box">
+        <div class="cross-mark tl"></div>
+        <div class="cross-mark tr"></div>
+        <div class="cross-mark bl"></div>
+        <div class="cross-mark br"></div>
+        
+        <div class="logo-circle">
+            <div class="logo-q-shape"></div>
         </div>
-      </div>
+    </div>
+
+    <div class="pos-brand-text">
+        <h1 class="text-neon-gradient">QUÁN NET PRO</h1>
+        <div class="sub-text-glow">
+            <span class="g-line"></span>
+            <span class="g-text">ELITE GAMING ARENA</span>
+            <span class="g-line"></span>
+        </div>
+    </div>
+</div>
 
       <!-- THÔNG TIN CA LÀM VIỆC -->
       <div id="ca-lam-viec-info" class="mx-3 d-none d-xl-block">
@@ -164,16 +381,47 @@
   </div>
 
   <!-- ===== NAVBAR ===== -->
-  <nav class="neon-nav" id="neonNav">
-    <ul class="nav py-0 my-0">
-      <li class="nav-item"><a href="{% url 'pos-view' %}" class="nav-link {% if request.resolver_match.url_name == 'pos-view' %}active{% endif %}">🏠 Tổng Quan Máy</a></li>
-      <li class="nav-item"><a href="{% url 'retail-order-view' %}" class="nav-link {% if request.resolver_match.url_name == 'retail-order-view' %}active{% endif %}">🛒 POS Bán Lẻ</a></li>
-      <li class="nav-item"><a href="{% url 'customer-management-view' %}" class="nav-link {% if request.resolver_match.url_name == 'customer-management-view' %}active{% endif %}">👥 Khách Hàng</a></li>
-      <li class="nav-item"><a href="{% url 'reports-view' %}" class="nav-link {% if request.resolver_match.url_name == 'reports-view' %}active{% endif %}">🗓️ Ca Làm Việc</a></li>
-      <li class="nav-item"><a href="{% url 'inventory-view' %}" class="nav-link {% if request.resolver_match.url_name == 'inventory-view' %}active{% endif %}">📦 Kiểm Kê</a></li>
-      <li class="nav-item"><a href="{% url 'machine-map-view' %}" class="nav-link {% if request.resolver_match.url_name == 'machine-map-view' %}active{% endif %}">💻 Sơ Đồ Máy</a></li>
-    </ul>
-  </nav>
+<nav class="neon-nav" id="neonNav">
+  <ul class="nav py-0 my-0">
+    
+    <li class="nav-item">
+      <a href="{% url 'pos-view' %}" class="nav-link {% if request.resolver_match.url_name == 'pos-view' %}active{% endif %}">
+        <i class="bi bi-speedometer2 me-1"></i> Tổng Quan
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="{% url 'machine-map-view' %}" class="nav-link {% if request.resolver_match.url_name == 'machine-map-view' %}active{% endif %}">
+        <i class="bi bi-pc-display-horizontal me-1"></i> Sơ Đồ Máy
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="{% url 'retail-order-view' %}" class="nav-link {% if request.resolver_match.url_name == 'retail-order-view' %}active{% endif %}">
+        <i class="bi bi-shop me-1"></i> POS Bán Lẻ
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="{% url 'customer-management-view' %}" class="nav-link {% if request.resolver_match.url_name == 'customer-management-view' %}active{% endif %}">
+        <i class="bi bi-people-fill me-1"></i> Khách Hàng
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="{% url 'reports-view' %}" class="nav-link {% if request.resolver_match.url_name == 'reports-view' %}active{% endif %}">
+        <i class="bi bi-calendar-week-fill me-1"></i> Ca Làm Việc
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="{% url 'inventory-view' %}" class="nav-link {% if request.resolver_match.url_name == 'inventory-view' %}active{% endif %}">
+        <i class="bi bi-box-seam-fill me-1"></i> Kiểm Kê
+      </a>
+    </li>
+
+  </ul>
+</nav>
 
   <!-- ===== MAIN CONTENT ===== -->
   <main class="main-content">

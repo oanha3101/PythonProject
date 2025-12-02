@@ -9,63 +9,85 @@
 {% endblock %}
 
 {% block content %}
-<div class="container-fluid">
-    <video autoplay muted loop id="bg-video">
-      <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
-    </video>
-    
-    <!-- Header Section with Tab Design -->
-    <div class="inventory-header-wrapper">
-        <div class="inventory-header-content">
-            <div class="inventory-header-icon">
+
+<video autoplay muted loop id="bg-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
+<div class="inventory-container">
+  <div class="inventory-wrapper">
+    <main class="inventory-main">
+
+      <div class="page-header">
+        <div class="title-section">
+            <div class="title-icon">
                 <i class="bi bi-clipboard-check"></i>
             </div>
-            <div class="inventory-header-text">
-                <h3>Kiểm Kê Hàng Hóa Cuối Ca</h3>
-                <p>Quản lý tồn kho và kiểm tra số dư sản phẩm</p>
+            <div class="page-title">
+                <h2>Kiểm Kê Kho</h2>
+                <p>Đối soát số lượng hệ thống và thực tế.</p>
             </div>
         </div>
-    </div>
 
-    <!-- Search and Progress Toolbar -->
-    <div class="row mb-3 inventory-toolbar">
-        <div class="col-lg-7 col-md-8 mb-3 mb-md-0">
-            <div class="input-group inventory-search-group">
-                <span class="input-group-text"><i class="bi bi-search"></i></span>
-                <input type="text" id="inventory-search" class="form-control" placeholder="Tìm kiếm hàng hóa theo tên hoặc mã sản phẩm...">
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Tiến độ kiểm kê</span>
+                <span id="inventory-progress-text">0/0</span>
+            </div>
+            <div class="progress-track">
+                <div id="inventory-progress-bar" class="progress-fill"></div>
             </div>
         </div>
-        <div class="col-lg-5 col-md-4 d-flex align-items-center justify-content-md-end">
-            <div class="inventory-progress-wrapper w-100 d-flex align-items-center">
-                <div class="progress inventory-progress flex-grow-1">
-                    <div id="inventory-progress-bar" class="progress-bar" role="progressbar" style="width: 0%;"></div>
-                </div>
-                <strong id="inventory-progress-text" class="inventory-progress-text ms-2">0/0</strong>
-            </div>
-        </div>
-    </div>
+      </div>
 
-    <!-- Inventory Table Grid -->
-    <div class="inventory-grid" id="inventory-grid">
-        <div class="text-center p-5 col-12">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
-            <p class="mt-3">Đang tải dữ liệu kho...</p>
+      <div class="inventory-filters">
+        <div class="search-container">
+            <i class="bi bi-search"></i>
+            <input type="text" id="inventory-search" class="search-input"
+                   placeholder="Tìm hàng hóa theo tên, mã sản phẩm...">
         </div>
-    </div>
 
-    <!-- Submit Button -->
-    <div class="text-center mt-4">
-        <button class="btn btn-primary btn-lg" id="submit-inventory-btn" disabled>
-            <span class="spinner-border spinner-border-sm d-none"
-            role="status"
-            aria-hidden="true"></span>
-            <i class="bi bi-send-check-fill me-2"></i>
-            <span class="btn-text">Gửi Báo Cáo</span>
+        <button class="btn-submit" id="submit-inventory-btn" disabled>
+            <i class="bi bi-send-check-fill"></i> Gửi Báo Cáo
         </button>
-    </div>
+      </div>
+
+      <section class="inventory-table-wrapper">
+        <div class="table-container">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th style="text-align: center; width: 60px;">#</th>
+                  <th>Tên Hàng Hóa</th>
+                  <th style="text-align: center;">Đơn vị</th>
+                  <th class="text-right">Tồn hệ thống</th>
+                  <th class="text-center">Thực tế</th>
+                  <th style="text-align: center; width: 80px;">Xác nhận</th>
+                </tr>
+              </thead>
+
+              <tbody id="inventory-table-body">
+                <tr>
+                  <td colspan="6" class="loading-row">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px; color: var(--text-muted);">Đang tải dữ liệu kho...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
 </div>
+
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/inventory.js' %}"></script>
+<script>
+    // Bổ sung script nhỏ để hỗ trợ UI nếu JS chính chưa render class đúng
+    // (Tùy chọn: Tốt nhất là sửa trong inventory.js để gen ra class 'unit-badge-btn')
+</script>
 {% endblock %}

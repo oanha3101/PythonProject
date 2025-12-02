@@ -1,21 +1,27 @@
 {
+    // .vscode/tasks.json
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "1. Start Docker Redis",
+            "label": "1. Run Redis Server",
             "type": "shell",
-            "command": "docker run -d --rm --name redis -p 6379:6379 redis:7",
+            "command": "& 'C:/Program Files/Redis/redis-server.exe' --port 6380",
+            "group": "build",
             "isBackground": true,
             "presentation": {
-                "reveal": "always",
+                "reveal": "never",
                 "panel": "dedicated"
+            },
+            "options": {
+                "cwd": "C:/Program Files/Redis"
             },
             "problemMatcher": []
         },
         {
-            "label": "2. Run Django Server",
+            "label": "2. Run Django Runserver (Autoreload)",
             "type": "shell",
-            "command": "${workspaceFolder}/venv/Scripts/python.exe manage.py runserver 9000",
+            "command": "python manage.py runserver 9000",
+            "group": "build",
             "isBackground": true,
             "presentation": {
                 "reveal": "always",
@@ -29,10 +35,10 @@
         {
             "label": "3. Run Daphne (ASGI/WebSockets)",
             "type": "shell",
-            "command": "${workspaceFolder}/venv/Scripts/daphne.exe quanlynet.asgi:application -b 127.0.0.1 -p 8000",
+            "command": "daphne quanlynet.asgi:application -b 127.0.0.1 -p 8000",
+            "group": "build",
             "dependsOn": [
-                "1. Start Docker Redis",
-                "2. Run Django Server"
+                "1. Run Redis Server"
             ],
             "isBackground": true,
             "presentation": {
@@ -45,18 +51,19 @@
             "problemMatcher": []
         },
         {
-            "label": "4. Run Worker",
+            "label": "4. Run Auto-Shutdown Worker",
             "type": "shell",
-            "command": "${workspaceFolder}/venv/Scripts/python.exe manage.py runworker quanly.routing.worker_urlpatterns",
+            // Lệnh runworker để chạy Worker Consumer của bạn
+            "command": "python manage.py runworker quanly.routing.worker_urlpatterns --threads 1", 
+            "group": "build",
             "dependsOn": [
-                "1. Start Docker Redis",
-                "2. Run Django Server"
+                "1. Run Redis Server"
             ],
             "isBackground": true,
             "presentation": {
                 "reveal": "always",
                 "panel": "dedicated",
-                "focus": false
+                "focus": false // Không cần focus, chỉ cần chạy
             },
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -64,12 +71,12 @@
             "problemMatcher": []
         },
         {
-            "label": "Start All Services",
+            "label": "Start All Services (Redis + Daphne + Django + Worker)",
             "dependsOn": [
-                "1. Start Docker Redis",
-                "2. Run Django Server",
+                "1. Run Redis Server",
+                "2. Run Django Runserver (Autoreload)",
                 "3. Run Daphne (ASGI/WebSockets)",
-                "4. Run Worker"
+                "4. Run Auto-Shutdown Worker" // <<< THÊM WORKER VÀO DEPENDS ON
             ],
             "group": {
                 "kind": "build",
@@ -78,8 +85,5 @@
             "problemMatcher": []
         }
     ]
+    
 }
-//docker run -d --name redis -p 6379:6379 redis:7
-// venv\Scripts\activate
-//docker ps -a
-//docker start redis
