@@ -171,13 +171,23 @@ class XacNhanPhieuKiemKeAPIView(APIView):
 # -----------------------------------------------------------------------------
 # API VIEWS CHO QUẢN LÝ NGƯỜI DÙNG
 # -----------------------------------------------------------------------------
-
-class UserListAPIView(generics.ListAPIView):
-    # ... (Nội dung class này giữ nguyên, không có lỗi) ...
+# SỬA LẠI CHO ĐÚNG
+class UserListCreateAPIView(generics.ListCreateAPIView): # <--- ĐỔI TÊN CLASS VÀ KẾ THỪA
     permission_classes = [IsAdminRole]
     serializer_class = UserAdminSerializer
     queryset = TaiKhoan.objects.prefetch_related('nhanvien', 'khachhang').all().order_by('username')
 
+    # Thêm hàm này để xử lý việc tạo KhachHang/NhanVien sau khi tạo TaiKhoan
+    def perform_create(self, serializer):
+        # Lưu tài khoản trước
+        tai_khoan_instance = serializer.save()
+        
+        # Dựa vào dữ liệu gửi lên để tạo object tương ứng
+        loai_tai_khoan = self.request.data.get('loai_tai_khoan')
+        if loai_tai_khoan == 'Khách hàng':
+            KhachHang.objects.create(tai_khoan=tai_khoan_instance)
+        elif loai_tai_khoan == 'Nhân viên':
+            NhanVien.objects.create(tai_khoan=tai_khoan_instance)
 class UserActionAPIView(APIView):
     # ... (Nội dung class này giữ nguyên, không có lỗi) ...
     permission_classes = [IsAdminRole]
@@ -830,3 +840,34 @@ class NotificationMarkReadAPIView(APIView):
             # Đánh dấu TẤT CẢ thông báo chưa đọc là đã đọc
             count = ThongBao.objects.filter(nguoi_nhan=user, da_doc=False).update(da_doc=True)
             return Response({'success': f'Đã đánh dấu {count} thông báo là đã đọc.'})
+        
+        # THÊM CLASS VIEW MỚI NÀY VÀO CUỐI FILE
+class UserDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    """
+    API để Lấy chi tiết, Cập nhật và Xóa một người dùng.
+    """
+    permission_classes = [IsAdminRole]
+    serializer_class = UserAdminSerializer
+    queryset = TaiKhoan.objects.all()
+
+    # (Tùy chọn) Ghi đè hàm update để xử lý thay đổi loại tài khoản
+    def update(self, request, *args, **kwargs):
+        instance = self.get_object()
+        loai_tai_khoan_moi = request.data.get('loai_tai_khoan')
+
+        # Nếu có sự thay đổi loại tài khoản
+        if loai_tai_khoan_moi and loai_tai_khoan_moi != instance.loai_tai_khoan:
+            # Xóa object NhanVien/KhachHang cũ
+            if instance.loai_tai_khoan == 'Nhân viên':
+                NhanVien.objects.filter(tai_khoan=instance).delete()
+            elif instance.loai_tai_khoan == 'Khách hàng':
+                KhachHang.objects.filter(tai_khoan=instance).delete()
+            
+            # Tạo object mới
+            if loai_tai_khoan_moi == 'Nhân viên':
+                NhanVien.objects.create(tai_khoan=instance)
+            elif loai_tai_khoan_moi == 'Khách hàng':
+                KhachHang.objects.create(tai_khoan=instance)
+        
+        # Gọi hàm update gốc để lưu các thay đổi khác (như username)
+        return super().update(request, *args, **kwargs)

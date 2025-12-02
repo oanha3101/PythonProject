@@ -325,6 +325,8 @@ class BatDauCaAPIView(APIView):
         response_data['message_ban_giao'] = f"Đã nhận bàn giao {so_luong_phien_ban_giao} máy đang chạy từ ca trước."
         return Response(response_data, status=status.HTTP_201_CREATED)
 
+# File: quanly/api_views.py
+
 class MoMayAPIView(APIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
@@ -351,6 +353,21 @@ class MoMayAPIView(APIView):
                     hinh_thuc = PhienSuDung.HinhThuc.TRA_TRUOC
                     if khach_hang.so_du <= 0:
                         return Response({'error': f'Tài khoản "{khach_hang.username}" không đủ số dư để mở máy.'}, status=status.HTTP_400_BAD_REQUEST)
+
+                    # <<< SỬA LỖI TẠI ĐÂY: KIỂM TRA KHÁCH HÀNG CÓ ĐANG ONLINE KHÔNG >>>
+                    phien_dang_chay_cua_khach = PhienSuDung.objects.filter(
+                        khach_hang=khach_hang,
+                        trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA
+                    ).first() # Dùng .first() để lấy đối tượng nếu có
+                    
+                    if phien_dang_chay_cua_khach:
+                        ten_may_dang_dung = phien_dang_chay_cua_khach.may.ten_may
+                        return Response(
+                            {'error': f'Tài khoản "{khach_hang.username}" đã đăng nhập tại {ten_may_dang_dung}.'}, 
+                            status=status.HTTP_400_BAD_REQUEST
+                        )
+                    # <<< KẾT THÚC SỬA LỖI >>>
+
                 except KhachHang.DoesNotExist:
                     return Response({'error': 'Không tìm thấy tài khoản khách hàng này.'}, status=status.HTTP_404_NOT_FOUND)
 
@@ -379,8 +396,7 @@ class MoMayAPIView(APIView):
                 {"type": "send_summary_update", "data": new_summary_data},
             )
 
-            # 4. 👇 GỬI TÍN HIỆU MỞ KHÓA CHO MÁY TRẠM (CLIENT) 👇
-            # Gửi kèm phien_id để máy trạm biết đường order món
+            # 4. GỬI TÍN HIỆU MỞ KHÓA CHO MÁY TRẠM (CLIENT)
             async_to_sync(channel_layer.group_send)(
                 f"machine_{may.id}", 
                 {
@@ -388,18 +404,16 @@ class MoMayAPIView(APIView):
                     "data": {
                         "action": "UNLOCK",
                         "customer": khach_hang.username if khach_hang else "Khách Vãng Lai",
-                        "phien_id": phien_moi.id,  # <<< QUAN TRỌNG: ID PHIÊN VỪA TẠO
+                        "phien_id": phien_moi.id,
                         "start_time": str(timezone.now())
                     }
                 }
             )
-            # 👆 KẾT THÚC PHẦN THÊM MỚI 👆
             
             return Response({'success': message})
             
         except May.DoesNotExist:
             return Response({'error': 'Không tìm thấy máy.'}, status=status.HTTP_404_NOT_FOUND)
-
 class ChiTietPhienAPIView(generics.RetrieveAPIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
@@ -1319,6 +1333,8 @@ class NhanVienNoDichVuListAPIView(generics.ListAPIView):
 
 # quanly/api_views.py
 
+# File: quanly/api_views.py
+
 class ClientLoginAPIView(APIView):
     """
     API để khách hàng tự đăng nhập tại máy trạm.
@@ -1341,6 +1357,20 @@ class ClientLoginAPIView(APIView):
         
         khach_hang = user.khachhang
         
+        # <<< SỬA LỖI TẠI ĐÂY: KIỂM TRA KHÁCH HÀNG CÓ ĐANG ONLINE KHÔNG >>>
+        phien_dang_chay_cua_khach = PhienSuDung.objects.filter(
+            khach_hang=khach_hang,
+            trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA
+        ).select_related('may').first()
+        
+        if phien_dang_chay_cua_khach:
+            ten_may_dang_dung = phien_dang_chay_cua_khach.may.ten_may
+            return Response(
+                {'error': f'Tài khoản này đã đăng nhập tại máy {ten_may_dang_dung}.'}, 
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        # <<< KẾT THÚC SỬA LỖI >>>
+
         # 3. Kiểm tra số dư và Máy
         try:
             may = May.objects.select_for_update().get(pk=pk)
@@ -1353,24 +1383,22 @@ class ClientLoginAPIView(APIView):
         if khach_hang.so_du <= 0:
             return Response({'error': 'Tài khoản đã hết tiền. Vui lòng nạp thêm.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # 4. Lấy nhân viên mặc định để gán vào 'người mở' (Vì hệ thống yêu cầu trường này)
-        # Lấy nhân viên đầu tiên tìm thấy hoặc Admin
+        # 4. Lấy nhân viên mặc định để gán vào 'người mở'
         nhan_vien_auto = NhanVien.objects.first() 
         if not nhan_vien_auto:
              return Response({'error': 'Lỗi hệ thống: Chưa cấu hình nhân viên quản trị.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
         # 5. TẠO PHIÊN
         current_shift = CaLamViec.objects.filter(trang_thai=CaLamViec.TrangThai.DANG_DIEN_RA).first()
-        # Nếu không có ca nào đang chạy, vẫn cho mở nhưng gán vào ca tạm hoặc null (tuỳ logic, ở đây ta bắt buộc phải có ca)
         if not current_shift:
              return Response({'error': 'Phòng máy chưa bắt đầu ca làm việc.'}, status=status.HTTP_400_BAD_REQUEST)
 
         phien_moi = PhienSuDung.objects.create(
             may=may,
-            nhan_vien_mo_phien=nhan_vien_auto, # Gán tạm cho nhân viên đại diện
+            nhan_vien_mo_phien=nhan_vien_auto,
             ca_lam_viec=current_shift,
             khach_hang=khach_hang,
-            hinh_thuc=PhienSuDung.HinhThuc.TRA_TRUOC # Khách tự đăng nhập mặc định là Trả Trước (trừ dần tiền)
+            hinh_thuc=PhienSuDung.HinhThuc.TRA_TRUOC
         )
 
         # 6. Cập nhật trạng thái máy
@@ -1385,7 +1413,7 @@ class ClientLoginAPIView(APIView):
             {"type": "send_summary_update", "data": new_summary_data},
         )
 
-        # 8. Gửi WebSocket chính máy này (để Client tự mở khóa - Đề phòng lag mạng API return chậm)
+        # 8. Gửi WebSocket chính máy này (để Client tự mở khóa)
         async_to_sync(channel_layer.group_send)(
             f"machine_{may.id}", 
             {
@@ -1400,7 +1428,6 @@ class ClientLoginAPIView(APIView):
         )
 
         return Response({'success': 'Đăng nhập thành công!', 'phien_id': phien_moi.id})
-    
     
 class ClientLogoutAPIView(APIView):
     """

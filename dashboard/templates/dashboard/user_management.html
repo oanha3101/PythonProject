@@ -43,8 +43,6 @@
     </div>
 </div>
 
-<!-- ============================================== -->
-<!-- ĐÂY LÀ PHẦN BỊ THIẾU GÂY RA LỖI JS -->
 <!-- Modal Đặt Lại Mật Khẩu -->
 <div class="modal fade" id="resetPasswordModal" tabindex="-1">
     <div class="modal-dialog">
@@ -59,9 +57,8 @@
                     <input type="hidden" id="reset-pw-userid">
                     <div class="mb-3">
                         <label class="form-label">Mật khẩu mới</label>
-                        <input type="text" id="new-password" class="form-control" required minlength="6">
+                        <input type="password" id="new-password" class="form-control" required minlength="6">
                     </div>
-                    <div id="reset-pw-error" class="alert alert-danger d-none"></div>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Lưu Mật Khẩu Mới</button>
@@ -70,7 +67,39 @@
         </div>
     </div>
 </div>
-<!-- ============================================== -->
+
+<!-- ============================================ -->
+<!-- <<< MODAL SỬA NGƯỜI DÙNG MỚI ĐƯỢC THÊM >>> -->
+<!-- ============================================ -->
+<div class="modal fade" id="editUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="editUserForm">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chỉnh Sửa Người Dùng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-user-id">
+                    <div class="mb-3">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <input type="text" id="edit-username" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Loại tài khoản</label>
+                        <select id="edit-user-role" class="form-select" required>
+                            <option value="Nhân viên">Nhân viên</option>
+                            <option value="Khách hàng">Khách hàng</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 {% endblock %}
 
@@ -82,20 +111,18 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('user-search');
     const typeFilter = document.getElementById('user-type-filter');
     
-    // --- KHẮC PHỤC LỖI: Kiểm tra phần tử tồn tại trước khi khởi tạo Modal ---
-    const resetPwModalEl = document.getElementById('resetPasswordModal');
-    let resetPasswordModal = null;
-    if (resetPwModalEl) {
-        resetPasswordModal = new bootstrap.Modal(resetPwModalEl);
-    } else {
-        console.error("LỖI: Không tìm thấy Modal HTML ID='resetPasswordModal'. Kiểm tra lại file HTML.");
-    }
+    // Modals
+    const resetPasswordModal = new bootstrap.Modal(document.getElementById('resetPasswordModal'));
+    const editUserModal = new bootstrap.Modal(document.getElementById('editUserModal')); // <<< Modal mới
 
+    // Forms
     const resetPasswordForm = document.getElementById('resetPasswordForm');
+    const editUserForm = document.getElementById('editUserForm'); // <<< Form mới
+    
     let usersData = [];
 
     // --- Helpers ---
-    const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
+    const formatCurrency = (v) => (v !== null && v !== undefined) ? parseFloat(v).toLocaleString('vi-VN') + ' VNĐ' : 'N/A';
 
     // --- Main Logic ---
     async function loadUsers() {
@@ -115,24 +142,33 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         data.forEach(user => {
-            const isActive = user.is_active;
+            const is_admin = user.loai_tai_khoan === 'Admin';
             const badgeClass = {'Admin':'bg-danger','Nhân viên':'bg-info','Khách hàng':'bg-success'}[user.loai_tai_khoan] || 'bg-secondary';
             
+            // <<< HTML CỦA CÁC NÚT HÀNH ĐỘNG ĐÃ ĐƯỢC CẬP NHẬT >>>
+            let actionsHtml = `
+                <button class="btn btn-sm btn-outline-primary edit-user-btn" data-id="${user.id}" ${is_admin ? 'disabled' : ''}>
+                    <i class="bi bi-pencil-fill"></i> Sửa
+                </button>
+                <button class="btn btn-sm btn-outline-warning reset-pw-btn ms-1" data-id="${user.id}" data-username="${user.username}" ${is_admin ? 'disabled' : ''}>
+                    <i class="bi bi-key"></i> Đổi MK
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-user-btn ms-1" data-id="${user.id}" ${is_admin ? 'disabled' : ''}>
+                    <i class="bi bi-trash"></i> Xóa
+                </button>
+            `;
+
             usersTbody.innerHTML += `
                 <tr>
                     <td class="fw-bold">${user.username}</td>
                     <td><span class="badge ${badgeClass}">${user.loai_tai_khoan}</span></td>
-                    <td class="text-end text-success fw-bold">${user.so_du !== null ? formatCurrency(user.so_du) : 'N/A'}</td>
+                    <td class="text-end text-success fw-bold">${formatCurrency(user.so_du)}</td>
                     <td class="text-center">
                         <div class="form-check form-switch d-flex justify-content-center">
-                            <input class="form-check-input toggle-active-btn" type="checkbox" data-id="${user.id}" ${isActive ? 'checked' : ''} ${user.loai_tai_khoan === 'Admin' ? 'disabled' : ''}>
+                            <input class="form-check-input toggle-active-btn" type="checkbox" data-id="${user.id}" ${user.is_active ? 'checked' : ''} ${is_admin ? 'disabled' : ''}>
                         </div>
                     </td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning reset-pw-btn" data-id="${user.id}" data-username="${user.username}" ${user.loai_tai_khoan === 'Admin' ? 'disabled' : ''}>
-                            <i class="bi bi-key"></i> Đổi MK
-                        </button>
-                    </td>
+                    <td class="text-center">${actionsHtml}</td>
                 </tr>
             `;
         });
@@ -145,50 +181,89 @@ document.addEventListener('DOMContentLoaded', function() {
         renderTable(filtered);
     }
 
-    async function toggleUserActive(id, active) {
-        try { await apiClient(`/api/dashboard/users/${id}/action/`, {method:'PATCH', body:JSON.stringify({is_active:active})}); }
-        catch(e) { alert(e.message); loadUsers(); }
-    }
-
     // --- Event Listeners ---
     searchInput.addEventListener('input', applyFilters);
     typeFilter.addEventListener('change', applyFilters);
 
-    usersTbody.addEventListener('click', e => {
+    // <<< EVENT LISTENER ĐÃ ĐƯỢC NÂNG CẤP ĐỂ XỬ LÝ SỬA VÀ XÓA >>>
+    usersTbody.addEventListener('click', async e => {
+        // Nút Bật/Tắt
         if(e.target.classList.contains('toggle-active-btn')) {
-            toggleUserActive(e.target.dataset.id, e.target.checked);
+            await apiClient(`/api/dashboard/users/${e.target.dataset.id}/action/`, {method:'PATCH', body:JSON.stringify({is_active:e.target.checked})});
         }
+        
+        // Nút Đổi Mật Khẩu
         const pwBtn = e.target.closest('.reset-pw-btn');
         if(pwBtn) {
-            // Kiểm tra modal có khởi tạo thành công không trước khi show
-            if(resetPasswordModal) {
-                document.getElementById('reset-pw-username').textContent = pwBtn.dataset.username;
-                document.getElementById('reset-pw-userid').value = pwBtn.dataset.id;
-                document.getElementById('new-password').value = '';
-                document.getElementById('reset-pw-error').classList.add('d-none');
-                resetPasswordModal.show();
-            } else {
-                alert("Lỗi: Modal chưa được khởi tạo. Hãy tải lại trang.");
+            document.getElementById('reset-pw-username').textContent = pwBtn.dataset.username;
+            document.getElementById('reset-pw-userid').value = pwBtn.dataset.id;
+            resetPasswordForm.reset();
+            resetPasswordModal.show();
+        }
+
+        // Nút Sửa Người Dùng (MỚI)
+        const editBtn = e.target.closest('.edit-user-btn');
+        if(editBtn) {
+            const userId = editBtn.dataset.id;
+            const user = usersData.find(u => u.id == userId);
+            if(user) {
+                document.getElementById('edit-user-id').value = user.id;
+                document.getElementById('edit-username').value = user.username;
+                document.getElementById('edit-user-role').value = user.loai_tai_khoan;
+                editUserModal.show();
+            }
+        }
+        
+        // Nút Xóa Người Dùng (MỚI)
+        const deleteBtn = e.target.closest('.delete-user-btn');
+        if(deleteBtn) {
+            const userId = deleteBtn.dataset.id;
+            const user = usersData.find(u => u.id == userId);
+            if(confirm(`Bạn có chắc chắn muốn xóa người dùng "${user.username}" không? Hành động này không thể hoàn tác.`)) {
+                try {
+                    await apiClient(`/api/dashboard/users/${userId}/`, { method: 'DELETE' });
+                    alert('Xóa người dùng thành công!');
+                    loadUsers(); // Tải lại danh sách
+                } catch(err) {
+                    alert(`Lỗi khi xóa: ${err.message}`);
+                }
             }
         }
     });
 
-    if(resetPasswordForm) {
-        resetPasswordForm.addEventListener('submit', async e => {
-            e.preventDefault();
-            const uid = document.getElementById('reset-pw-userid').value;
-            const newPw = document.getElementById('new-password').value;
-            try {
-                await apiClient(`/api/dashboard/users/${uid}/action/`, {method:'PATCH', body:JSON.stringify({new_password:newPw})});
-                resetPasswordModal.hide();
-                alert('Đổi mật khẩu thành công!');
-            } catch(err) {
-                const errDiv = document.getElementById('reset-pw-error');
-                errDiv.textContent = err.message;
-                errDiv.classList.remove('d-none');
-            }
-        });
-    }
+    // Form Đổi Mật khẩu
+    resetPasswordForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const uid = document.getElementById('reset-pw-userid').value;
+        const newPw = document.getElementById('new-password').value;
+        try {
+            await apiClient(`/api/dashboard/users/${uid}/action/`, {method:'PATCH', body:JSON.stringify({new_password:newPw})});
+            resetPasswordModal.hide();
+            alert('Đổi mật khẩu thành công!');
+        } catch(err) { alert(`Lỗi: ${err.message}`); }
+    });
+
+    // <<< FORM SỬA NGƯỜI DÙNG (MỚI) >>>
+    editUserForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const userId = document.getElementById('edit-user-id').value;
+        const payload = {
+            username: document.getElementById('edit-username').value,
+            loai_tai_khoan: document.getElementById('edit-user-role').value,
+        };
+
+        try {
+            await apiClient(`/api/dashboard/users/${userId}/`, {
+                method: 'PUT', // PUT để cập nhật toàn bộ
+                body: JSON.stringify(payload)
+            });
+            editUserModal.hide();
+            alert('Cập nhật thông tin thành công!');
+            loadUsers(); // Tải lại danh sách
+        } catch(err) {
+            alert(`Lỗi khi cập nhật: ${err.message}`);
+        }
+    });
 
     // Init
     loadUsers();

@@ -17,11 +17,11 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Tên đăng nhập</label>
-                    <input type="text" id="username" class="form-control" required>
+                    <input type="text" id="username" class="form-control" required minlength="4">
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Mật khẩu</label>
-                    <input type="password" id="password" class="form-control" required>
+                    <input type="password" id="password" class="form-control" required minlength="6">
                 </div>
                 <div id="form-error" class="alert alert-danger d-none"></div>
                 <div class="d-grid">
@@ -35,6 +35,77 @@
 
 {% block extra_js %}
 <script>
-    // JavaScript để xử lý form submit, gọi API tạo nhân viên/khách hàng tương ứng
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Lấy các phần tử cần thiết từ trang web ---
+    const addUserForm = document.getElementById('add-user-form');
+    const userRoleSelect = document.getElementById('user-role');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorDiv = document.getElementById('form-error');
+    const submitBtn = addUserForm.querySelector('button[type="submit"]');
+
+    // --- Lắng nghe sự kiện khi người dùng nhấn nút "Tạo Tài Khoản" ---
+    addUserForm.addEventListener('submit', async function(event) {
+        // 1. Ngăn trình duyệt tải lại trang (hành vi mặc định của form)
+        event.preventDefault();
+
+        // 2. Lấy dữ liệu người dùng đã nhập
+        const role = userRoleSelect.value;
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        // 3. Kiểm tra xem người dùng đã nhập đủ thông tin chưa
+        if (!role || !username || !password) {
+            errorDiv.textContent = 'Vui lòng điền đầy đủ thông tin.';
+            errorDiv.classList.remove('d-none');
+            return; // Dừng lại nếu thiếu thông tin
+        }
+
+        // 4. Chuẩn bị gửi dữ liệu: Vô hiệu hóa nút bấm và hiển thị trạng thái đang xử lý
+        errorDiv.classList.add('d-none'); // Ẩn lỗi cũ nếu có
+        submitBtn.disabled = true;
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang xử lý...';
+
+        // 5. Chuẩn bị "gói dữ liệu" (payload) để gửi đi
+        // API cần giá trị "Khách hàng" hoặc "Nhân viên" thay vì "khach_hang", "nhan_vien"
+        const loaiTaiKhoanForApi = {
+            'khach_hang': 'Khách hàng',
+            'nhan_vien': 'Nhân viên'
+        }[role];
+
+        const payload = {
+            username: username,
+            password: password,
+            loai_tai_khoan: loaiTaiKhoanForApi
+        };
+
+        // 6. Gửi dữ liệu đến server bằng hàm apiClient đã có sẵn
+        try {
+            // Hàm apiClient đã được định nghĩa trong file dashboard_base.html
+            // và nó sẽ tự động xử lý việc gửi dữ liệu một cách an toàn.
+            await apiClient('/api/dashboard/users/', {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+
+            // Nếu thành công:
+            alert('Tạo tài khoản mới thành công!');
+            // Chuyển hướng người dùng về trang danh sách
+            window.location.href = "{% url 'dashboard_users' %}";
+
+        } catch (error) {
+            // Nếu có lỗi từ server:
+            console.error("Lỗi khi tạo người dùng:", error);
+            errorDiv.textContent = `Không thể tạo tài khoản: ${error.message}`;
+            errorDiv.classList.remove('d-none');
+
+        } finally {
+            // 7. Dù thành công hay thất bại, kích hoạt lại nút bấm
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+        }
+    });
+});
 </script>
 {% endblock %}

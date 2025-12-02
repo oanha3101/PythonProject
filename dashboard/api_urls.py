@@ -8,8 +8,9 @@ urlpatterns = [
     path('kiem-ke/', api_views.PhieuKiemKeListAPIView.as_view(), name='dashboard_kiemke_list'),
     path('kiem-ke/<int:pk>/xac-nhan/', api_views.XacNhanPhieuKiemKeAPIView.as_view(), name='dashboard_kiemke_xacnhan'),
     
-    path('users/', api_views.UserListAPIView.as_view(), name='dashboard_user_list'),
+    path('users/', api_views.UserListCreateAPIView.as_view(), name='dashboard_user_list'), # Sửa lại dòng này
     path('users/<int:pk>/action/', api_views.UserActionAPIView.as_view(), name='dashboard_user_action'),
+    path('users/<int:pk>/', api_views.UserDetailAPIView.as_view(), name='api_dashboard_user_detail'),
 # <<< THÊM CÁC URL MỚI CHO QUẢN LÝ MENU >>>
     path('menu/categories/', api_views.DanhMucMenuListAPIView.as_view(), name='dashboard_menucategory_list'),
     path('menu/items/', api_views.MenuItemListCreateAPIView.as_view(), name='dashboard_menuitem_list'),

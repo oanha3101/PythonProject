@@ -5,930 +5,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ may.ten_may }} - Client Interface</title>
+
+    <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Audiowide&display=swap" rel="stylesheet">
-    <style>
-        /* ===== GAMING COLOR PALETTE ===== */
-        :root {
-            --primary-neon: #00f2ff;
-            --secondary-neon: #ff006e;
-            --accent-gaming: #7c3aed;
-            --success-neon: #00ff88;
-            --warning-gaming: #ffd700;
-            --dark-bg: #0a0e27;
-            --panel-bg: #0f1729;
-            --border-color: #1a2847;
-        }
 
-        body, html {
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            font-family: 'Audiowide', sans-serif;
-            background: var(--dark-bg);
-            color: #e2e8f0;
-        }
-
-        @keyframes neon-glow {
-            0%, 100% { text-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon), 0 0 40px var(--primary-neon); }
-            50% { text-shadow: 0 0 15px var(--primary-neon), 0 0 30px var(--primary-neon), 0 0 50px var(--primary-neon); }
-        }
-
-        @keyframes glow-pulse {
-            0%, 100% { box-shadow: 0 0 5px var(--primary-neon), 0 0 20px var(--primary-neon), inset 0 0 10px rgba(0, 242, 255, 0.1); }
-            50% { box-shadow: 0 0 10px var(--primary-neon), 0 0 30px var(--primary-neon), inset 0 0 15px rgba(0, 242, 255, 0.2); }
-        }
-
-        /* Thêm header chính cho giao diện */
-        .main-header {
-            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
-            border-bottom: 2px solid var(--primary-neon);
-            padding: 12px 30px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
-            z-index: 200;
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--primary-neon);
-            text-shadow: 0 0 10px var(--primary-neon);
-            letter-spacing: 1px;
-        }
-
-        .header-logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 24px;
-        }
-
-        .header-logo-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-        }
-
-        .header-logo-sub {
-            font-family: 'Audiowide', sans-serif;
-            font-size: 0.7rem;
-            color: rgba(0, 242, 255, 0.7);
-            letter-spacing: 0.5px;
-        }
-
-        .header-center {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .info-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            background: rgba(0, 242, 255, 0.1);
-            border: 1px solid rgba(0, 242, 255, 0.3);
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: #e2e8f0;
-        }
-
-        .info-badge i {
-            color: var(--primary-neon);
-        }
-
-        .info-badge.time {
-            color: var(--primary-neon);
-        }
-
-        .info-badge.balance {
-            color: var(--warning-gaming);
-            font-weight: bold;
-        }
-
-        .header-right {
-            display: flex;
-            gap: 12px;
-        }
-
-        .header-btn {
-            padding: 8px 18px;
-            border-radius: 20px;
-            border: none;
-            font-weight: bold;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-info-header {
-            background: rgba(0, 242, 255, 0.15);
-            color: var(--primary-neon);
-            border: 1px solid var(--primary-neon);
-        }
-
-        .btn-info-header:hover {
-            background: var(--primary-neon);
-            color: var(--dark-bg);
-            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
-        }
-
-        .btn-warning-header {
-            background: var(--warning-gaming);
-            color: var(--dark-bg);
-            border: 1px solid var(--warning-gaming);
-        }
-
-        .btn-warning-header:hover {
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary-header {
-            background: var(--secondary-neon);
-            color: white;
-            border: 1px solid var(--secondary-neon);
-        }
-
-        .btn-secondary-header:hover {
-            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .badge-notification {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: var(--secondary-neon);
-            color: white;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: bold;
-        }
-
-        /* Tạo navigation menu ngang */
-        .main-nav {
-            background: linear-gradient(90deg, rgba(15, 23, 42, 0.7), rgba(10, 14, 27, 0.7));
-            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
-            padding: 0;
-            display: flex;
-            gap: 0;
-            z-index: 150;
-        }
-
-        .nav-item {
-            flex: 1;
-            padding: 12px 15px;
-            text-align: center;
-            color: rgba(226, 232, 240, 0.7);
-            cursor: pointer;
-            border-right: 1px solid rgba(0, 242, 255, 0.1);
-            transition: all 0.2s;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-item:last-child {
-            border-right: none;
-        }
-
-        .nav-item:hover {
-            background: rgba(0, 242, 255, 0.1);
-            color: var(--primary-neon);
-            box-shadow: inset 0 0 10px rgba(0, 242, 255, 0.1);
-        }
-
-        .nav-item.active {
-            background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), transparent);
-            color: var(--primary-neon);
-            border-bottom: 2px solid var(--primary-neon);
-            box-shadow: 0 -2px 10px rgba(0, 242, 255, 0.2);
-        }
-
-        .nav-item i {
-            font-size: 1rem;
-            color: var(--warning-gaming);
-        }
-
-        #lock-screen {
-            position: absolute;
-            inset: 0;
-            z-index: 9999;
-            background: linear-gradient(135deg, #000a1a 0%, #0a0e27 50%, #1a0033 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        }
-
-        .lock-card {
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(20px);
-            padding: 60px 80px;
-            border-radius: 0;
-            text-align: center;
-            border: 3px solid var(--primary-neon);
-            box-shadow: 0 0 40px var(--primary-neon), 0 0 80px rgba(0, 242, 255, 0.3), inset 0 0 30px rgba(0, 242, 255, 0.05);
-            min-width: 500px;
-        }
-
-        .lock-card h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 900;
-            color: var(--primary-neon);
-            margin-bottom: 20px;
-            animation: neon-glow 2s ease-in-out infinite;
-            letter-spacing: 3px;
-        }
-
-        .lock-card h5 {
-            letter-spacing: 2px;
-            color: var(--secondary-neon);
-            font-size: 1.3rem;
-            text-transform: uppercase;
-        }
-
-        #desktop-screen {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1040 50%, #0d0820 100%);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .desktop-header {
-            display: flex;
-            width: 100%;
-        }
-
-        .main-content {
-            flex: 1;
-            display: flex;
-            overflow: hidden;
-        }
-
-        .desktop-area {
-            flex: 1;
-            padding: 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, 110px);
-            grid-template-rows: repeat(auto-fill, 130px);
-            gap: 30px;
-            align-content: start;
-        }
-
-        .app-icon {
-            text-align: center;
-            cursor: pointer;
-            color: var(--primary-neon);
-            text-shadow: 0 0 10px var(--primary-neon);
-            transition: all 0.3s ease;
-            font-family: 'Audiowide', sans-serif;
-            font-weight: bold;
-        }
-
-        .app-icon img {
-            width: 72px;
-            height: 72px;
-            border-radius: 0;
-            margin-bottom: 10px;
-            box-shadow: 0 0 20px var(--primary-neon), inset 0 0 10px rgba(0, 242, 255, 0.1);
-            border: 2px solid var(--primary-neon);
-            transition: all 0.3s;
-        }
-
-        .app-icon:hover {
-            transform: scale(1.15) translateY(-5px);
-        }
-
-        .app-icon:hover img {
-            box-shadow: 0 0 30px var(--secondary-neon), 0 0 60px var(--primary-neon);
-            border-color: var(--secondary-neon);
-        }
-
-        /* Cấu trúc layout chính: sidebar trái, area giữa, giỏ hàng phải */
-        .modal-main-layout {
-            display: flex;
-            width: 100%;
-            height: 100%;
-        }
-
-        .sidebar-info {
-            width: 300px;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%);
-            border-right: 2px solid var(--primary-neon);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            box-shadow: 5px 0 20px rgba(0, 242, 255, 0.15);
-            overflow-y: auto;
-        }
-
-        .user-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.3) 0%, rgba(0, 242, 255, 0.2) 100%);
-            border: 2px solid var(--accent-gaming);
-            padding: 25px;
-            border-radius: 0;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3), inset 0 0 15px rgba(0, 242, 255, 0.05);
-        }
-
-        .user-avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 0;
-            background: linear-gradient(135deg, var(--primary-neon), var(--accent-gaming));
-            margin: 0 auto 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 45px;
-            color: var(--dark-bg);
-            border: 3px solid var(--primary-neon);
-            box-shadow: 0 0 20px var(--primary-neon), inset 0 0 10px rgba(0, 242, 255, 0.2);
-        }
-
-        .user-card h5 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary-neon);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 700;
-        }
-
-        .user-card .badge {
-            background: linear-gradient(135deg, var(--secondary-neon), var(--accent-gaming)) !important;
-            color: white !important;
-            font-size: 0.85rem;
-            padding: 6px 12px !important;
-            border-radius: 0 !important;
-        }
-
-        .category-section {
-            margin-top: 10px;
-        }
-
-        .category-title {
-            font-weight: 700;
-            color: var(--primary-neon);
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .category-title i {
-            color: var(--warning-gaming);
-        }
-
-        .cat-btn {
-            display: block;
-            width: 100%;
-            padding: 12px 15px;
-            margin-bottom: 8px;
-            text-align: left;
-            background: transparent;
-            border: 2px solid rgba(0, 242, 255, 0.2);
-            color: #94a3b8;
-            border-radius: 0;
-            font-weight: 700;
-            transition: all 0.2s;
-            font-family: 'Audiowide', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        .cat-btn:hover {
-            background: rgba(0, 242, 255, 0.1);
-            color: var(--primary-neon);
-            border-color: var(--primary-neon);
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2), inset 0 0 10px rgba(0, 242, 255, 0.05);
-        }
-
-        .cat-btn.active {
-            background: linear-gradient(90deg, var(--primary-neon), transparent);
-            color: var(--dark-bg);
-            border-color: var(--primary-neon);
-            font-weight: 900;
-            box-shadow: 0 0 20px var(--primary-neon), inset 0 0 10px rgba(0, 242, 255, 0.2);
-        }
-
-        .menu-area {
-            flex: 1;
-            padding: 25px;
-            overflow-y: auto;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.3));
-            display: flex;
-            flex-direction: column;
-        }
-
-        .search-box {
-            margin-bottom: 20px;
-        }
-
-        #search-menu {
-            background: rgba(15, 23, 42, 0.7) !important;
-            border: 2px solid rgba(0, 242, 255, 0.3) !important;
-            color: var(--primary-neon) !important;
-            padding: 12px 15px !important;
-            border-radius: 4px !important;
-            font-size: 0.9rem !important;
-        }
-
-        #search-menu:focus {
-            background: rgba(15, 23, 42, 0.9) !important;
-            border-color: var(--primary-neon) !important;
-            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3) !important;
-            color: var(--primary-neon) !important;
-        }
-
-        #search-menu::placeholder {
-            color: rgba(148, 163, 184, 0.5) !important;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 18px;
-            flex: 1;
-        }
-
-        .menu-item {
-            background: rgba(30, 41, 59, 0.7);
-            border: 2px solid rgba(0, 242, 255, 0.3);
-            border-radius: 4px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .menu-item:hover {
-            transform: translateY(-8px) scale(1.05);
-            border-color: var(--secondary-neon);
-            box-shadow: 0 15px 40px rgba(0, 242, 255, 0.2), 0 0 30px var(--secondary-neon);
-        }
-
-        .menu-img {
-            height: 110px;
-            width: 100%;
-            object-fit: cover;
-            background: #020617;
-            border-bottom: 2px solid var(--primary-neon);
-        }
-
-        .menu-info {
-            padding: 12px;
-            text-align: center;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .menu-name {
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--primary-neon);
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .menu-price {
-            color: var(--warning-gaming);
-            font-weight: 900;
-            font-size: 1rem;
-            font-family: 'Orbitron', sans-serif;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
-        }
-
-        .add-icon {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background: linear-gradient(135deg, var(--primary-neon), var(--accent-gaming));
-            color: var(--dark-bg);
-            width: 36px;
-            height: 36px;
-            border-radius: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.2s;
-            font-weight: bold;
-            font-size: 1.2rem;
-            box-shadow: 0 0 15px var(--primary-neon);
-        }
-
-        .menu-item:hover .add-icon {
-            opacity: 1;
-        }
-
-        .cart-sidebar {
-            width: 340px;
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
-            border-left: 2px solid var(--primary-neon);
-            display: flex;
-            flex-direction: column;
-            box-shadow: inset -5px 0 20px rgba(0, 242, 255, 0.05);
-        }
-
-        .cart-header {
-            padding: 18px 20px;
-            border-bottom: 2px solid var(--primary-neon);
-            font-weight: 900;
-            font-size: 1.1rem;
-            background: linear-gradient(90deg, rgba(0, 242, 255, 0.15), transparent);
-            color: var(--primary-neon);
-            font-family: 'Audiowide', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-shadow: 0 0 10px var(--primary-neon);
-        }
-
-        .cart-items {
-            flex: 1;
-            overflow-y: auto;
-            padding: 15px;
-        }
-
-        .cart-item {
-            background: rgba(15, 23, 42, 0.7);
-            border-radius: 0;
-            padding: 12px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 2px solid rgba(0, 242, 255, 0.2);
-            transition: all 0.2s;
-        }
-
-        .cart-item:hover {
-            border-color: var(--primary-neon);
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
-        }
-
-        .cart-item .fw-bold {
-            color: var(--primary-neon);
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-        }
-
-        .cart-item .small {
-            color: var(--warning-gaming);
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .cart-footer {
-            padding: 20px;
-            border-top: 2px solid var(--primary-neon);
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.6));
-            box-shadow: inset 0 5px 20px rgba(0, 242, 255, 0.05);
-        }
-
-        .cart-footer .fs-5 {
-            color: var(--warning-gaming);
-            font-family: 'Orbitron', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 900;
-        }
-
-        .qty-btn {
-            width: 28px;
-            height: 28px;
-            background: linear-gradient(135deg, rgba(0, 242, 255, 0.2), rgba(124, 58, 237, 0.2));
-            border: 2px solid var(--primary-neon);
-            color: var(--primary-neon);
-            border-radius: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-weight: bold;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .qty-btn:hover {
-            background: linear-gradient(135deg, var(--primary-neon), var(--accent-gaming));
-            color: var(--dark-bg);
-            box-shadow: 0 0 15px var(--primary-neon);
-        }
-
-        #btn-send-order {
-            background: linear-gradient(135deg, var(--secondary-neon), var(--accent-gaming)) !important;
-            border: 2px solid var(--secondary-neon) !important;
-            color: white !important;
-            font-weight: 900 !important;
-            text-transform: uppercase !important;
-            letter-spacing: 1px !important;
-            font-family: 'Audiowide', sans-serif !important;
-            border-radius: 0 !important;
-            transition: all 0.3s !important;
-            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3) !important;
-            padding: 14px 20px !important;
-        }
-
-        #btn-send-order:hover:not(:disabled) {
-            transform: translateY(-3px) !important;
-            box-shadow: 0 0 40px var(--secondary-neon), 0 0 80px rgba(255, 0, 110, 0.2) !important;
-        }
-
-        .floating-btn {
-            width: 100%;
-            padding: 18px;
-            border-radius: 0;
-            font-weight: 900;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            background: linear-gradient(135deg, var(--accent-gaming), var(--primary-neon));
-            border: 2px solid var(--accent-gaming);
-            color: white;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
-            transition: all 0.3s;
-            font-family: 'Audiowide', sans-serif;
-            cursor: pointer;
-        }
-
-        .floating-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 40px var(--accent-gaming), 0 0 80px rgba(124, 58, 237, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.2);
-        }
-
-        .menu-modal .modal-content {
-            background: rgba(15, 23, 42, 0.98);
-            color: #fff;
-            border: 3px solid var(--primary-neon);
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: 0 0 60px rgba(0, 242, 255, 0.3), inset 0 0 30px rgba(0, 242, 255, 0.05);
-        }
-
-        .menu-modal .modal-header {
-            border-bottom: 2px solid var(--primary-neon);
-            background: linear-gradient(90deg, rgba(0, 242, 255, 0.1), transparent);
-            padding: 25px;
-        }
-
-        .menu-modal .modal-header h5 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary-neon);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 900;
-            text-shadow: 0 0 10px var(--primary-neon);
-        }
-
-        .menu-modal .modal-body {
-            padding: 0;
-            display: flex;
-            height: 75vh;
-        }
-
-        .category-sidebar {
-            width: 250px;
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
-            border-right: 2px solid var(--primary-neon);
-            padding: 20px;
-            overflow-y: auto;
-            box-shadow: inset 5px 0 20px rgba(0, 242, 255, 0.05);
-        }
-
-        .input-group-text {
-            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(124, 58, 237, 0.1)) !important;
-            border: 2px solid rgba(0, 242, 255, 0.3) !important;
-            color: var(--primary-neon) !important;
-        }
-
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 242, 255, 0.05);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--primary-neon), var(--accent-gaming));
-            border-radius: 0;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, var(--accent-gaming), var(--secondary-neon));
-            box-shadow: 0 0 15px var(--secondary-neon);
-        }
-
-        .chat-widget {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 10000;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .chat-toggle-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00f2ff, #0066ff);
-            border: none;
-            color: #000;
-            font-size: 24px;
-            box-shadow: 0 0 20px #00f2ff;
-            cursor: pointer;
-            transition: transform 0.2s;
-            position: relative;
-        }
-
-        .chat-toggle-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .notification-badge {
-            position: absolute;
-            top: 0;
-            right: 0;
-            background: #ff006e;
-            color: white;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .chat-box {
-            position: absolute;
-            bottom: 80px;
-            right: 0;
-            width: 350px;
-            height: 450px;
-            background: rgba(10, 14, 30, 0.95);
-            border: 2px solid #00f2ff;
-            border-radius: 15px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .chat-header {
-            background: linear-gradient(90deg, #1a2847, #0f1729);
-            color: #00f2ff;
-            padding: 15px;
-            border-bottom: 1px solid #00f2ff;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .chat-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .chat-message {
-            padding: 10px 12px;
-            border-radius: 8px;
-            word-wrap: break-word;
-        }
-
-        .chat-message.user {
-            background: rgba(0, 242, 255, 0.2);
-            color: #00f2ff;
-            text-align: right;
-        }
-
-        .chat-message.bot {
-            background: rgba(255, 0, 110, 0.2);
-            color: #ff006e;
-        }
-
-        .chat-input-area {
-            padding: 10px;
-            border-top: 1px solid #00f2ff;
-            display: flex;
-            gap: 10px;
-        }
-
-        .chat-input {
-            flex: 1;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid #00f2ff;
-            color: #00f2ff;
-            padding: 8px;
-            border-radius: 4px;
-            font-family: 'Audiowide', sans-serif;
-        }
-
-        .chat-send {
-            background: #ff006e;
-            border: none;
-            color: white;
-            padding: 8px 12px;
-            cursor: pointer;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-
-        .info-box {
-            background: rgba(30, 41, 59, 0.4);
-            border-radius: 0;
-            padding: 20px;
-            border: 2px solid rgba(0, 242, 255, 0.3);
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.1), inset 0 0 10px rgba(0, 242, 255, 0.05);
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
-            font-size: 0.95rem;
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-row span:last-child {
-            color: var(--primary-neon);
-            font-family: 'Orbitron', sans-serif;
-            font-weight: bold;
-            text-shadow: 0 0 5px var(--primary-neon);
-        }
-        
-    </style>
+    <!-- Client Screen CSS -->
+    <link rel="stylesheet" href="{% static 'css/client_screen.css' %}">
 </head>
 
-<body>
-
-
+<body
+    class="client-body"
+    data-machine-id="{{ may.id }}"
+    data-initial-state="{{ may.trang_thai }}"
+    data-current-phien-id="{{ phien_id|default:'' }}"
+    data-current-customer-name="{{ khach_hang_ten|default:'Khách Vãng Lai' }}"
+    data-current-start-time="{{ thoi_gian_bat_dau|default:'' }}"
+       
+>
+<video autoplay muted loop playsinline id="client-bg-video">
+        <source src="{% static 'videos/client_bg.mp4' %}" type="video/mp4">
+    </video>
+    <div class="marquee-bar">
+    <div class="marquee-content">
+        <span><i class="bi bi-megaphone-fill text-warning me-2"></i> XIN CHÀO CÁC BẠN ĐẾN VỚI <b style="color: #00f2ff">NET PRO GAMING</b>!</span>
+        <span class="mx-5">●</span>
+        <span><i class="bi bi-gift-fill text-danger me-2"></i> KHUYẾN MÃI: NẠP 50K TẶNG 1 NƯỚC NGỌT.</span>
+        <span class="mx-5">●</span>
+        <span><i class="bi bi-controller text-success me-2"></i> CHÚC CÁC BẠN CÓ NHỮNG GIỜ PHÚT CHIẾN GAME VUI VẺ!</span>
+        <span class="mx-5">●</span>
+        <span><i class="bi bi-exclamation-triangle-fill text-info me-2"></i> LƯU Ý: VUI LÒNG GIỮ GÌN VỆ SINH CHUNG VÀ BẢO QUẢN TÀI SẢN.</span>
+    </div>
+</div>
 
     <!-- ================= MÀN HÌNH KHÓA (LOGIN FORM) ================= -->
     <div id="lock-screen">
@@ -959,16 +70,86 @@
         </div>
     </div>
 
-    <!-- DESKTOP SCREEN -->
+    <!-- ================= MÀN HÌNH DESKTOP ================= -->
     <div id="desktop-screen">
-        <div class="desktop-area">
-            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/2/23/League_of_Legends_Icon.png"><p>Liên Minh</p></div>
-            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"><p>Steam</p></div>
-            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg"><p>Chrome</p></div>
-            <div class="app-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Discord_Logo_sans_text.svg"><p>Discord</p></div>
-        </div>
+       <div class="desktop-area">
+    <div class="app-icon">
+        <img src="{% static 'images/LOL.png' %}">
+        <p>Liên Minh</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/fifa.png' %}">
+        <p>FIFA Online 4</p>
+    </div>
+    <div class="app-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg">
+        <p>Valorant</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/pubg.jpg' %}">
+        <p>PUBG</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/cs2.jpg' %}">
+        <p>CS 2</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/minecraft.jpg' %}">
+        <p>Minecraft</p>
+    </div>
+
+    <div class="app-icon">
+        <img src="{% static 'images/gta.jpg' %}">
+        <p>GTA V</p>
+    </div>
+    <div class="app-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Roblox_player_icon_black.svg">
+        <p>Roblox</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/garena.jpg' %}">
+        <p>Garena</p>
+    </div>
+
+    <div class="app-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg">
+        <p>Steam</p>
+    </div>
+    <div class="app-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Epic_Games_logo.svg">
+        <p>Epic Games</p>
+    </div>
+     <div class="app-icon">
+        <img src="{% static 'images/battle.jpg' %}">
+        <p>Battle.net</p>
+    </div>
+
+    <div class="app-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg">
+        <p>Chrome</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/discord.jpg' %}">
+        <p>Discord</p>
+    </div>
+    <div class="app-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg">
+        <p>Zalo</p>
+    </div>
+    <div class="app-icon">
+        <img src="{% static 'images/unikey.jpg' %}">
+        <p>Unikey</p>
+    </div>
+</div>
 
         <div class="sidebar-info">
+            <div class="tech-grid-bg"></div>
+    
+    <div class="sidebar-header-deco">
+        <div class="deco-line"></div>
+        <small>SYSTEM ONLINE</small>
+        <div class="deco-dots"></div>
+    </div>
             <div class="user-card">
                 <div class="user-avatar"><i class="bi bi-person-fill"></i></div>
                 <h5 class="fw-bold mb-1" id="user-name">Khách Vãng Lai</h5>
@@ -976,6 +157,7 @@
             </div>
 
             <div class="info-box">
+                <div class="info-header">THÔNG SỐ PHIÊN</div>
                 <div class="info-row">
                     <span>Trạng thái</span>
                     <span style="color: var(--success-neon);">● Đang hoạt động</span>
@@ -988,16 +170,17 @@
                     <span>Thời gian dùng</span>
                     <span id="duration">00:00</span>
                 </div>
-                <!-- SỬA PHẦN HIỂN THỊ NÀY -->
                 <div class="info-row">
-                    <span>Thời gian còn</span>
+                    <span>Thời gian còn lại</span>
                     <span id="remaining-time-display" class="text-warning">--:--</span>
+                </div>
+                <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                   <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%;" id="time-progress-bar"></div>
                 </div>
                 <div class="info-row" id="balance-row">
                     <span>Số dư TK</span>
                     <span id="balance">Đang tính...</span>
                 </div>
-                <!-- KẾT THÚC SỬA -->
             </div>
 
             <button class="floating-btn" data-bs-toggle="modal" data-bs-target="#orderModal">
@@ -1009,17 +192,21 @@
         </div>
     </div>
 
-    <!-- MENU MODAL -->
+    <!-- ================= MENU MODAL ================= -->
     <div class="modal fade menu-modal" id="orderModal" tabindex="-1">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" style="max-width: 1200px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fs-4 fw-bold"><i class="bi bi-shop-window me-2 text-warning"></i>Thực Đơn Quán</h5>
+                    <h5 class="modal-title fs-4 fw-bold">
+                        <i class="bi bi-shop-window me-2 text-warning"></i>Thực Đơn Quán
+                    </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="category-sidebar" id="category-sidebar">
-                        <button class="cat-btn active" onclick="filterMenu('all', this)"><i class="bi bi-grid-fill"></i> Tất Cả</button>
+                        <button class="cat-btn active" onclick="filterMenu('all', this)">
+                            <i class="bi bi-grid-fill"></i> Tất Cả
+                        </button>
                     </div>
 
                     <div class="menu-area">
@@ -1028,7 +215,9 @@
                             <input type="text" id="search-menu" class="form-control" placeholder="Tìm món ăn, nước uống...">
                         </div>
                         <div class="menu-grid" id="menu-grid-container">
-                            <div class="text-center w-100 py-5"><div class="spinner-border text-info"></div></div>
+                            <div class="text-center w-100 py-5">
+                                <div class="spinner-border text-info"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -1056,7 +245,8 @@
             </div>
         </div>
     </div>
-     <!-- === CHAT BUTTON & BOX === -->
+
+    <!-- ================= CHAT WIDGET ================= -->
     <div class="chat-widget">
         <button class="chat-toggle-btn" id="chat-toggle">
             <i class="bi bi-chat-dots-fill"></i>
@@ -1072,507 +262,25 @@
                 <div class="chat-msg system">
                     Chào bạn! Cần hỗ trợ gì cứ nhắn tại đây nhé.
                 </div>
-                <!-- Tin nhắn sẽ được thêm vào đây -->
             </div>
             <div class="chat-input-area">
-                <input type="text" id="chat-input" placeholder="Nhập tin nhắn...">
-                <button id="send-chat"><i class="bi bi-send-fill"></i></button>
+                <input type="text" id="chat-input" class="chat-input" placeholder="Nhập tin nhắn...">
+                <button id="send-chat" class="chat-send">
+                    <i class="bi bi-send-fill"></i>
+                </button>
             </div>
         </div>
     </div>
 
-
     <!-- FILE ÂM THANH CẢNH BÁO -->
     <audio id="warning-sound" preload="auto">
-        <!-- Âm thanh chuông báo (bạn có thể thay bằng file trong static) -->
         <source src="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3" type="audio/mpeg">
     </audio>
 
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // --- CONFIG ---
-        const machineId = {{ may.id }};
-        const initialState = "{{ may.trang_thai }}";
-        
-        // Dữ liệu phiên từ server
-        const currentPhienId = {{ phien_id|default:"null" }};
-        const currentCustomerName = "{{ khach_hang_ten|default:'Khách Vãng Lai' }}";
-        const currentStartTime = "{{ thoi_gian_bat_dau|default:'' }}";
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        // --- HELPER: getCookie ---
-        function getCookie(name) {
-            let cookieValue = null;
-            if (document.cookie && document.cookie !== '') {
-                const cookies = document.cookie.split(';');
-                for (let i = 0; i < cookies.length; i++) {
-                    const cookie = cookies[i].trim();
-                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
-            }
-            return cookieValue;
-        }
-        
-        const formatCurrency = (v) => parseInt(v).toLocaleString('vi-VN') + ' VNĐ';
-        const formatTime = (date) => date ? date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'}) : '--:--';
-        const formatDurationHMS = (sec) => {
-            if (sec < 0) return "∞";
-            const h = Math.floor(sec / 3600).toString().padStart(2, '0');
-            const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
-            const s = Math.floor(sec % 60).toString().padStart(2, '0');
-            return `${h}:${m}:${s}`;
-        };
-
-        // --- DOM ELEMENTS ---
-        const lockScreen = document.getElementById('lock-screen');
-        const userNameEl = document.getElementById('user-name');
-        const startTimeEl = document.getElementById('start-time');
-        const durationEl = document.getElementById('duration');
-        const balanceEl = document.getElementById('balance');
-        const remainingTimeEl = document.getElementById('remaining-time-display');
-        
-        // --- CHAT ELEMENTS ---
-        const chatToggle = document.getElementById('chat-toggle');
-        const chatBox = document.getElementById('chat-box');
-        const closeChat = document.getElementById('close-chat');
-        const chatInput = document.getElementById('chat-input');
-        const sendChatBtn = document.getElementById('send-chat');
-        const chatMsgs = document.getElementById('chat-messages');
-        const chatBadge = document.getElementById('chat-badge');
-
-        // --- STATE ---
-        let sessionData = {
-            startTime: currentStartTime ? new Date(currentStartTime) : null,
-            phienId: currentPhienId
-        };
-        let clientState = {
-            remainingSeconds: -1,
-            isPrepaid: false,
-            lastWarningMinute: -1
-        };
-        
-        let cart = {};
-        let menuItems = [];
-
-        // --- VIEW LOGIC ---
-        function updateLockState(isLocked) {
-            if (isLocked) {
-                lockScreen.style.transform = "translateY(0)";
-                document.title = "MÁY ĐANG KHÓA";
-                document.getElementById('login-form-container')?.classList.remove('d-none');
-                document.getElementById('login-loading')?.classList.add('d-none');
-                document.getElementById('login-password').value = '';
-            } else {
-                lockScreen.style.transform = "translateY(-100%)";
-                document.title = "Máy Trạm - " + currentCustomerName;
-                if(sessionData.startTime) startTimeEl.textContent = formatTime(sessionData.startTime);
-            }
-        }
-
-        if (initialState === 'DANG_SU_DUNG') {
-            userNameEl.textContent = currentCustomerName;
-            updateLockState(false);
-        }
-
-        // --- HÀM PHÁT CẢNH BÁO ---
-        function playWarning(message) {
-            const audio = document.getElementById('warning-sound');
-            if(audio) {
-                audio.currentTime = 0;
-                audio.play().catch(e => console.log("Autoplay blocked:", e));
-            }
-            
-            const toastHtml = `
-                <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 9999">
-                    <div class="toast show align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
-                        <div class="d-flex">
-                            <div class="toast-body fs-5 fw-bold">
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i> ${message}
-                            </div>
-                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.body.insertAdjacentHTML('beforeend', toastHtml);
-            setTimeout(() => {
-                const toasts = document.querySelectorAll('.toast-container');
-                toasts.forEach(t => t.remove());
-            }, 5000);
-        }
-
-        // --- LOGIC CHAT ---
-        chatToggle.addEventListener('click', () => {
-            chatBox.classList.remove('d-none');
-            chatToggle.classList.add('d-none');
-            chatBadge.classList.add('d-none');
-            scrollToBottom();
-        });
-
-        closeChat.addEventListener('click', () => {
-            chatBox.classList.add('d-none');
-            chatToggle.classList.remove('d-none');
-        });
-
-        function sendMessage() {
-            const msg = chatInput.value.trim();
-            if (!msg) return;
-            socket.send(JSON.stringify({
-                action: 'CHAT_CLIENT_TO_SERVER',
-                message: msg
-            }));
-            chatInput.value = '';
-        }
-
-        sendChatBtn.addEventListener('click', sendMessage);
-        chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') sendMessage(); });
-
-        function appendMessage(msg, type) {
-            const div = document.createElement('div');
-            div.className = `chat-msg ${type}`;
-            div.textContent = msg;
-            chatMsgs.appendChild(div);
-            scrollToBottom();
-        }
-
-        function scrollToBottom() {
-            chatMsgs.scrollTop = chatMsgs.scrollHeight;
-        }
- // 👇👇👇 CHÈN HÀM NÀY VÀO ĐÂY 👇👇👇
-        async function loadChatHistory() {
-            try {
-                // Gọi API lấy lịch sử
-                const response = await fetch(`/api/chat/history/${machineId}/`);
-                if (!response.ok) return;
-                
-                const history = await response.json();
-                
-                // Nếu có lịch sử thì xóa tin nhắn mặc định đi
-                if (history.length > 0) {
-                    chatMsgs.innerHTML = ''; 
-                    // Thêm lại tin nhắn chào mừng hệ thống (nếu muốn)
-                    const sysDiv = document.createElement('div');
-                    sysDiv.className = 'chat-msg system';
-                    sysDiv.textContent = 'Chào bạn! Cần hỗ trợ gì cứ nhắn tại đây nhé.';
-                    chatMsgs.appendChild(sysDiv);
-                }
-
-                // Duyệt qua từng tin nhắn và hiển thị
-                history.forEach(msg => {
-                    // is_tu_nhan_vien = true (NV gửi) -> 'received' (màu hồng/trắng)
-                    // is_tu_nhan_vien = false (Khách gửi) -> 'sent' (màu xanh)
-                    const type = msg.is_tu_nhan_vien ? 'received' : 'sent';
-                    appendMessage(msg.noi_dung, type);
-                });
-                
-                scrollToBottom();
-            } catch (e) {
-                console.error("Lỗi load chat history:", e);
-            }
-        }
-        // 👆👆👆 KẾT THÚC CHÈN 👆👆👆
-
-        // --- LOGIC ĐĂNG NHẬP ---
-        const btnLogin = document.getElementById('btn-client-login');
-        const loginError = document.getElementById('login-error');
-        
-        async function handleClientLogin() {
-            const username = document.getElementById('login-username').value.trim();
-            const password = document.getElementById('login-password').value.trim();
-
-            if (!username || !password) {
-                loginError.textContent = "Vui lòng nhập đầy đủ thông tin.";
-                return;
-            }
-
-            loginError.textContent = "";
-            document.getElementById('login-form-container').classList.add('d-none');
-            document.getElementById('login-loading').classList.remove('d-none');
-
-            try {
-                const res = await fetch(`/pos/api/client/${machineId}/login/`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: JSON.stringify({ username, password })
-                });
-
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error || "Đăng nhập thất bại");
-            } catch (e) {
-                loginError.textContent = e.message;
-                document.getElementById('login-form-container').classList.remove('d-none');
-                document.getElementById('login-loading').classList.add('d-none');
-            }
-        }
-
-        if(btnLogin) {
-            btnLogin.addEventListener('click', handleClientLogin);
-            document.getElementById('login-password').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') handleClientLogin();
-            });
-        }
-
-        // --- LOGIC ĐĂNG XUẤT ---
-        const btnLogout = document.getElementById('btn-logout');
-        if(btnLogout) {
-            btnLogout.addEventListener('click', async () => {
-                if(!confirm("Bạn có chắc muốn Đăng xuất / Trả máy?")) return;
-                try {
-                    const res = await fetch(`/pos/api/client/${machineId}/logout/`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': getCookie('csrftoken')
-                        }
-                    });
-                    if(!res.ok) {
-                        const data = await res.json();
-                        throw new Error(data.error);
-                    }
-                } catch(e) {
-                    alert("Lỗi đăng xuất: " + e.message);
-                }
-            });
-        }
-
-        // --- WEBSOCKET ---
-        const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-        const wsUrl = wsProtocol + window.location.host + "/ws/client/" + machineId + "/";
-        const socket = new WebSocket(wsUrl);
-
-        socket.onmessage = function(e) {
-            const data = JSON.parse(e.data);
-            
-            // --- XỬ LÝ TRẠNG THÁI MÁY ---
-            if (data.action === 'UNLOCK') {
-                userNameEl.textContent = data.customer;
-                sessionData.startTime = new Date();
-                sessionData.phienId = data.phien_id;
-                startTimeEl.textContent = formatTime(sessionData.startTime);
-                updateLockState(false);
-                loadMenu();
-                
-                // Reset state
-                clientState.remainingSeconds = -1;
-                clientState.lastWarningMinute = -1;
-                clientState.isPrepaid = false;
-            } 
-            else if (data.action === 'LOCK') {
-                updateLockState(true);
-                sessionData = { startTime: null, phienId: null };
-                if(data.reason) alert(data.reason);
-            }
-            else if (data.action === 'UPDATE_STATUS') {
-                if (data.balance === "N/A") {
-                    balanceEl.innerText = "Trả Sau";
-                    balanceEl.className = "text-success fw-bold";
-                    clientState.isPrepaid = false;
-                    clientState.remainingSeconds = -1;
-                } else {
-                    balanceEl.innerText = formatCurrency(data.balance);
-                    balanceEl.className = "text-info fw-bold";
-                    clientState.isPrepaid = true;
-                    clientState.remainingSeconds = data.remaining_seconds;
-                }
-            }
-            
-            // --- XỬ LÝ TIN NHẮN CHAT ---
-            else if (data.action === 'NEW_CHAT_MESSAGE') {
-                if (data.is_staff) {
-                    appendMessage(data.message, 'received');
-                    playWarning("Có tin nhắn mới từ nhân viên");
-                    
-                    if(chatBox.classList.contains('d-none')) {
-                        chatBadge.classList.remove('d-none');
-                    }
-                } else {
-                    appendMessage(data.message, 'sent');
-                }
-            }
-        };
-
-        // --- ĐỒNG HỒ CLIENT (Chạy mỗi giây) ---
-        setInterval(() => {
-            // 1. Thời gian sử dụng (tăng dần)
-            if (sessionData.startTime) {
-                const diff = Math.floor((new Date() - sessionData.startTime) / 1000);
-                const h = Math.floor(diff / 3600).toString().padStart(2, '0');
-                const m = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');
-                durationEl.textContent = `${h}:${m}`;
-            }
-
-            // 2. Đếm ngược thời gian còn lại (giảm dần)
-            if (clientState.isPrepaid && clientState.remainingSeconds > 0) {
-                clientState.remainingSeconds--;
-                remainingTimeEl.textContent = formatDurationHMS(clientState.remainingSeconds);
-                
-                if(clientState.remainingSeconds < 300) {
-                    remainingTimeEl.className = "text-danger fw-bold blink"; 
-                } else {
-                    remainingTimeEl.className = "text-warning";
-                }
-
-                const minutesLeft = Math.floor(clientState.remainingSeconds / 60);
-                if (minutesLeft !== clientState.lastWarningMinute) {
-                    if (minutesLeft === 10) {
-                        playWarning("Sắp hết giờ: Còn 10 phút!");
-                        clientState.lastWarningMinute = 10;
-                    }
-                    else if (minutesLeft === 5) {
-                        playWarning("Cảnh báo: Còn 5 phút!");
-                        clientState.lastWarningMinute = 5;
-                    }
-                    else if (minutesLeft === 1) {
-                        playWarning("Sắp tắt máy: Còn 1 phút! Vui lòng nạp thêm.");
-                        clientState.lastWarningMinute = 1;
-                    }
-                }
-            } else if (!clientState.isPrepaid) {
-                remainingTimeEl.textContent = "∞";
-                remainingTimeEl.className = "text-success";
-            } else if (clientState.isPrepaid && clientState.remainingSeconds <= 0) {
-                remainingTimeEl.textContent = "00:00:00";
-                remainingTimeEl.className = "text-danger fw-bold";
-            }
-        }, 1000);
-
-        // --- MENU & ORDER LOGIC ---
-        async function loadMenu() {
-            const menuGrid = document.getElementById('menu-grid-container');
-            const catSidebar = document.getElementById('category-sidebar');
-            try {
-                let res = await fetch('/api/menu/');
-                if(res.status === 404) res = await fetch('/pos/api/menu/');
-                if(!res.ok) throw new Error("Lỗi tải menu");
-                menuItems = await res.json();
-                
-                const cats = new Set(menuItems.map(i => i.danh_muc));
-                let html = `<button class="cat-btn active" onclick="filterMenu('all', this)"><i class="bi bi-grid-fill"></i> Tất Cả</button>`;
-                cats.forEach(cat => {
-                    html += `<button class="cat-btn" onclick="filterMenu('${cat}', this)"><i class="bi bi-tag-fill"></i> ${cat}</button>`;
-                });
-                catSidebar.innerHTML = html;
-                renderMenu(menuItems);
-            } catch (e) {
-                menuGrid.innerHTML = '<p class="text-danger text-center pt-5">Lỗi kết nối menu.</p>';
-            }
-        }
-
-        window.filterMenu = function(cat, btn) {
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            if(btn) btn.classList.add('active');
-            const filtered = (cat === 'all') ? menuItems : menuItems.filter(i => i.danh_muc === cat);
-            renderMenu(filtered);
-        }
-
-        function renderMenu(items) {
-            const menuGrid = document.getElementById('menu-grid-container');
-            menuGrid.innerHTML = '';
-            items.forEach(item => {
-                let img = item.hinh_anh || 'https://placehold.co/300x200/1e293b/FFFFFF?text=Món+Ngon';
-                menuGrid.innerHTML += `
-                    <div class="menu-item" onclick="addToCart(${item.id})">
-                        <img src="${img}" class="menu-img" loading="lazy">
-                        <div class="menu-info">
-                            <div class="menu-name" title="${item.ten_mon}">${item.ten_mon}</div>
-                            <div class="menu-price">${formatCurrency(item.don_gia)}</div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-        
-        window.addToCart = function(id) {
-            if (!cart[id]) {
-                const item = menuItems.find(i => i.id === id);
-                cart[id] = { ...item, qty: 1 };
-            } else {
-                cart[id].qty++;
-            }
-            updateCartUI();
-        };
-
-        window.changeQty = function(id, delta) {
-            if(cart[id]) {
-                cart[id].qty += delta;
-                if(cart[id].qty <= 0) delete cart[id];
-                updateCartUI();
-            }
-        }
-
-        function updateCartUI() {
-            const currentCartEl = document.getElementById('current-cart');
-            currentCartEl.innerHTML = '';
-            let total = 0;
-            
-            Object.values(cart).forEach(item => {
-                total += item.don_gia * item.qty;
-                currentCartEl.innerHTML += `
-                    <div class="cart-item">
-                        <div style="flex:1">
-                            <div class="fw-bold text-white">${item.ten_mon}</div>
-                            <div class="text-warning small">${formatCurrency(item.don_gia)}</div>
-                        </div>
-                        <div class="d-flex align-items-center gap-2">
-                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                            <span class="fw-bold text-white" style="width:20px; text-align:center">${item.qty}</span>
-                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                        </div>
-                    </div>
-                `;
-            });
-            document.getElementById('cart-total').textContent = formatCurrency(total);
-            document.getElementById('cart-count').textContent = Object.keys(cart).length;
-        }
-
-        document.getElementById('btn-send-order').addEventListener('click', async function() {
-            if (Object.keys(cart).length === 0) return alert("Giỏ hàng trống!");
-            if (!sessionData.phienId) return alert("Lỗi phiên! Vui lòng tải lại trang.");
-
-            const btn = this;
-            btn.disabled = true;
-            btn.innerHTML = 'Đang gửi...';
-
-            try {
-                const res = await fetch('/api/order/tao-moi/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: JSON.stringify({
-                        items: Object.values(cart).map(i => ({ id: i.id, so_luong: i.qty })),
-                        loai_don_hang: 'GHI_NO',
-                        phien_id: sessionData.phienId
-                    })
-                });
-                const data = await res.json();
-                if(!res.ok) throw new Error(data.error);
-                
-                alert("✅ Đã gửi yêu cầu thành công!");
-                cart = {}; updateCartUI();
-                const modal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
-                modal.hide();
-                
-            } catch (e) {
-                alert("❌ " + e.message);
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-send-fill me-2"></i> Gửi Yêu Cầu';
-            }
-        });
-        
-
-        // Auto load menu
-        document.getElementById('orderModal').addEventListener('show.bs.modal', () => {
-            if(menuItems.length === 0) loadMenu();
-        });
-loadChatHistory(); 
-    </script>   
+    <!-- Client Screen JS -->
+    <script src="{% static 'js/client_screen.js' %}"></script>
 </body>
 </html>
