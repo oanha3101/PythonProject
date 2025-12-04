@@ -10,7 +10,7 @@ from decimal import Decimal, InvalidOperation
 from django.urls import reverse_lazy 
 from django.utils import timezone
 from django.db import IntegrityError, transaction
-from django.db.models import Sum, Prefetch, F
+from django.db.models import Sum, Prefetch, F, Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
@@ -18,13 +18,13 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.authentication import SessionAuthentication, BasicAuthentication
-from asgiref.sync import async_to_sync, sync_to_async
-from rest_framework.permissions import AllowAny 
 
+from rest_framework.permissions import AllowAny 
+from .utils import update_menu_item_availability_by_ingredient # <<< THAY ĐỔI DÒNG IMPORT NÀY
 # Imports từ các app khác
 from accounts import models
 from accounts.models import TaiKhoan
-from dashboard.api_views import DashboardSummaryAPIView
+
 from quanly.admin import DonHangDichVuAdmin
 from .permissions import IsNhanVien
 
@@ -48,6 +48,7 @@ from .serializers import (
 # -----------------------------------------------------------------------------
 # 1. HÀM HELPER VÀ DECORATOR (Đã FIX)
 # -----------------------------------------------------------------------------
+# Gần các hàm helper khác
 
 def get_nhan_vien_object(request):
     """Lấy đối tượng NhanVien liên kết với user đang login (raise 404 nếu không tồn tại)."""
@@ -59,7 +60,32 @@ def get_current_shift(nhan_vien):
         return CaLamViec.objects.get(nhan_vien=nhan_vien, trang_thai=CaLamViec.TrangThai.DANG_DIEN_RA)
     except CaLamViec.DoesNotExist:
         return None
-
+def update_menu_item_availability_by_ingredient(nguyen_lieu_id):
+    """
+    Cập nhật trạng thái 'is_available' của các MenuItem dựa trên
+    số lượng tồn kho của một nguyên liệu cụ thể.
+    """
+    try:
+        nguyen_lieu = NguyenLieu.objects.get(pk=nguyen_lieu_id)
+        
+        # Tìm tất cả các món ăn có sử dụng nguyên liệu này
+        items_to_check = MenuItem.objects.filter(dinh_luong__nguyen_lieu=nguyen_lieu).distinct().prefetch_related('dinh_luong__nguyen_lieu')
+        
+        for item in items_to_check:
+            # Giả định món ăn có thể làm được
+            can_be_made = True
+            # Kiểm tra TẤT CẢ các nguyên liệu của món ăn này
+            for dinh_luong in item.dinh_luong.all():
+                if dinh_luong.nguyen_lieu.so_luong_ton < dinh_luong.so_luong_can:
+                    can_be_made = False
+                    break # Chỉ cần một nguyên liệu thiếu là đủ để dừng
+            
+            # Chỉ cập nhật vào database nếu trạng thái có thay đổi
+            if item.is_available != can_be_made:
+                item.is_available = can_be_made
+                item.save(update_fields=['is_available'])
+    except NguyenLieu.DoesNotExist:
+        pass
 @sync_to_async
 def create_inventory_notification_if_needed(nguyen_lieu_id, nguong_canh_bao=10):
     """Kiểm tra tồn kho và tạo thông báo mới nếu dưới ngưỡng."""
@@ -205,10 +231,11 @@ def _validate_and_apply_topup_promotion(ma_khuyen_mai, so_tien_nap_goc, khach_ha
     return bonus_amount, "Áp dụng khuyến mãi nạp tiền thành công.", promotion
 
 # <<< THÊM API VIEW MỚI ĐỂ LẤY DANH SÁCH MÃ KHUYẾN MÃI NẠP TIỀN HỢP LỆ >>>
+# <<< THAY THẾ TOÀN BỘ CLASS NÀY >>>
 class GetActiveTopupPromotionsAPIView(generics.ListAPIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
-    serializer_class = KhuyenMaiSerializer # Sử dụng lại serializer KhuyenMai
+    serializer_class = KhuyenMaiSerializer
 
     def get_queryset(self):
         current_time = timezone.now()
@@ -219,23 +246,18 @@ class GetActiveTopupPromotionsAPIView(generics.ListAPIView):
             ngay_ket_thuc__gte=current_time
         )
         
-        # Lọc theo ngày trong tuần nếu có chu kỳ HANG_TUAN
-        # NOTE: Logic này cần KhachHang object để kiểm tra luot_su_dung_toi_da_moi_khach,
-        # nhưng ListAPIView không có pk của KhachHang. 
-        # Chúng ta sẽ kiểm tra luot_su_dung_toi_da_moi_khach ở frontend hoặc khi check_topup_promotion cụ thể.
-        # Ở đây chỉ lọc các mã có thể áp dụng dựa trên thời gian.
         current_day_of_week = current_time.isoweekday()
+        
+        # <<< SỬA LẠI CÂU LỆNH FILTER Ở ĐÂY (BỎ "models.") >>>
         queryset = queryset.filter(
-            models.Q(chu_ky_lap_lai='MOT_LAN') | 
-            models.Q(chu_ky_lap_lai='HANG_NGAY') | 
+            Q(chu_ky_lap_lai='MOT_LAN') | 
+            Q(chu_ky_lap_lai='HANG_NGAY') | 
             (
-                models.Q(chu_ky_lap_lai='HANG_TUAN') & 
-                models.Q(ngay_trong_tuan__contains=str(current_day_of_week)) # Kiểm tra nếu ngày hiện tại nằm trong chuỗi
+                Q(chu_ky_lap_lai='HANG_TUAN') & 
+                Q(ngay_trong_tuan__contains=str(current_day_of_week))
             )
-            # Thêm logic cho HANG_THANG nếu cần
         )
-        return queryset.order_by('-gia_tri') # Sắp xếp ưu tiên mã có giá trị cao
-
+        return queryset.order_by('-gia_tri')
 # <<< KẾT THÚC THÊM API VIEW MỚI >>>
 # <<< KẾT THÚC HÀM HELPER MỚI >>>
 # -----------------------------------------------------------------------------
@@ -333,6 +355,7 @@ class MoMayAPIView(APIView):
     
     @transaction.atomic
     def post(self, request, pk, format=None):
+        from dashboard.api_views import DashboardSummaryAPIView
         nhan_vien = get_nhan_vien_object(request) # Gọi Helper
         ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
         if not ca_hien_tai:
@@ -421,98 +444,7 @@ class ChiTietPhienAPIView(generics.RetrieveAPIView):
     lookup_field = 'pk'
     # FIX: Bỏ dấu nháy đơn thừa
     queryset = PhienSuDung.objects.filter(trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA).prefetch_related('cac_don_hang__chi_tiet__mon')
-
-class KetThucPhienAPIView(APIView):
-    authentication_classes = [SessionAuthentication, BasicAuthentication]
-    permission_classes = [IsNhanVien]
-    
-    @transaction.atomic
-    def post(self, request, pk, format=None):
-        
-        nhan_vien = get_nhan_vien_object(request) # Gọi Helper
-        ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
-        
-        if not ca_hien_tai:
-            return Response({'error': 'Không có ca làm việc đang hoạt động.'}, status=status.HTTP_400_BAD_REQUEST)
-
-        try:
-            # FIX: Bỏ dấu nháy đơn thừa trong query
-            phien = PhienSuDung.objects.select_for_update().select_related(
-                'may__loai_may', 'khach_hang__tai_khoan'
-            ).get(pk=pk, trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA)
-
-            if phien.ca_lam_viec != ca_hien_tai:
-                return Response({'error': 'Bạn không có quyền xử lý phiên này.'}, status=status.HTTP_403_FORBIDDEN) 
-
-            phien.thoi_gian_ket_thuc = timezone.now()
-            duration_seconds = (phien.thoi_gian_ket_thuc - phien.thoi_gian_bat_dau).total_seconds()
-            duration_hours = Decimal(duration_seconds) / Decimal(3600)
-
-            tien_gio = duration_hours * phien.may.loai_may.don_gia_gio
-            don_hang_chua_tt = phien.cac_don_hang.filter(da_thanh_toan=False)
-            tien_dich_vu = don_hang_chua_tt.aggregate(total=Sum('tong_tien'))['total'] or Decimal('0.00')
-            tong_cong = tien_gio + tien_dich_vu
-
-            hoa_don = HoaDon.objects.create(
-                phien_su_dung=phien, ca_lam_viec=ca_hien_tai,
-                tong_tien_gio=tien_gio, tong_tien_dich_vu=tien_dich_vu,
-                tong_cong=tong_cong, da_thanh_toan=True
-            )
-
-            khach_hang = phien.khach_hang
-            if khach_hang:
-                if khach_hang.so_du < tong_cong:
-                    transaction.set_rollback(True)
-                    return Response({
-                        'error': f'Số dư của khách hàng "{khach_hang.username}" không đủ. '
-                                 f'Cần {tong_cong:,.0f} VNĐ nhưng chỉ có {khach_hang.so_du:,.0f} VNĐ.'
-                    }, status=status.HTTP_400_BAD_REQUEST)
-
-                KhachHang.objects.filter(pk=khach_hang.pk).update(so_du=F('so_du') - tong_cong)
-                GiaoDichTaiChinh.objects.create(
-                    ca_lam_viec=ca_hien_tai, hoa_don=hoa_don, khach_hang=khach_hang,
-                    loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
-                    so_tien=tong_cong
-                )
-            else:
-                GiaoDichTaiChinh.objects.create(
-                    ca_lam_viec=ca_hien_tai, hoa_don=hoa_don,
-                    loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
-                    so_tien=tong_cong
-                )
-
-            don_hang_chua_tt.update(da_thanh_toan=True)
-            phien.may.trang_thai = May.TrangThai.TRONG
-            phien.may.save()
-            phien.trang_thai = PhienSuDung.TrangThai.DA_KET_THUC
-            phien.save()
-            
-            # 👇 THÊM ĐOẠN NÀY ĐỂ BÁO MÁY TRẠM KHÓA LẠI 👇
-            channel_layer = get_channel_layer()
-            async_to_sync(channel_layer.group_send)(
-                f"machine_{phien.may.id}",
-                {
-                    "type": "machine_signal",
-                    "data": {"action": "LOCK"}
-                }
-            )
-            # 👆 KẾT THÚC THÊM 👆
-
-            # Logic WebSockets
-            channel_layer = get_channel_layer()
-            new_summary_data = DashboardSummaryAPIView().calculate_summary() 
-            async_to_sync(channel_layer.group_send)(
-                "dashboard_summary",
-                {"type": "send_summary_update", "data": new_summary_data},
-            )
-            
-            return Response({
-                'success': 'Thanh toán thành công!',
-                'hoa_don': {'id': hoa_don.id, 'tong_tien': hoa_don.tong_cong}
-            })
-            
-        except PhienSuDung.DoesNotExist:
-            return Response({'error': 'Không tìm thấy phiên đang chạy hoặc đã được xử lý.'}, status=status.HTTP_404_NOT_FOUND)
+# quanly/api_views.py
 
 class KetThucCaAPIView(APIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
@@ -520,20 +452,24 @@ class KetThucCaAPIView(APIView):
     
     @transaction.atomic
     def post(self, request, format=None):
-        
-        nhan_vien = get_nhan_vien_object(request) # Gọi Helper
-        ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
+        nhan_vien = get_nhan_vien_object(request)
+        ca_hien_tai = get_current_shift(nhan_vien)
         
         if not ca_hien_tai:
             return Response({'error': 'Không có ca nào đang diễn ra để kết thúc.'}, status=status.HTTP_404_NOT_FOUND)
 
+        # Lấy dữ liệu mới từ request
         tien_mat_cuoi_ca_str = request.data.get('tien_mat_cuoi_ca', '0')
+        tien_chi_str = request.data.get('tong_tien_chi', '0') # <<< LẤY TIỀN CHI
+        ghi_chu = request.data.get('ghi_chu_ca', '')          # <<< LẤY GHI CHÚ
+
         try:
             tien_mat_cuoi_ca_nv_nhap = Decimal(tien_mat_cuoi_ca_str)
+            tong_tien_chi = Decimal(tien_chi_str) if tien_chi_str else Decimal('0') # <<< CHUYỂN ĐỔI TIỀN CHI
         except (InvalidOperation, ValueError):
-            return Response({'error': 'Số tiền mặt cuối ca không hợp lệ.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Số tiền nhập vào không hợp lệ.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Logic tính toán chênh lệch
+        # Tính toán doanh thu từ các giao dịch
         giao_dich_thu_tien = GiaoDichTaiChinh.objects.filter(
             ca_lam_viec=ca_hien_tai,
             loai_giao_dich__in=[
@@ -544,64 +480,76 @@ class KetThucCaAPIView(APIView):
         )
         tong_doanh_thu_he_thong = giao_dich_thu_tien.aggregate(total=Sum('so_tien'))['total'] or Decimal('0.00')
 
-        tien_mat_ly_thuyet = ca_hien_tai.tien_mat_ban_dau + tong_doanh_thu_he_thong
+        # <<< CẬP NHẬT CÔNG THỨC TÍNH CHÊNH LỆCH >>>
+        tien_mat_ly_thuyet = ca_hien_tai.tien_mat_ban_dau + tong_doanh_thu_he_thong - tong_tien_chi
         chenh_lech = tien_mat_cuoi_ca_nv_nhap - tien_mat_ly_thuyet
 
+        # Lưu tất cả dữ liệu vào model
         ca_hien_tai.thoi_gian_ket_thuc_thuc_te = timezone.now()
         ca_hien_tai.trang_thai = CaLamViec.TrangThai.DA_KET_THUC
         ca_hien_tai.tien_mat_cuoi_ca = tien_mat_cuoi_ca_nv_nhap
         ca_hien_tai.tong_doanh_thu_he_thong = tong_doanh_thu_he_thong
+        ca_hien_tai.tong_tien_chi = tong_tien_chi # <<< LƯU TIỀN CHI
+        ca_hien_tai.ghi_chu_ca = ghi_chu         # <<< LƯU GHI CHÚ
         ca_hien_tai.chenh_lech = chenh_lech
         ca_hien_tai.save()
 
-        # Logic tạo cảnh báo chênh lệch tiền
+        # ... (Phần logic tạo thông báo giữ nguyên) ...
         nguong_chenh_lech = Decimal('50000.00')
-        
         if abs(chenh_lech) >= nguong_chenh_lech:
             from django.contrib.auth import get_user_model
             TaiKhoan = get_user_model()
-            
             loai_chenh_lech = "THIẾU" if chenh_lech < 0 else "THỪA"
-            admin_users = TaiKhoan.objects.filter(is_staff=True)
-            
+            admin_users = TaiKhoan.objects.filter(is_staff=True, loai_tai_khoan='ADMIN')
             for admin in admin_users:
                 ThongBao.objects.create(
                     nguoi_nhan=admin,
-                    tieu_de=f"CẢNH BÁO TIỀN: Ca {ca_hien_tai.nhan_vien.tai_khoan.username} có chênh lệch {loai_chenh_lech}",
-                    noi_dung=f"Ca làm việc kết thúc lúc {timezone.localtime(ca_hien_tai.thoi_gian_ket_thuc_thuc_te).strftime('%H:%M')} có chênh lệch {loai_chenh_lech}: {abs(chenh_lech):,.0f} VNĐ.",
+                    tieu_de=f"CẢNH BÁO TIỀN: Ca của {ca_hien_tai.nhan_vien.tai_khoan.username} chênh lệch {loai_chenh_lech}",
+                    noi_dung=f"Ca làm việc kết thúc lúc {timezone.localtime(ca_hien_tai.thoi_gian_ket_thuc_thuc_te).strftime('%H:%M')} có chênh lệch {abs(chenh_lech):,.0f} VNĐ. Ghi chú: {ghi_chu}",
                     loai_canh_bao='TIEN',
                     link_xu_ly=reverse_lazy('dashboard_reports') 
                 )
-                
-        # Logic WebSockets
-        channel_layer = get_channel_layer()
-        async_to_sync(channel_layer.group_send)(
-            "dashboard_summary",
-            {"type": "new_notification_signal"},
-        )
+            
+            # Gửi tín hiệu websocket để admin nhận thông báo real-time
+            channel_layer = get_channel_layer()
+            async_to_sync(channel_layer.group_send)(
+                "dashboard_summary",
+                {"type": "new_notification_signal"},
+            )
         
         serializer = CaLamViecSerializer(ca_hien_tai)
         return Response(serializer.data, status=status.HTTP_200_OK)
-
 # quanly/api_views.py
 
 # ... (các imports và hàm helper giữ nguyên)
 
 # quanly/api_views.py (Trong class TaoDonHangAPIView)
+# quanly/api_views.py
 
+# ... (các import khác giữ nguyên)
+
+# <<< THAY THẾ TOÀN BỘ CLASS NÀY >>>
+# quanly/api_views.py
+
+# ... (các import và các class khác giữ nguyên)
+
+# <<< THAY THẾ TOÀN BỘ CLASS NÀY BẰNG PHIÊN BẢN ĐÃ SỬA >>>
 class TaoDonHangAPIView(APIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
     
     @transaction.atomic
     def post(self, request, format=None):
-        nhan_vien = get_nhan_vien_object(request) # Gọi Helper
-        ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
+        # Đảm bảo import local được đặt đúng chỗ
+        from dashboard.api_views import DashboardSummaryAPIView
+
+        nhan_vien = get_nhan_vien_object(request)
+        ca_hien_tai = get_current_shift(nhan_vien)
         if not ca_hien_tai:
             return Response({'error': 'Không có ca làm việc đang hoạt động.'}, status=status.HTTP_400_BAD_REQUEST)
 
         items = request.data.get('items')
-        loai_don_hang_request = request.data.get('loai_don_hang') # GHI_NO hoặc BAN_LE
+        loai_don_hang_request = request.data.get('loai_don_hang')
         phien_id = request.data.get('phien_id')
         ma_khuyen_mai = request.data.get('ma_khuyen_mai', None)
 
@@ -609,139 +557,133 @@ class TaoDonHangAPIView(APIView):
             return Response({'error': 'Dữ liệu gửi lên không hợp lệ (items/loai_don_hang).'}, status=status.HTTP_400_BAD_REQUEST)
 
         phien_su_dung = None
-        khach_hang_order = None 
-        
-        # --- KHỞI TẠO CÁC BIẾN ĐIỀU KHIỂN LUỒNG ---
-        is_paid = (loai_don_hang_request == DonHangDichVu.LoaiDonHang.BAN_LE)
-        final_loai_don_hang = loai_don_hang_request
-        # --- KẾT THÚC KHỞI TẠO ---
-
-        # 1. XÁC ĐỊNH PHIÊN SỬ DỤNG VÀ HÌNH THỨC THANH TOÁN
         if phien_id:
             try:
                 phien_su_dung = PhienSuDung.objects.select_related('khach_hang__tai_khoan').get(pk=phien_id, trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA)
             except PhienSuDung.DoesNotExist:
                 return Response({'error': 'Phiên sử dụng không tồn tại hoặc đã kết thúc.'}, status=status.HTTP_404_NOT_FOUND)
+        
+        is_paid = (loai_don_hang_request == DonHangDichVu.LoaiDonHang.BAN_LE) and not phien_su_dung
+        final_loai_don_hang = DonHangDichVu.LoaiDonHang.GHI_NO if phien_su_dung else loai_don_hang_request
+
+        # 1. TÍNH TOÁN NHU CẦU VÀ KIỂM TRA TỒN KHO
+        item_ids = [item['id'] for item in items]
+        menu_items_qs = MenuItem.objects.filter(id__in=item_ids).prefetch_related('dinh_luong__nguyen_lieu')
+        menu_items_lookup = {item.id: item for item in menu_items_qs}
+
+        required_inventory = {}
+        for item_data in items:
+            mon = menu_items_lookup.get(item_data.get('id'))
+            if not mon: continue
             
-            khach_hang_order = phien_su_dung.khach_hang 
+            so_luong_ban = int(item_data.get('so_luong', 0))
+            if so_luong_ban <= 0: continue
             
-            # Order trong phiên LUÔN là Ghi Nợ (chưa thanh toán)
-            is_paid = False # <-- Đảm bảo là False nếu có phiên
-            final_loai_don_hang = DonHangDichVu.LoaiDonHang.GHI_NO
+            for dinh_luong in mon.dinh_luong.all():
+                nl_id = dinh_luong.nguyen_lieu.id
+                so_luong_can = dinh_luong.so_luong_can * so_luong_ban
+                required_inventory[nl_id] = required_inventory.get(nl_id, 0) + so_luong_can
+
+        if required_inventory:
+            nguyen_lieu_trong_kho = NguyenLieu.objects.filter(id__in=required_inventory.keys())
+            nl_lookup = {nl.id: nl for nl in nguyen_lieu_trong_kho}
             
-        else: 
-            # Order Bán lẻ Thuần túy (KHÔNG CÓ PHIÊN)
-            is_paid = (loai_don_hang_request == DonHangDichVu.LoaiDonHang.BAN_LE) # <-- GIỮ NGUYÊN LOGIC BAN ĐẦU: Bán lẻ = is_paid=True
-            final_loai_don_hang = loai_don_hang_request
-        # 2. XỬ LÝ KHUYẾN MÃI
-        promotion_obj, tong_tien_thuc_te_cho_dh, total_after_discount, applied_discount_amount, promo_message = \
+            for nl_id, quantity_needed in required_inventory.items():
+                nguyen_lieu = nl_lookup.get(nl_id)
+                if not nguyen_lieu or nguyen_lieu.so_luong_ton < quantity_needed:
+                    ten_nl_het = nguyen_lieu.ten_nguyen_lieu if nguyen_lieu else f"ID {nl_id}"
+                    transaction.set_rollback(True)
+                    return Response(
+                        {'error': f'Không đủ hàng trong kho: "{ten_nl_het}" đã hết hoặc không đủ số lượng.'},
+                        status=status.HTTP_400_BAD_REQUEST
+                    )
+
+        # Xử lý khuyến mãi
+        promotion_obj, tong_tien_goc, total_after_discount, applied_discount_amount, promo_message = \
             _validate_and_calculate_promotion(ma_khuyen_mai, items)
         
         if ma_khuyen_mai and not promotion_obj:
             return Response({'error': promo_message}, status=status.HTTP_400_BAD_REQUEST)
         
-        final_order_amount = tong_tien_thuc_te_cho_dh - applied_discount_amount
-        
-        # 3. KIỂM TRA ITEM VÀ TRỪ KHO (TẠO CHI TIẾT)
-        item_ids = [item['id'] for item in items]
-        menu_items_qs = MenuItem.objects.filter(id__in=item_ids).prefetch_related('dinh_luong__nguyen_lieu')
-        menu_items = {item.id: item for item in menu_items_qs}
+        # Tạo Chi Tiết Đơn Hàng
         chi_tiet_don_hang_list = []
-
         for item_data in items:
-            mon = menu_items.get(item_data.get('id'))
+            mon = menu_items_lookup.get(item_data.get('id'))
             if not mon: continue
-
             so_luong_ban = int(item_data.get('so_luong', 0))
-            if so_luong_ban <= 0: continue
-
-            thanh_tien = mon.don_gia * so_luong_ban
-            chi_tiet_don_hang_list.append(
-                ChiTietDonHang(don_hang=None, mon=mon, so_luong=so_luong_ban, thanh_tien=thanh_tien)
-            )
-            
-            # Trừ kho nguyên liệu
-            for dinh_luong in mon.dinh_luong.all():
-                nguyen_lieu_id = dinh_luong.nguyen_lieu.pk
-                so_luong_tru = dinh_luong.so_luong_can * so_luong_ban
-                
-                NguyenLieu.objects.filter(pk=nguyen_lieu_id).update(
-                    so_luong_ton=F('so_luong_ton') - so_luong_tru
+            if so_luong_ban > 0:
+                thanh_tien = mon.don_gia * so_luong_ban
+                chi_tiet_don_hang_list.append(
+                    ChiTietDonHang(don_hang=None, mon=mon, so_luong=so_luong_ban, thanh_tien=thanh_tien)
                 )
-                async_to_sync(create_inventory_notification_if_needed)(nguyen_lieu_id) 
 
         if not chi_tiet_don_hang_list:
-            transaction.set_rollback(True)
             return Response({'error': 'Không có sản phẩm hợp lệ trong đơn hàng.'}, status=status.HTTP_400_BAD_REQUEST)
-
-
-        # 4. TẠO VÀ LƯU ĐƠN HÀNG VÀ CHI TIẾT
+        
+        # Tạo Đơn Hàng chính
         don_hang = DonHangDichVu.objects.create(
-            ca_lam_viec=ca_hien_tai, 
-            phien_su_dung=phien_su_dung,
-            loai_don_hang=final_loai_don_hang, 
-            da_thanh_toan=is_paid, 
-            khuyen_mai=promotion_obj, 
-            tien_giam_gia=applied_discount_amount,
-            tong_tien=Decimal('0.00') # Gán tạm, sẽ được tính lại
+            ca_lam_viec=ca_hien_tai, phien_su_dung=phien_su_dung,
+            loai_don_hang=final_loai_don_hang, da_thanh_toan=is_paid, 
+            khuyen_mai=promotion_obj, tien_giam_gia=applied_discount_amount,
+            tong_tien=Decimal('0.00')
         )
         
         for chi_tiet in chi_tiet_don_hang_list:
             chi_tiet.don_hang = don_hang
         ChiTietDonHang.objects.bulk_create(chi_tiet_don_hang_list)
         
-        don_hang.calculate_total() 
+        don_hang.calculate_total()
         final_order_amount = don_hang.tong_tien
         
-        # 5. XỬ LÝ GIAO DỊCH THANH TOÁN (CHỈ CHO BÁN LẺ THUẦN TÚY)
-        if is_paid: 
-            # Bán lẻ thuần túy (Tiền mặt/Chuyển khoản) -> TẠO GIAO DỊCH VÀ CỘNG DOANH THU
+        # ======================================================================
+        # <<< START: LOGIC TRỪ KHO ĐÃ SỬA LẠI THỤT LỀ >>>
+        # ======================================================================
+        if required_inventory:
+            for nl_id, quantity_to_deduct in required_inventory.items():
+                NguyenLieu.objects.filter(pk=nl_id).update(
+                    so_luong_ton=F('so_luong_ton') - quantity_to_deduct
+                )
+                # Đảm bảo các lệnh gọi này nằm BÊN TRONG vòng lặp for
+                update_menu_item_availability_by_ingredient(nl_id)
+                async_to_sync(create_inventory_notification_if_needed)(nl_id)
+        # ======================================================================
+        # <<< END: LOGIC TRỪ KHO ĐÃ SỬA LẠI THỤT LỀ >>>
+        # ======================================================================
+
+        # Xử lý giao dịch thanh toán
+        if is_paid:
             GiaoDichTaiChinh.objects.create(
-                ca_lam_viec=ca_hien_tai, 
-                don_hang_le=don_hang,
+                ca_lam_viec=ca_hien_tai, don_hang_le=don_hang,
                 loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
                 so_tien=final_order_amount,
-                ghi_chu=f"Thanh toán cho đơn hàng bán lẻ #{don_hang.id} (Giảm: {applied_discount_amount:,.0f} VNĐ)"
+                ghi_chu=f"Thanh toán đơn hàng bán lẻ #{don_hang.id}"
             )
-            
-            # ✅ CỘNG DOANH THU BÁN LẺ VÀO CA HIỆN TẠI
             CaLamViec.objects.filter(pk=ca_hien_tai.pk).update(
-                 tong_doanh_thu_he_thong=F('tong_doanh_thu_he_thong') + final_order_amount # Sửa tên field
+                 tong_doanh_thu_he_thong=F('tong_doanh_thu_he_thong') + final_order_amount
             )
 
-        
-        # 👇 CẬP NHẬT ĐOẠN GỬI WEBSOCKET NÀY 👇
+        # Gửi WebSocket
         channel_layer = get_channel_layer()
-        
-        # Lấy tên máy hoặc "Khách lẻ"
-        ten_nguon = "Khách lẻ (Mang về)"
-        if phien_su_dung:
-            ten_nguon = f"{phien_su_dung.may.ten_may}"
-
-        # Gửi tín hiệu đặc biệt 'NEW_ORDER'
+        ten_nguon = f"{phien_su_dung.may.ten_may}" if phien_su_dung else "Khách lẻ (Mang về)"
         async_to_sync(channel_layer.group_send)(
             "dashboard_summary",
             {
                 "type": "send_summary_update",
-                "data": {
-                    "signal_type": "NEW_ORDER",  # Đánh dấu đây là tin nhắn Order
-                    "message": f"Có đơn mới từ {ten_nguon}",
-                    "amount": f"{final_order_amount:,.0f} VNĐ",
-                    "order_id": don_hang.id
-                }
+                "data": DashboardSummaryAPIView().calculate_summary(), # Gửi lại dữ liệu đầy đủ
             },
         )
-        # 👆 KẾT THÚC CẬP NHẬT 👆
-        # 7. TRẢ VỀ KẾT QUẢ
+        
         return Response({
             'success': 'Tạo đơn hàng thành công!', 
             'don_hang_id': don_hang.id,
-            'tong_tien_goc': tong_tien_thuc_te_cho_dh,
+            'tong_tien_goc': tong_tien_goc,
             'tien_giam_gia': applied_discount_amount,
             'tong_tien_cuoi': final_order_amount,
             'message': promo_message,
             'requires_manual_pay': not is_paid 
         }, status=status.HTTP_201_CREATED)
+
+# ... (phần còn lại của file giữ nguyên)
 
 class NhanVienNoDichVuListAPIView(generics.ListAPIView):
     """API lấy danh sách các Order dịch vụ đang GHI_NO (chưa thanh toán)."""
@@ -778,6 +720,7 @@ class ThanhToanNoDichVuAPIView(APIView):
     
     @transaction.atomic
     def post(self, request, pk, format=None):
+        from dashboard.api_views import DashboardSummaryAPIView
         nhan_vien = get_nhan_vien_object(request) # Gọi Helper
         ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
         
@@ -828,107 +771,113 @@ class ThanhToanNoDichVuAPIView(APIView):
 
         return Response({'success': f'Đã xác nhận thanh toán {thanh_tien_da_thu:,.0f} VNĐ cho Order #{don_hang.id}'})
 
+
 class KetThucPhienAPIView(APIView):
+    """
+    POST /api/phien/<pk>/ket-thuc/
+    Sửa lỗi NameError bằng cách thêm import.
+    """
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
-    
-    @transaction.atomic
-    def post(self, request, pk, format=None):
+
+    @transaction.atomic # Giữ transaction để đảm bảo an toàn dữ liệu
+    def post(self, request, pk, format=None): # Đổi phien_id thành pk cho nhất quán
+        # 👇 THÊM DÒNG IMPORT NÀY VÀO ĐÂY
+        from dashboard.api_views import DashboardSummaryAPIView
         
-        nhan_vien = get_nhan_vien_object(request) # Gọi Helper
-        ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
-        
+        nhan_vien = get_nhan_vien_object(request)
+        ca_hien_tai = get_current_shift(nhan_vien)
         if not ca_hien_tai:
-            return Response({'error': 'Không có ca làm việc đang hoạt động.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Nhân viên phải bắt đầu ca để thực hiện thao tác này."}, status=status.HTTP_400_BAD_REQUEST)
 
-        try:
-            phien = PhienSuDung.objects.select_for_update().select_related(
-                'may__loai_may', 'khach_hang__tai_khoan'
-            ).get(pk=pk, trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA)
+        phien = get_object_or_404(PhienSuDung.objects.select_for_update(), pk=pk)
 
-            if phien.ca_lam_viec != ca_hien_tai:
-                return Response({'error': 'Bạn không có quyền xử lý phiên này.'}, status=status.HTTP_403_FORBIDDEN) 
+        if phien.trang_thai == PhienSuDung.TrangThai.DA_KET_THUC:
+            return Response({"message": "Phiên này đã được kết thúc trước đó."}, status=status.HTTP_OK)
 
-            phien.thoi_gian_ket_thuc = timezone.now()
-            duration_seconds = (phien.thoi_gian_ket_thuc - phien.thoi_gian_bat_dau).total_seconds()
-            duration_hours = Decimal(duration_seconds) / Decimal(3600)
+        # --- TÍNH TOÁN TIỀN ---
+        phien.thoi_gian_ket_thuc = timezone.now()
+        duration_seconds = (phien.thoi_gian_ket_thuc - phien.thoi_gian_bat_dau).total_seconds()
+        duration_hours = Decimal(duration_seconds) / Decimal(3600)
+        
+        tien_gio = duration_hours * phien.may.loai_may.don_gia_gio
+        
+        don_hang_chua_tt = phien.cac_don_hang.filter(da_thanh_toan=False)
+        tien_dich_vu = don_hang_chua_tt.aggregate(total=Sum('tong_tien'))['total'] or Decimal('0.00')
+        tong_tien_giam_gia = don_hang_chua_tt.aggregate(total=Sum('tien_giam_gia'))['total'] or Decimal('0.00')
+        
+        tong_cong = tien_gio + tien_dich_vu
 
-            tien_gio = duration_hours * phien.may.loai_may.don_gia_gio
-            
-            # <<< LẤY CÁC ĐƠN HÀNG CHƯA THANH TOÁN VÀ TÍNH TỔNG TIỀN DỊCH VỤ VÀ TỔNG GIẢM GIÁ >>>
-            don_hang_chua_tt = phien.cac_don_hang.filter(da_thanh_toan=False)
-            
-            # tong_tien_dich_vu ở đây sẽ là tổng của các đơn hàng đã được giảm giá (nếu có)
-            tien_dich_vu = don_hang_chua_tt.aggregate(total=Sum('tong_tien'))['total'] or Decimal('0.00')
-            
-            # Tổng tiền giảm giá từ tất cả các đơn hàng dịch vụ trong phiên
-            tong_tien_giam_gia = don_hang_chua_tt.aggregate(total=Sum('tien_giam_gia'))['total'] or Decimal('0.00')
-            # <<< KẾT THÚC THAY ĐỔI >>>
+        # --- TẠO HÓA ĐƠN ---
+        hoa_don = HoaDon.objects.create(
+            phien_su_dung=phien,
+            ca_lam_viec=ca_hien_tai,
+            tong_tien_gio=tien_gio,
+            tong_tien_dich_vu=tien_dich_vu,
+            tien_giam_gia=tong_tien_giam_gia,
+            tong_cong=tong_cong,
+            da_thanh_toan=True 
+        )
 
-            tong_cong = tien_gio + tien_dich_vu # Tổng cộng đã bao gồm giảm giá dịch vụ
-            # Giá trị tong_tien_giam_gia ở đây sẽ được dùng để lưu vào HoaDon
-
-            hoa_don = HoaDon.objects.create(
-                phien_su_dung=phien, ca_lam_viec=ca_hien_tai,
-                tong_tien_gio=tien_gio, 
-                tong_tien_dich_vu=tien_dich_vu,
-                tien_giam_gia=tong_tien_giam_gia, # <<< LƯU TỔNG TIỀN GIẢM GIÁ
-                tong_cong=tong_cong, 
-                da_thanh_toan=True
+        # --- XỬ LÝ THANH TOÁN & GHI NHẬN GIAO DỊCH ---
+        khach_hang = phien.khach_hang
+        if khach_hang:
+            KhachHang.objects.filter(pk=khach_hang.pk).update(so_du=F('so_du') - tong_cong)
+            GiaoDichTaiChinh.objects.create(
+                ca_lam_viec=ca_hien_tai, hoa_don=hoa_don, khach_hang=khach_hang,
+                loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
+                so_tien=tong_cong
             )
-
-            khach_hang = phien.khach_hang
-            if khach_hang:
-                if khach_hang.so_du < tong_cong:
-                    transaction.set_rollback(True)
-                    return Response({
-                        'error': f'Số dư của khách hàng "{khach_hang.username}" không đủ. '
-                                 f'Cần {tong_cong:,.0f} VNĐ nhưng chỉ có {khach_hang.so_du:,.0f} VNĐ.'
-                    }, status=status.HTTP_400_BAD_REQUEST)
-
-                KhachHang.objects.filter(pk=khach_hang.pk).update(so_du=F('so_du') - tong_cong)
-                GiaoDichTaiChinh.objects.create(
-                    ca_lam_viec=ca_hien_tai, hoa_don=hoa_don, khach_hang=khach_hang,
-                    loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK,
-                    so_tien=tong_cong
-                )
-            else:
-                GiaoDichTaiChinh.objects.create(
-                    ca_lam_viec=ca_hien_tai, hoa_don=hoa_don,
-                    loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
-                    so_tien=tong_cong
-                )
-
-            don_hang_chua_tt.update(da_thanh_toan=True)
-            phien.may.trang_thai = May.TrangThai.TRONG
-            phien.may.save()
-            phien.trang_thai = PhienSuDung.TrangThai.DA_KET_THUC
-            phien.save()
-
-            # Logic WebSockets
-            channel_layer = get_channel_layer()
-            new_summary_data = DashboardSummaryAPIView().calculate_summary() 
-            async_to_sync(channel_layer.group_send)(
-                "dashboard_summary",
-                {"type": "send_summary_update", "data": new_summary_data},
+        else: # Khách vãng lai
+            GiaoDichTaiChinh.objects.create(
+                ca_lam_viec=ca_hien_tai, hoa_don=hoa_don,
+                loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
+                so_tien=tong_cong
             )
+        
+        # Cập nhật doanh thu cho ca
+        CaLamViec.objects.filter(pk=ca_hien_tai.pk).update(
+            tong_doanh_thu_he_thong=F('tong_doanh_thu_he_thong') + tong_cong
+        )
             
-            return Response({
-                'success': 'Thanh toán thành công!',
-                'hoa_don': {
-                    'id': hoa_don.id, 
-                    'tong_tien': hoa_don.tong_cong,
-                    'tien_giam_gia': hoa_don.tien_giam_gia # <<< THÊM TIỀN GIẢM GIÁ VÀO RESPONSE
-                }
-            })
-            
-        except PhienSuDung.DoesNotExist:
-            return Response({'error': 'Không tìm thấy phiên đang chạy hoặc đã được xử lý.'}, status=status.HTTP_404_NOT_FOUND)
+        # --- CẬP NHẬT TRẠNG THÁI ---
+        don_hang_chua_tt.update(da_thanh_toan=True)
+        phien.may.trang_thai = May.TrangThai.TRONG
+        phien.may.save(update_fields=["trang_thai"])
+        phien.trang_thai = PhienSuDung.TrangThai.DA_KET_THUC
+        phien.save(update_fields=["thoi_gian_ket_thuc", "trang_thai"])
+
+        # --- GỬI WEBSOCKET ---
+        channel_layer = get_channel_layer()
+        # Gửi tín hiệu khóa cho máy trạm
+        async_to_sync(channel_layer.group_send)(
+            f"machine_{phien.may.id}",
+            {"type": "machine_signal", "data": {"action": "LOCK", "reason": "Phiên đã kết thúc bởi nhân viên."}}
+        )
+
+        # Gửi tín hiệu cập nhật cho dashboard
+        new_summary = DashboardSummaryAPIView().calculate_summary()
+        async_to_sync(channel_layer.group_send)(
+            "dashboard_summary",
+            {"type": "send_summary_update", "data": new_summary},
+        )
+
+        return Response({
+            "message": "Đã tính tiền và kết thúc phiên thành công.",
+            "hoa_don": {
+                "tong_tien_gio": tien_gio,
+                "tong_tien_dich_vu": tien_dich_vu,
+                "tien_giam_gia": tong_tien_giam_gia,
+                "tong_tien": tong_cong
+            }
+        }, status=status.HTTP_200_OK)
 class DanhSachNguyenLieuAPIView(generics.ListAPIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
     serializer_class = NguyenLieuSerializer
     queryset = NguyenLieu.objects.all().order_by('ten_nguyen_lieu')
+
+# quanly/api_views.py
 
 class BaoHongNguyenLieuAPIView(APIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
@@ -936,8 +885,8 @@ class BaoHongNguyenLieuAPIView(APIView):
     
     @transaction.atomic
     def post(self, request, pk, format=None):
-        nhan_vien = get_nhan_vien_object(request) # Gọi Helper
-        ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
+        nhan_vien = get_nhan_vien_object(request)
+        ca_hien_tai = get_current_shift(nhan_vien)
         if not ca_hien_tai: return Response({'error': 'Bạn phải bắt đầu ca làm việc.'}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
@@ -961,12 +910,11 @@ class BaoHongNguyenLieuAPIView(APIView):
             ly_do=ly_do
         )
 
-        # GỌI HELPER TẠO CẢNH BÁO KHO (Dù là hủy hàng, vẫn check xem có dưới ngưỡng không)
+        update_menu_item_availability_by_ingredient(nguyen_lieu.pk) # <<< GỌI HÀM MỚI Ở ĐÂY
         async_to_sync(create_inventory_notification_if_needed)(nguyen_lieu.pk) 
 
         nguyen_lieu.refresh_from_db()
         return Response(NguyenLieuSerializer(nguyen_lieu).data)
-
 class KiemKeCuoiCaAPIView(APIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
     permission_classes = [IsNhanVien]
@@ -1072,6 +1020,7 @@ class NapTienAPIView(APIView):
     
     @transaction.atomic
     def post(self, request, pk, format=None):
+        from dashboard.api_views import DashboardSummaryAPIView
         nhan_vien = get_nhan_vien_object(request) # Gọi Helper
         ca_hien_tai = get_current_shift(nhan_vien) # Gọi Helper
         
@@ -1437,6 +1386,7 @@ class ClientLogoutAPIView(APIView):
 
     @transaction.atomic
     def post(self, request, pk, format=None): # pk là ID máy
+        from dashboard.api_views import DashboardSummaryAPIView
         try:
             # 1. Tìm máy và phiên đang chạy
             may = May.objects.select_for_update().get(pk=pk)

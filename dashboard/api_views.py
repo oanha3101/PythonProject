@@ -26,7 +26,7 @@ from django.db.models.functions import ExtractHour
 from django.db.models.expressions import OuterRef, Subquery
 from django.db.models import Sum, F, DecimalField, OuterRef, Subquery, Prefetch # Cần thêm Prefetch
 
-
+from quanly.utils import update_menu_item_availability_by_ingredient
 # Import models từ các app khác
 from accounts.models import TaiKhoan
 from quanly.models import (
@@ -148,26 +148,47 @@ class PhieuKiemKeListAPIView(APIView):
         serializer = PhieuKiemKeAdminSerializer(phieu_list, many=True)
         return Response(serializer.data)
 
+# dashboard/api_views.py
+
+# ... (các import khác)
+from quanly.api_views import update_menu_item_availability_by_ingredient # <<< ĐẢM BẢO ĐÃ IMPORT
+
 class XacNhanPhieuKiemKeAPIView(APIView):
     permission_classes = [IsAdminRole] 
 
     @transaction.atomic
     def post(self, request, pk, *args, **kwargs):
-        # ... (Nội dung hàm này giữ nguyên, không có lỗi) ...
         try:
-            phieu = PhieuKiemKe.objects.get(pk=pk, da_xac_nhan=False)
+            phieu = PhieuKiemKe.objects.select_related('ca_lam_viec', 'nhan_vien').prefetch_related('chi_tiet__nguyen_lieu').get(pk=pk, da_xac_nhan=False)
         except PhieuKiemKe.DoesNotExist:
             return Response({'error': 'Phiếu không tồn tại hoặc đã được xác nhận.'}, status=status.HTTP_404_NOT_FOUND)
+
+        updated_ingredient_ids = set() # Dùng set để tránh gọi hàm trùng lặp
+
         for chi_tiet in phieu.chi_tiet.all():
             nguyen_lieu = chi_tiet.nguyen_lieu
             nguyen_lieu.so_luong_ton = chi_tiet.ton_thuc_te
             nguyen_lieu.save(update_fields=['so_luong_ton'])
+            updated_ingredient_ids.add(nguyen_lieu.id) # Thêm ID vào set
+
             if chi_tiet.chenh_lech != 0:
-                LichSuThayDoiKho.objects.create( ca_lam_viec=phieu.ca_lam_viec, nhan_vien=phieu.nhan_vien, nguyen_lieu=nguyen_lieu, so_luong_thay_doi=chi_tiet.chenh_lech, loai_thay_doi=LichSuThayDoiKho.LoaiThayDoi.DIEU_CHINH, ly_do=f"Điều chỉnh sau kiểm kê cuối ca #{phieu.ca_lam_viec.id}" )
+                LichSuThayDoiKho.objects.create( 
+                    ca_lam_viec=phieu.ca_lam_viec, 
+                    nhan_vien=phieu.nhan_vien, 
+                    nguyen_lieu=nguyen_lieu, 
+                    so_luong_thay_doi=chi_tiet.chenh_lech, 
+                    loai_thay_doi=LichSuThayDoiKho.LoaiThayDoi.DIEU_CHINH, 
+                    ly_do=f"Điều chỉnh sau kiểm kê cuối ca #{phieu.ca_lam_viec.id}" 
+                )
+        
         phieu.da_xac_nhan = True
         phieu.save(update_fields=['da_xac_nhan'])
-        return Response({'success': f'Đã xác nhận phiếu #{phieu.id} và cập nhật kho thành công.'})
 
+        # <<< GỌI HÀM MỚI CHO TẤT CẢ NGUYÊN LIỆU ĐÃ THAY ĐỔI >>>
+        for ingredient_id in updated_ingredient_ids:
+            update_menu_item_availability_by_ingredient(ingredient_id)
+
+        return Response({'success': f'Đã xác nhận phiếu #{phieu.id} và cập nhật kho thành công.'})
 # -----------------------------------------------------------------------------
 # API VIEWS CHO QUẢN LÝ NGƯỜI DÙNG
 # -----------------------------------------------------------------------------
@@ -256,6 +277,11 @@ class NguyenLieuDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = NguyenLieu.objects.all()
 # dashboard/api_views.py
 
+# dashboard/api_views.py
+
+# ... (các import khác)
+from quanly.api_views import update_menu_item_availability_by_ingredient # <<< THÊM IMPORT NÀY
+
 class NhapKhoAPIView(APIView):
     """API chuyên dụng cho nghiệp vụ Nhập Kho."""
     permission_classes = [IsAdminRole]
@@ -271,45 +297,34 @@ class NhapKhoAPIView(APIView):
         
         try:
             so_luong_nhap = float(so_luong_nhap_str)
-            if so_luong_nhap <= 0:
-                raise ValueError()
+            if so_luong_nhap <= 0: raise ValueError()
         except (ValueError, TypeError):
             return Response({'error': 'Số lượng nhập không hợp lệ.'}, status=status.HTTP_400_BAD_REQUEST)
         
         try:
             admin_user = request.user
-            try:
-                nhan_vien_admin = NhanVien.objects.get(tai_khoan=admin_user)
-            except NhanVien.DoesNotExist:
-                nhan_vien_admin = None # Gán là None nếu không có đối tượng liên kết
-                # THÊM MỘT CHECK ĐỂ KHÔNG CHO THAO TÁC NẾU USER KHÔNG PHẢI LÀ SUPERUSER
-                if not admin_user.is_superuser:
-                    return Response({'error': 'Tài khoản của bạn chưa được liên kết với một đối tượng Nhân viên. Vui lòng liên kết trong trang Django Admin.'}, status=status.HTTP_403_FORBIDDEN)
-            # <<< END LOGIC ĐÃ SỬA >>>
+            nhan_vien_admin = NhanVien.objects.filter(tai_khoan=admin_user).first()
+            if not admin_user.is_superuser and not nhan_vien_admin:
+                return Response({'error': 'Tài khoản của bạn chưa được liên kết với một đối tượng Nhân viên.'}, status=status.HTTP_403_FORBIDDEN)
+            
             nguyen_lieu = NguyenLieu.objects.get(pk=nguyen_lieu_id)
-
             NguyenLieu.objects.filter(pk=nguyen_lieu_id).update(so_luong_ton=F('so_luong_ton') + so_luong_nhap)
 
-            # <<< PHẦN SỬA LỖI NẰM Ở ĐÂY >>>
-            # Giờ đây chúng ta không cần tìm ca làm việc nữa, ca_lam_viec sẽ tự động là null
             LichSuThayDoiKho.objects.create(
-                ca_lam_viec=None, # Hoặc có thể bỏ trống trường này
-                nhan_vien=nhan_vien_admin, 
+                ca_lam_viec=None, nhan_vien=nhan_vien_admin, 
                 nguyen_lieu=nguyen_lieu,
                 so_luong_thay_doi=so_luong_nhap,
                 loai_thay_doi=LichSuThayDoiKho.LoaiThayDoi.NHAP_KHO,
                 ly_do=ly_do
             )
             
+            update_menu_item_availability_by_ingredient(nguyen_lieu.id) # <<< GỌI HÀM MỚI Ở ĐÂY
+
             nguyen_lieu.refresh_from_db()
             return Response(NguyenLieuSerializer(nguyen_lieu).data, status=status.HTTP_200_OK)
 
-        except NhanVien.DoesNotExist:
-            return Response({'error': 'Tài khoản admin của bạn chưa được liên kết với một đối tượng Nhân viên. Vui lòng liên kết trong trang Django Admin.'}, status=status.HTTP_403_FORBIDDEN)
         except NguyenLieu.DoesNotExist:
             return Response({'error': 'Nguyên liệu không tồn tại.'}, status=status.HTTP_404_NOT_FOUND)
-        
-        
 
 # -----------------------------------------------------------------------------
 # SERIALIZERS MỚI CHO QUẢN LÝ MÁY
@@ -366,9 +381,13 @@ class MayDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 # dashboard/api_views.py
 
+# dashboard/api_views.py
+
+# <<< THAY THẾ TOÀN BỘ CLASS NÀY >>>
 class ReportSummaryAPIView(APIView):
     """
     API cung cấp dữ liệu tóm tắt cho trang báo cáo, có thể lọc theo ngày.
+    ĐÃ NÂNG CẤP để tính toán lợi nhuận và tổng chi.
     """
     permission_classes = [IsAdminRole]
 
@@ -379,55 +398,54 @@ class ReportSummaryAPIView(APIView):
         if not start_date_str or not end_date_str:
             return Response({'error': 'Vui lòng cung cấp start_date và end_date.'}, status=status.HTTP_400_BAD_REQUEST)
         
-        # Chuyển đổi chuỗi ngày tháng sang đối tượng date
         start_date = datetime.strptime(start_date_str, '%Y-%m-%d').date()
         end_date = datetime.strptime(end_date_str, '%Y-%m-%d').date()
 
-        # <<< BẮT ĐẦU PHẦN SỬA LỖI QUAN TRỌNG >>>
-        # Tạo đối tượng datetime hoàn chỉnh cho việc truy vấn
-        # Bắt đầu từ 00:00:00 của ngày bắt đầu
         start_datetime = timezone.make_aware(datetime.combine(start_date, datetime.min.time()))
-        # Kết thúc vào 23:59:59 của ngày kết thúc
         end_datetime = timezone.make_aware(datetime.combine(end_date, datetime.max.time()))
 
-        # Queryset cơ sở sử dụng datetime
+        # Queryset cơ sở
         giao_dichs = GiaoDichTaiChinh.objects.filter(thoi_gian_giao_dich__range=[start_datetime, end_datetime])
         hoa_dons = HoaDon.objects.filter(thoi_gian_tao__range=[start_datetime, end_datetime], da_thanh_toan=True)
-        # <<< KẾT THÚC PHẦN SỬA LỖI QUAN TRỌNG >>>
         
-        # 1. Tổng doanh thu
+        # 1. TÍNH TOÁN DOANH THU
         tong_doanh_thu = giao_dichs.filter(
             loai_giao_dich__in=[
                 GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_HOA_DON,
                 GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE,
-                GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK
+                GiaoDichTaiChinh.LoaiGiaoDich.NAP_TIEN # <<< THÊM CẢ TIỀN NẠP VÀO DOANH THU
             ]
         ).aggregate(total=Sum('so_tien'))['total'] or 0
         
-        # 2. Tổng số hóa đơn
+        # 2. TÍNH TOÁN GIÁ VỐN
+        chi_tiet_ban_hang = ChiTietDonHang.objects.filter(
+            don_hang__ca_lam_viec__ngay_lam_viec__range=[start_date, end_date], # Lọc theo ngày của ca
+            don_hang__da_thanh_toan=True
+        )
+        tong_gia_von = 0
+        for chi_tiet in chi_tiet_ban_hang.select_related('mon').prefetch_related('mon__dinh_luong__nguyen_lieu'):
+            if not chi_tiet.mon: continue
+            gia_von_mon = 0
+            for dinh_luong in chi_tiet.mon.dinh_luong.all():
+                gia_von_mon += float(dinh_luong.so_luong_can) * float(dinh_luong.nguyen_lieu.gia_von)
+            tong_gia_von += gia_von_mon * chi_tiet.so_luong
+
+        # <<< 3. TÍNH TỔNG TIỀN CHI >>>
+        cac_ca_trong_khoang = CaLamViec.objects.filter(ngay_lam_viec__range=[start_date, end_date])
+        tong_tien_chi = cac_ca_trong_khoang.aggregate(total=Sum('tong_tien_chi'))['total'] or 0
+
+        # 4. CÁC CHỈ SỐ KHÁC
         tong_hoa_don = hoa_dons.count()
-        
-        # 3. Doanh thu trung bình / hóa đơn
         doanh_thu_tb = tong_doanh_thu / tong_hoa_don if tong_hoa_don > 0 else 0
         
-        # 4. Doanh thu theo từng loại
-        # Lấy tổng tiền giờ từ các hóa đơn đã được lọc chính xác
-        doanh_thu_gio = hoa_dons.aggregate(total=Sum('tong_tien_gio'))['total'] or 0
-        
-        # Lấy tổng tiền dịch vụ từ các hóa đơn đã được lọc chính xác
-        doanh_thu_dich_vu_hd = hoa_dons.aggregate(total=Sum('tong_tien_dich_vu'))['total'] or 0
-        # Lấy tổng tiền dịch vụ từ các đơn hàng lẻ (không có tiền giờ)
-        doanh_thu_dich_vu_le = giao_dichs.filter(loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_ORDER_LE).aggregate(total=Sum('so_tien'))['total'] or 0
-        doanh_thu_dich_vu = doanh_thu_dich_vu_hd + doanh_thu_dich_vu_le
-        
+        # 5. TỔNG HỢP KẾT QUẢ
         data = {
             'tong_doanh_thu': tong_doanh_thu,
             'tong_hoa_don': tong_hoa_don,
             'doanh_thu_trung_binh_hoa_don': doanh_thu_tb,
-            'doanh_thu_theo_loai': {
-                'tien_gio': doanh_thu_gio,
-                'tien_dich_vu': doanh_thu_dich_vu,
-            }
+            'tong_gia_von': tong_gia_von,
+            'loi_nhuan_gop': float(tong_doanh_thu) - tong_gia_von - float(tong_tien_chi), # <<< Lợi nhuận = Doanh thu - Giá vốn - Tiền chi
+            'tong_tien_chi': tong_tien_chi # <<< TRẢ VỀ TIỀN CHI
         }
         return Response(data)
 class CaLamViecListAPIView(generics.ListAPIView):

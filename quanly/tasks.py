@@ -1,3 +1,5 @@
+# quanly/tasks.py
+
 import os
 import logging
 from datetime import timedelta
@@ -18,8 +20,7 @@ from .models import (
     ChiTietDonHang,
     DonHangDichVu,
 )
-# Import Serializer/API View để lấy dữ liệu tổng quan gửi socket
-from .api_views import DashboardSummaryAPIView
+# XÓA DÒNG IMPORT SAI Ở ĐÂY
 
 # Import WebSockets utils
 from asgiref.sync import async_to_sync
@@ -37,7 +38,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.FileHandler(LOG_FILE, encoding="utf-8"),
-        logging.StreamHandler(),  # In ra console để debug dễ hơn
+        logging.StreamHandler(),
     ],
 )
 logger = logging.getLogger(__name__)
@@ -54,13 +55,13 @@ def auto_shutdown_prepaid_sessions():
     2. Nếu Hết tiền -> Tắt máy, trừ tiền, lưu hóa đơn.
     3. Nếu Còn tiền -> Gửi thời gian còn lại xuống Client (để hiện cảnh báo).
     """
+    # <<< THÊM DÒNG IMPORT ĐÚNG VÀO BÊN TRONG HÀM >>>
+    from dashboard.api_views import DashboardSummaryAPIView
 
     shutdown_count = 0
     current_time = timezone.now()
-    channel_layer = get_channel_layer() # Lấy kênh liên lạc WebSocket
+    channel_layer = get_channel_layer()
 
-    # Lấy tất cả các phiên đang hoạt động
-    # Dùng select_related/prefetch_related để tối ưu query DB
     active_sessions = PhienSuDung.objects.filter(
         trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA
     ).select_related(
@@ -74,7 +75,6 @@ def auto_shutdown_prepaid_sessions():
 
     for phien in active_sessions:
         try:
-            # Dùng transaction atomic cho từng phiên để lỗi 1 người không ảnh hưởng người khác
             with transaction.atomic():
                 may = phien.may
                 khach_hang = phien.khach_hang
@@ -83,10 +83,8 @@ def auto_shutdown_prepaid_sessions():
                 duration_seconds = (current_time - phien.thoi_gian_bat_dau).total_seconds()
                 duration_hours = Decimal(duration_seconds) / Decimal(3600)
                 
-                # Tiền giờ hiện tại
                 tien_gio_hien_tai = duration_hours * may.loai_may.don_gia_gio
 
-                # Tiền dịch vụ chưa thanh toán (nước ngọt, mì tôm...)
                 don_hang_chua_tt = phien.cac_don_hang.filter(da_thanh_toan=False)
                 tien_dich_vu_chua_tt = (
                     don_hang_chua_tt.aggregate(total=Sum("tong_tien"))["total"]
@@ -97,16 +95,12 @@ def auto_shutdown_prepaid_sessions():
 
                 # ===== B. XỬ LÝ THEO LOẠI KHÁCH =====
                 
-                # --- TRƯỜNG HỢP 1: KHÁCH HỘI VIÊN (TRẢ TRƯỚC) ---
                 if phien.hinh_thuc == PhienSuDung.HinhThuc.TRA_TRUOC and khach_hang:
                     
                     so_du_con_lai = khach_hang.so_du - tong_chi_phi
 
-                    # 🔴 TÌNH HUỐNG 1.1: HẾT TIỀN -> TẮT MÁY
-                    # Cho phép âm nhẹ 1 chút để tránh tắt nhầm do làm tròn số, ví dụ <= 1 đồng
                     if so_du_con_lai <= Decimal("100"): 
                         
-                        # 1️⃣ Cập nhật trạng thái
                         phien.thoi_gian_ket_thuc = current_time
                         phien.trang_thai = PhienSuDung.TrangThai.DA_KET_THUC
                         may.trang_thai = May.TrangThai.TRONG
@@ -114,7 +108,6 @@ def auto_shutdown_prepaid_sessions():
                         may.save(update_fields=["trang_thai"])
                         phien.save(update_fields=["thoi_gian_ket_thuc", "trang_thai"])
 
-                        # 2️⃣ Gửi lệnh KHÓA MÁY xuống Client ngay lập tức
                         async_to_sync(channel_layer.group_send)(
                             f"machine_{may.id}",
                             {
@@ -123,7 +116,6 @@ def auto_shutdown_prepaid_sessions():
                             }
                         )
 
-                        # 3️⃣ Tạo Hóa Đơn chốt sổ
                         tong_tien_giam_gia = (
                             don_hang_chua_tt.aggregate(total=Sum("tien_giam_gia"))["total"]
                             or Decimal("0.00")
@@ -139,12 +131,10 @@ def auto_shutdown_prepaid_sessions():
                             da_thanh_toan=True,
                         )
 
-                        # 4️⃣ Trừ tiền trong DB
                         KhachHang.objects.filter(pk=khach_hang.pk).update(
                             so_du=F("so_du") - tong_chi_phi
                         )
 
-                        # 5️⃣ Ghi lại giao dịch
                         GiaoDichTaiChinh.objects.create(
                             ca_lam_viec=phien.ca_lam_viec,
                             hoa_don=hoa_don,
@@ -154,15 +144,12 @@ def auto_shutdown_prepaid_sessions():
                             ghi_chu="Auto shutdown: Hết tiền tài khoản"
                         )
 
-                        # 6️⃣ Cộng doanh thu vào Ca làm việc hiện tại
                         CaLamViec.objects.filter(pk=phien.ca_lam_viec.pk).update(
                             tong_doanh_thu_he_thong=F("tong_doanh_thu_he_thong") + tong_chi_phi
                         )
 
-                        # 7️⃣ Đánh dấu đơn hàng dịch vụ là đã xong
                         don_hang_chua_tt.update(da_thanh_toan=True)
 
-                        # 8️⃣ Cập nhật Dashboard Admin
                         async_to_sync(channel_layer.group_send)(
                             "dashboard_summary",
                             {
@@ -174,44 +161,37 @@ def auto_shutdown_prepaid_sessions():
                         logger.info(f"[AUTO SHUTDOWN] Đã ngắt máy {may.ten_may} - Khách: {khach_hang.username}")
                         shutdown_count += 1
 
-                    # 🟢 TÌNH HUỐNG 1.2: CÒN TIỀN -> CẬP NHẬT CLIENT UI
                     else:
-                        # Tính thời gian còn lại (giây)
-                        # Công thức: Tiền còn / Giá 1 giờ * 3600 giây
                         if may.loai_may.don_gia_gio > 0:
                             seconds_left = float((so_du_con_lai / may.loai_may.don_gia_gio) * 3600)
                         else:
-                            seconds_left = 999999 # Nếu giá = 0 (miễn phí) thì thời gian vô hạn
+                            seconds_left = 999999
 
-                        # Gửi tín hiệu UPDATE xuống Client
                         async_to_sync(channel_layer.group_send)(
                             f"machine_{may.id}",
                             {
                                 "type": "machine_signal",
                                 "data": {
                                     "action": "UPDATE_STATUS",
-                                    "balance": float(so_du_con_lai),     # Số dư thực tế còn lại
-                                    "remaining_seconds": int(seconds_left),   # Giây còn lại (để JS đếm ngược)
-                                    "total_spent": float(tong_chi_phi)   # Tổng tiền đã tiêu
+                                    "balance": float(so_du_con_lai),
+                                    "remaining_seconds": int(seconds_left),
+                                    "total_spent": float(tong_chi_phi)
                                 }
                             }
                         )
                         
-                        # Cập nhật timestamp để biết hệ thống vẫn đang theo dõi
                         phien.thoi_gian_kiem_tra_lan_cuoi = current_time
                         phien.save(update_fields=["thoi_gian_kiem_tra_lan_cuoi"])
 
-                # --- TRƯỜNG HỢP 2: KHÁCH VÃNG LAI (TRẢ SAU) ---
                 else:
-                    # Với khách trả sau, không có giới hạn thời gian, nhưng vẫn cần cập nhật số tiền đã dùng
                     async_to_sync(channel_layer.group_send)(
                         f"machine_{may.id}",
                         {
                             "type": "machine_signal",
                             "data": {
                                 "action": "UPDATE_STATUS",
-                                "balance": "N/A",       # Trả sau không hiện số dư
-                                "remaining_seconds": -1,# -1 đại diện cho vô cực
+                                "balance": "N/A",
+                                "remaining_seconds": -1,
                                 "total_spent": float(tong_chi_phi)
                             }
                         }

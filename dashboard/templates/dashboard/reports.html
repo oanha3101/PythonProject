@@ -18,8 +18,8 @@
 </div>
 
 <!-- Các thẻ tóm tắt -->
-<div id="summary-cards" class="row">
-    <!-- Nội dung sẽ được load bằng JS -->
+<div id="summary-cards" class="row row-cols-1 row-cols-md-3 row-cols-xl-5 g-4">
+    <!-- Nội dung sẽ được load bằng JS, chỉ cần giữ lại div cha này -->
 </div>
 <!-- Bảng Top Sản phẩm (thêm cột Lợi nhuận) -->
 <div class="row mt-4">
@@ -118,32 +118,55 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- HÀM TẢI DỮ LIỆU CHÍNH ---
     async function loadReportData() {
-        const start = startDate.format('YYYY-MM-DD');
-        const end = endDate.format('YYYY-MM-DD');
-        
-        // Hiển thị trạng thái loading
-        summaryCards.innerHTML = '<div class="col-12 text-center p-3"><div class="spinner-border text-primary"></div></div>';
-        shiftsTbody.innerHTML = '<tr><td colspan="6" class="text-center"><div class="spinner-border spinner-border-sm"></div></td></tr>';
-        topProductsTbody.innerHTML = '<tr><td colspan="5" class="text-center"><div class="spinner-border spinner-border-sm"></div></td></tr>';
-        peakHoursChartCanvas.style.display = 'none';
-        peakHoursChartLoading.style.display = 'block';
-        peakHoursChartLoading.innerHTML = '<div class="spinner-border text-primary"></div>';
+    const start = startDate.format('YYYY-MM-DD');
+    const end = endDate.format('YYYY-MM-DD');
+    
+    // Hiển thị trạng thái loading
+    summaryCards.innerHTML = '<div class="col-12 text-center p-3"><div class="spinner-border text-primary"></div></div>';
+    // ... (các dòng loading khác giữ nguyên)
 
-        try {
-            const [summaryRes, shiftsRes, topProductsRes, peakHoursRes] = await Promise.all([
-                apiClient(`/api/dashboard/reports/summary/?start_date=${start}&end_date=${end}`),
-                apiClient(`/api/dashboard/reports/shifts/?start_date=${start}&end_date=${end}`),
-                apiClient(`/api/dashboard/reports/product-performance/?start_date=${start}&end_date=${end}`),
-                apiClient(`/api/dashboard/reports/peak-hours/?start_date=${start}&end_date=${end}`)
-            ]);
+    try {
+        // ... (phần gọi API giữ nguyên)
+        const [summaryRes, shiftsRes, topProductsRes, peakHoursRes] = await Promise.all([
+            apiClient(`/api/dashboard/reports/summary/?start_date=${start}&end_date=${end}`),
+            apiClient(`/api/dashboard/reports/shifts/?start_date=${start}&end_date=${end}`),
+            apiClient(`/api/dashboard/reports/product-performance/?start_date=${start}&end_date=${end}`),
+            apiClient(`/api/dashboard/reports/peak-hours/?start_date=${start}&end_date=${end}`)
+        ]);
 
-            // 1. Render các thẻ tóm tắt
-            summaryCards.innerHTML = `
-                <div class="col-6 col-lg-3 mb-3"><div class="card h-100"><div class="card-body"><h6 class="card-subtitle mb-2 text-muted">Tổng Doanh Thu</h6><h4 class="card-title text-primary">${formatCurrency(summaryRes.tong_doanh_thu)}</h4></div></div></div>
-                <div class="col-6 col-lg-3 mb-3"><div class="card h-100"><div class="card-body"><h6 class="card-subtitle mb-2 text-muted">Tổng Giá Vốn</h6><h4 class="card-title text-warning">${formatCurrency(summaryRes.tong_gia_von)}</h4></div></div></div>
-                <div class="col-6 col-lg-3 mb-3"><div class="card h-100"><div class="card-body"><h6 class="card-subtitle mb-2 text-muted">Lợi Nhuận Gộp</h6><h4 class="card-title text-success">${formatCurrency(summaryRes.loi_nhuan_gop)}</h4></div></div></div>
-                <div class="col-6 col-lg-3 mb-3"><div class="card h-100"><div class="card-body"><h6 class="card-subtitle mb-2 text-muted">Tổng Hóa Đơn</h6><h4 class="card-title">${summaryRes.tong_hoa_don.toLocaleString('vi-VN')}</h4></div></div></div>
-            `;
+        // <<< SỬA LẠI PHẦN RENDER CÁC THẺ TÓM TẮT >>>
+        summaryCards.innerHTML = `
+            <div class="col">
+                <div class="card h-100"><div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Tổng Doanh Thu</h6>
+                    <h4 class="card-title text-primary">${formatCurrency(summaryRes.tong_doanh_thu)}</h4>
+                </div></div>
+            </div>
+            <div class="col">
+                <div class="card h-100"><div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Tổng Giá Vốn</h6>
+                    <h4 class="card-title text-warning">${formatCurrency(summaryRes.tong_gia_von)}</h4>
+                </div></div>
+            </div>
+            <div class="col">
+                <div class="card h-100"><div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Tổng Chi Phí</h6>
+                    <h4 class="card-title text-danger">${formatCurrency(summaryRes.tong_tien_chi)}</h4>
+                </div></div>
+            </div>
+            <div class="col">
+                <div class="card h-100"><div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Lợi Nhuận Gộp</h6>
+                    <h4 class="card-title text-success">${formatCurrency(summaryRes.loi_nhuan_gop)}</h4>
+                </div></div>
+            </div>
+            <div class="col">
+                <div class="card h-100"><div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Tổng Hóa Đơn</h6>
+                    <h4 class="card-title">${summaryRes.tong_hoa_don.toLocaleString('vi-VN')}</h4>
+                </div></div>
+            </div>
+        `;
             
             // 2. Render bảng lịch sử ca
             shiftsTbody.innerHTML = '';
@@ -231,39 +254,60 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     shiftsTbody.addEventListener('click', async e => {
-        const detailBtn = e.target.closest('.view-shift-detail');
-        if(detailBtn) {
-            const shiftId = detailBtn.dataset.id;
-            shiftDetailContent.innerHTML = '<div class="modal-body text-center"><div class="spinner-border"></div></div>';
-            shiftDetailModal.show();
-            try {
-                const shiftDetails = await apiClient(`/api/dashboard/reports/shifts/${shiftId}/`);
-                let itemsHtml = '';
-                if(shiftDetails.chi_tiet_dich_vu.length > 0){
-                    shiftDetails.chi_tiet_dich_vu.forEach(item => {
-                        itemsHtml += `<li>${item.mon__ten_mon}: ${item.so_luong_ban} ( ${formatCurrency(item.doanh_thu)} )</li>`;
-                    });
-                } else {
-                    itemsHtml = '<li>Không có dịch vụ nào được bán.</li>';
-                }
-                shiftDetailContent.innerHTML = `
-                    <div class="modal-header"><h5 class="modal-title">Chi Tiết Ca #${shiftDetails.id} - ${moment(shiftDetails.ngay_lam_viec).format('DD/MM/YYYY')}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-                    <div class="modal-body">
-                        <p><strong>Nhân viên:</strong> ${shiftDetails.nhan_vien}</p>
-                        <h6>Tổng kết tài chính</h6>
-                        <ul>
-                            <li>Doanh thu tiền giờ: ${formatCurrency(shiftDetails.tong_tien_gio)}</li>
-                            <li>Doanh thu dịch vụ: ${formatCurrency(shiftDetails.tong_tien_dich_vu)}</li>
-                            <li class="fw-bold">Tổng cộng: ${formatCurrency(shiftDetails.tong_doanh_thu_he_thong)}</li>
-                        </ul>
-                         <h6>Chi tiết dịch vụ bán ra</h6>
-                         <ul>${itemsHtml}</ul>
-                    </div>`;
-            } catch(error) {
-                shiftDetailContent.innerHTML = `<div class="modal-body"><div class="alert alert-danger">${error.message}</div></div>`;
+    const detailBtn = e.target.closest('.view-shift-detail');
+    if(detailBtn) {
+        const shiftId = detailBtn.dataset.id;
+        shiftDetailContent.innerHTML = '<div class="modal-body text-center"><div class="spinner-border"></div></div>';
+        shiftDetailModal.show();
+        try {
+            // API này dùng của dashboard
+            const shiftDetails = await apiClient(`/api/dashboard/reports/shifts/${shiftId}/`);
+            let itemsHtml = '';
+            if (shiftDetails.chi_tiet_dich_vu && shiftDetails.chi_tiet_dich_vu.length > 0) {
+                shiftDetails.chi_tiet_dich_vu.forEach(item => {
+                    itemsHtml += `<li>${item.mon__ten_mon}: ${item.so_luong_ban} ( ${formatCurrency(item.doanh_thu)} )</li>`;
+                });
+            } else {
+                itemsHtml = '<li>Không có dịch vụ nào được bán.</li>';
             }
+
+            // <<< LOGIC MỚI ĐỂ HIỂN THỊ TIỀN CHI VÀ GHI CHÚ >>>
+            let expenseHtml = '';
+            if (shiftDetails.tong_tien_chi && parseFloat(shiftDetails.tong_tien_chi) > 0) {
+                expenseHtml = `
+                    <li class="text-warning">Tổng tiền chi: <strong>- ${formatCurrency(shiftDetails.tong_tien_chi)}</strong></li>
+                `;
+            }
+
+            let notesHtml = '';
+            if (shiftDetails.ghi_chu_ca) {
+                notesHtml = `
+                    <h6 class="mt-3">Ghi chú của nhân viên:</h6>
+                    <p class="small text-muted fst-italic border p-2 rounded">${shiftDetails.ghi_chu_ca}</p>
+                `;
+            }
+            // <<< KẾT THÚC LOGIC MỚI >>>
+            
+            shiftDetailContent.innerHTML = `
+                <div class="modal-header"><h5 class="modal-title">Chi Tiết Ca #${shiftDetails.id} - ${moment(shiftDetails.ngay_lam_viec).format('DD/MM/YYYY')}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <p><strong>Nhân viên:</strong> ${shiftDetails.nhan_vien}</p>
+                    <h6>Tổng kết tài chính</h6>
+                    <ul>
+                        <li>Doanh thu tiền giờ: ${formatCurrency(shiftDetails.tong_tien_gio)}</li>
+                        <li>Doanh thu dịch vụ: ${formatCurrency(shiftDetails.tong_tien_dich_vu)}</li>
+                        <li class="fw-bold">Tổng doanh thu: ${formatCurrency(shiftDetails.tong_doanh_thu_he_thong)}</li>
+                        ${expenseHtml} <!-- <<< CHÈN VÀO ĐÂY -->
+                    </ul>
+                    <h6>Chi tiết dịch vụ bán ra</h6>
+                    <ul>${itemsHtml}</ul>
+                    ${notesHtml} <!-- <<< CHÈN VÀO ĐÂY -->
+                </div>`;
+        } catch(error) {
+            shiftDetailContent.innerHTML = `<div class="modal-body"><div class="alert alert-danger">${error.message}</div></div>`;
         }
-    });
+    }
+});
 
     // Tải dữ liệu lần đầu
     loadReportData();

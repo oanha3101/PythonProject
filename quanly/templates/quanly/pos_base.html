@@ -309,16 +309,73 @@
     0% { background-position: 0% 50%; }
     100% { background-position: 200% 50%; }
 }
+#endShiftModal .form-control {
+    background: #0b1220 !important; /* Nền đen-xanh đậm */
+    color: #e5e7eb !important;      /* Chữ màu trắng sáng */
+    border-color: var(--muted) !important; /* Viền màu tối của theme */
+}
+
+#endShiftModal .form-control:focus {
+    border-color: var(--violet) !important; /* Viền tím khi focus */
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25) !important;
+    background: #151a33 !important; /* Nền hơi sáng hơn khi focus */
+}
+
+/* Style cho mũi tên tăng/giảm của ô nhập số trên Chrome/Edge */
+#endShiftModal input[type="number"]::-webkit-inner-spin-button,
+#endShiftModal input[type="number"]::-webkit-outer-spin-button {
+    /* Dùng filter để đổi màu mũi tên thành màu trắng */
+    filter: invert(1) brightness(0.8);
+}
+/* ============================================================
+   STYLE MỚI: TÙY CHỈNH MODAL NẠP TIỀN
+   ============================================================ */
+#depositModal .modal-content {
+    background: rgba(11, 16, 34, 0.9) !important; /* Nền trong suốt đậm */
+    border: 1px solid var(--violet) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+    color: var(--text);
+}
+
+#depositModal .modal-header {
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+    color: #f0e1ff;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+}
+
+#depositModal .form-control, 
+#depositModal .input-group-text {
+    background: rgba(30, 41, 59, 0.6) !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    color: #e5e7eb !important;
+}
+
+#depositModal .form-control:focus {
+    border-color: var(--cyan) !important;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+}
+
+#depositModal #confirm-deposit-btn {
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    border: none;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+#depositModal #confirm-deposit-btn:hover {
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.7);
+    transform: translateY(-2px);
+}
+
   </style>
 
   {% block extra_css %}{% endblock %}
 </head>
 <body>
-
-  <!-- Video nền -->
-  <video id="bg-video" autoplay muted loop>
-    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
-  </video>
+<!-- thay id mp4-video thành bg-video -->
+<video id="bg-video" autoplay muted loop playsinline>
+  <source src="{% static 'videos/video.mp4' %}" type="video/mp4">
+</video>
 
   <!-- Hidden logout form -->
   <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">
@@ -522,26 +579,56 @@
   </div>
 
   <!-- 4. Modal Kết thúc ca -->
-  <div class="modal fade" id="endShiftModal" tabindex="-1" data-bs-backdrop="static">
+<div class="modal fade" id="endShiftModal" tabindex="-1" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <form id="endShiftForm">
-          <div class="modal-header bg-danger text-white"><h5 class="modal-title"><i class="bi bi-door-open-fill me-2"></i> Chốt Ca & Kết Thúc</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
-          <div class="modal-body">
-            <h6>Ca: <span id="end-shift-name" class="text-primary"></span></h6><hr>
-            <div class="mb-3">
-              <div class="d-flex justify-content-between mb-2"><span>Tiền mặt đầu ca:</span><span id="end-shift-cash-start" class="fw-semibold">0 đ</span></div>
-              <div class="d-flex justify-content-between mb-2"><span>Tổng Doanh Thu:</span><span id="end-shift-revenue" class="fw-semibold">0 đ</span></div>
-              <div class="d-flex justify-content-between mb-2"><span>Tổng tiền mặt cần có:</span><span id="end-shift-theoretical-total" class="fw-bold text-success">0 đ</span></div>
-            </div>
-            <div class="mb-3"><label class="form-label">Số tiền mặt thực tế</label><div class="input-group"><input type="number" id="end-shift-actual-cash" class="form-control" min="0" required><span class="input-group-text">VNĐ</span></div></div>
-            <div id="end-shift-error" class="alert alert-danger d-none mt-2"></div>
-          </div>
-          <div class="modal-footer"><button type="submit" class="btn btn-danger w-100"><i class="bi bi-power me-2"></i> CHỐT CA</button></div>
-        </form>
-      </div>
+        <div class="modal-content">
+            <form id="endShiftForm">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="bi bi-door-open-fill me-2"></i> Chốt Ca & Kết Thúc</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Ca: <span id="end-shift-name" class="text-primary"></span></h6><hr>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-2"><span>Tiền mặt đầu ca:</span><span id="end-shift-cash-start" class="fw-semibold">0 đ</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Tổng Doanh Thu:</span><span id="end-shift-revenue" class="fw-semibold">0 đ</span></div>
+                        <!-- <<< MỤC MỚI: TỔNG TIỀN CHI >>> -->
+                        <div class="d-flex justify-content-between mb-2 text-warning"><span>Tổng tiền chi:</span><span id="end-shift-expense-display" class="fw-semibold">- 0 đ</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Tổng tiền mặt cần có:</span><span id="end-shift-theoretical-total" class="fw-bold text-success">0 đ</span></div>
+                    </div>
+                    
+                    <!-- <<< INPUT MỚI: SỐ TIỀN CHI >>> -->
+                    <div class="mb-3">
+                        <label class="form-label">Số tiền chi trong ca (nếu có)</label>
+                        <div class="input-group">
+                            <input type="number" id="end-shift-expense" class="form-control" value="0" min="0">
+                            <span class="input-group-text">VNĐ</span>
+                        </div>
+                    </div>
+
+                    <!-- <<< INPUT MỚI: GHI CHÚ >>> -->
+                    <div class="mb-3">
+                        <label class="form-label">Ghi chú ca (lý do chi tiền, ...)</label>
+                        <textarea id="end-shift-notes" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số tiền mặt thực tế đếm được</label>
+                        <div class="input-group">
+                            <input type="number" id="end-shift-actual-cash" class="form-control" min="0" required>
+                            <span class="input-group-text">VNĐ</span>
+                        </div>
+                    </div>
+
+                    <div id="end-shift-error" class="alert alert-danger d-none mt-2"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger w-100"><i class="bi bi-power me-2"></i> CHỐT CA</button>
+                </div>
+            </form>
+        </div>
     </div>
-  </div>
+</div>
 
   <!-- ===== SOUND & TOAST ===== -->
   <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
@@ -559,11 +646,16 @@
     // --- 1. HELPER FUNCTIONS ---
     function getCookie(name) { let cV = null; if (document.cookie && document.cookie !== '') { const c = document.cookie.split(';'); for (let i = 0; i < c.length; i++) { const cK = c[i].trim(); if (cK.substring(0, name.length + 1) === (name + '=')) { cV = decodeURIComponent(cK.substring(name.length + 1)); break; } } } return cV; }
     const formatCurrency = (v) => Math.ceil(v || 0).toLocaleString('vi-VN') + ' VNĐ';
-    const fetchData = async (url) => { const r = await fetch(`${API_BASE_URL}${url}`); if (!r.ok) throw new Error('Server Error'); return await r.json(); };
+    const fetchData = async (url) => { const r = await fetch(`${API_BASE_URL}${url}`); if (!r.ok) { const err = await r.json(); throw new Error(err.detail || err.error || 'Server Error'); } return await r.json(); };
     const postData = async (url, data) => {
         if (typeof apiClient !== 'undefined') return apiClient(`${API_BASE_URL}${url}`, { method: 'POST', body: JSON.stringify(data) });
         const r = await fetch(`${API_BASE_URL}${url}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') }, body: JSON.stringify(data) });
-        if (!r.ok) throw new Error('Server Error'); return await r.json();
+        const resText = await r.text();
+        try {
+            const json = JSON.parse(resText);
+            if (!r.ok) throw new Error(json.detail || json.error || 'Server Error');
+            return json;
+        } catch(e) { throw new Error(resText); }
     };
     function showToast(msg, type="success") {
       const el = document.getElementById("globalToast"); const msgEl = document.getElementById("globalToastMsg");
@@ -590,11 +682,10 @@
         let activeMachineId = null;
         let chatHistory = {}; 
 
-        // Toggle Widget
         if(chatToggleBtn) {
             chatToggleBtn.addEventListener('click', () => {
-                chatWidget.classList.remove('d-none');
-                if(chatBadge) chatBadge.classList.add('d-none'); 
+                chatWidget.classList.toggle('d-none');
+                if(!chatWidget.classList.contains('d-none') && chatBadge) chatBadge.classList.add('d-none'); 
             });
         }
         if(closeChatBtn) {
@@ -607,9 +698,8 @@
             });
         }
 
-        // WebSocket
-        const wsProto = window.location.protocol === "https:" ? "wss://" : "ws://";
         try {
+            const wsProto = window.location.protocol === "https:" ? "wss://" : "ws://";
             const chatSocket = new WebSocket(wsProto + window.location.host + "/ws/pos/chat/");
 
             chatSocket.onmessage = function(e) {
@@ -647,7 +737,6 @@
                 const bgClass = (activeMachineId == mid) ? 'active' : '';
                 const sender = isStaff ? 'Bạn: ' : '';
                 
-                // Remove placeholder
                 const ph = chatListEl.querySelector('.text-center');
                 if(ph) ph.remove();
 
@@ -662,7 +751,6 @@
                 chatListEl.insertAdjacentHTML('afterbegin', html);
             }
 
-            // Make openChat global to use in onclick
             window.openChat = function(mid) {
                 activeMachineId = mid;
                 
@@ -725,11 +813,11 @@
         const debtListContainer = document.getElementById('debt-orders-list');
         const totalDebtEl = document.getElementById('total-debt-amount');
 
-        // Modals
         const startShiftModal = new bootstrap.Modal(document.getElementById('startShiftModal'));
         const endShiftModal = new bootstrap.Modal(document.getElementById('endShiftModal'));
+        const endShiftForm = document.getElementById('endShiftForm');
+        const endShiftExpenseInput = document.getElementById('end-shift-expense');
 
-        // Offsets
         function applyOffsets(){
             const h = document.getElementById('topBar')?.offsetHeight || 0;
             const n = document.getElementById('neonNav')?.offsetHeight || 0;
@@ -740,12 +828,11 @@
         }
         applyOffsets(); window.addEventListener('resize', applyOffsets);
 
-        // Update Ca Info
         async function updateCaInfo() {
             try {
                 const data = await fetchData('/ca/hien-tai/');
                 const startModalEl = document.getElementById('startShiftModal');
-                if(startModalEl.classList.contains('show')) startShiftModal.hide();
+                if(startModalEl && bootstrap.Modal.getInstance(startModalEl)?.isShown) startShiftModal.hide();
 
                 const start = new Date(data.thoi_gian_bat_dau_thuc_te);
                 caLamViecInfo.innerHTML = `
@@ -766,7 +853,6 @@
             }
         }
 
-        // Start Shift Logic
         window.openStartShift = async function() {
             const sel = document.getElementById('loai_ca_id');
             sel.innerHTML = '<option>Đang tải...</option>';
@@ -785,10 +871,13 @@
                     tien_mat_ban_dau: document.getElementById('tien_mat_ban_dau').value
                 });
                 window.location.reload();
-            } catch(err) { document.getElementById('start-shift-error').textContent = err.message; document.getElementById('start-shift-error').classList.remove('d-none'); }
+            } catch(err) { 
+                const errorEl = document.getElementById('start-shift-error');
+                errorEl.textContent = err.message; 
+                errorEl.classList.remove('d-none'); 
+            }
         });
 
-        // Debt Logic
         window.loadDebtList = async function(render) {
             try {
                 const debts = await fetchData('/order/debt-list/');
@@ -813,36 +902,67 @@
 
         document.getElementById('debtOffcanvas').addEventListener('shown.bs.offcanvas', () => loadDebtList(true));
 
-        // End Shift Logic
+        // --- END SHIFT LOGIC (UPDATED) ---
+        function calculateTheoreticalCash() {
+            const startCash = parseFloat(document.getElementById('end-shift-cash-start').dataset.raw) || 0;
+            const revenue = parseFloat(document.getElementById('end-shift-revenue').dataset.raw) || 0;
+            const expense = parseFloat(endShiftExpenseInput.value) || 0;
+            
+            const theoreticalTotal = startCash + revenue - expense;
+            
+            document.getElementById('end-shift-expense-display').textContent = `- ${formatCurrency(expense)}`;
+            document.getElementById('end-shift-theoretical-total').textContent = formatCurrency(theoreticalTotal);
+            document.getElementById('end-shift-actual-cash').value = Math.round(theoreticalTotal);
+        }
+
+        if (endShiftExpenseInput) {
+            endShiftExpenseInput.addEventListener('input', calculateTheoreticalCash);
+        }
+
         ketThucCaBtn.addEventListener('click', async () => {
             try {
                 const data = await fetchData('/ca/hien-tai/');
                 document.getElementById('end-shift-name').textContent = data.loai_ca.ten_ca;
+                
                 const startCash = parseFloat(data.tien_mat_ban_dau);
                 const revenue = parseFloat(data.tong_thu_hien_tai);
-                document.getElementById('end-shift-cash-start').textContent = formatCurrency(startCash);
-                document.getElementById('end-shift-revenue').textContent = formatCurrency(revenue);
-                document.getElementById('end-shift-theoretical-total').textContent = formatCurrency(startCash + revenue);
-                document.getElementById('end-shift-actual-cash').value = startCash + revenue;
+                
+                const startCashEl = document.getElementById('end-shift-cash-start');
+                const revenueEl = document.getElementById('end-shift-revenue');
+                startCashEl.textContent = formatCurrency(startCash);
+                startCashEl.dataset.raw = startCash;
+                revenueEl.textContent = formatCurrency(revenue);
+                revenueEl.dataset.raw = revenue;
+                
+                endShiftExpenseInput.value = 0;
+                document.getElementById('end-shift-notes').value = '';
+                
+                calculateTheoreticalCash();
                 endShiftModal.show();
-            } catch(e){ alert("Lỗi lấy thông tin ca"); }
+            } catch(e){ alert("Lỗi lấy thông tin ca: " + e.message); }
         });
 
-        document.getElementById('endShiftForm').addEventListener('submit', async e => {
+        endShiftForm.addEventListener('submit', async e => {
             e.preventDefault();
             try {
-                await postData('/ca/ket-thuc/', { tien_mat_cuoi_ca: document.getElementById('end-shift-actual-cash').value });
+                const payload = {
+                    tien_mat_cuoi_ca: document.getElementById('end-shift-actual-cash').value,
+                    tong_tien_chi: document.getElementById('end-shift-expense').value,
+                    ghi_chu_ca: document.getElementById('end-shift-notes').value
+                };
+                await postData('/ca/ket-thuc/', payload);
+                alert("Chốt ca thành công! Hệ thống sẽ tự động đăng xuất.");
                 document.getElementById('logout-form').submit();
-            } catch(err) { alert(err.message); }
+            } catch(err) { 
+                const errorEl = document.getElementById('end-shift-error');
+                errorEl.textContent = err.message;
+                errorEl.classList.remove('d-none');
+            }
         });
 
         // Main Socket (Notifications)
         try {
             const posSocket = new WebSocket(wsProto + window.location.host + "/ws/dashboard/summary/");
-            const notifSound = document.getElementById('notif-sound');
-            const orderToastEl = document.getElementById('orderToast');
-            const orderToast = new bootstrap.Toast(orderToastEl);
-
             posSocket.onmessage = e => {
                 const data = JSON.parse(e.data);
                 if(data.data?.signal_type === 'NEW_ORDER') {
@@ -856,7 +976,7 @@
         updateCaInfo();
         setInterval(updateCaInfo, 30000);
     });
-  </script>
+</script>
 
   {% block extra_js %}{% endblock %}
 

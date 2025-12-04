@@ -23,31 +23,33 @@
 <!-- Tabs Content -->
 <div class="tab-content pt-3" id="inventoryTabContent">
     <!-- TAB 1: TỒN KHO -->
-    <div class="tab-pane fade show active" id="ton-kho-pane" role="tabpanel">
-        <div class="card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Danh sách nguyên liệu</h5>
-                <button class="btn btn-primary btn-sm" id="addNewIngredientBtn"><i class="bi bi-plus-circle-fill me-2"></i>Thêm Nguyên Liệu Mới</button>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle">
-                        <thead>
-                            <tr>
-                                <th>Tên Nguyên Liệu</th>
-                                <th>Đơn Vị Tính</th>
-                                <th class="text-end">Tồn Kho</th>
-                                <th class="text-center">Hành Động</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inventory-tbody">
-                            <!-- Dữ liệu sẽ được load vào đây bằng JS -->
-                        </tbody>
-                    </table>
-                </div>
+    <!-- TAB 1: TỒN KHO -->
+<div class="tab-pane fade show active" id="ton-kho-pane" role="tabpanel">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Danh sách nguyên liệu</h5>
+            <button class="btn btn-primary btn-sm" id="addNewIngredientBtn"><i class="bi bi-plus-circle-fill me-2"></i>Thêm Nguyên Liệu Mới</button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Tên Nguyên Liệu</th>
+                            <th>Đơn Vị Tính</th>
+                            <th class="text-end">Tồn Kho</th>
+                            <th class="text-end">Giá Vốn</th> <!-- <<< THÊM CỘT MỚI >>> -->
+                            <th class="text-center">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-tbody">
+                        <!-- Dữ liệu sẽ được load vào đây bằng JS -->
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
+</div>
 
     <!-- TAB 2: XỬ LÝ KIỂM KÊ -->
     <div class="tab-pane fade" id="kiem-ke-pane" role="tabpanel">
@@ -139,6 +141,12 @@
                         <label class="form-label">Đơn vị tính</label>
                         <input type="text" class="form-control" id="ingredientUnit" required>
                     </div>
+                    <!-- <<< THÊM TRƯỜNG NHẬP GIÁ VỐN >>> -->
+                    <div class="mb-3">
+                        <label class="form-label">Giá vốn / đơn vị</label>
+                        <input type="number" class="form-control" id="ingredientGiaVon" min="0" step="1" value="0" required>
+                    </div>
+                    <!-- <<< KẾT THÚC >>> -->
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Lưu</button>
@@ -147,6 +155,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- Modal Nhập Kho -->
 <div class="modal fade" id="importModal" tabindex="-1">
@@ -206,7 +215,7 @@
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // --- KHAI BÁO BIẾN CHO CẢ 2 TAB ---
+    // --- KHAI BÁO BIẾN CHO CẢ 3 TAB ---
     // Tab 1: Tồn kho
     const inventoryTbody = document.getElementById('inventory-tbody');
     const ingredientModalEl = document.getElementById('ingredientModal');
@@ -227,11 +236,10 @@ document.addEventListener('DOMContentLoaded', function() {
     let stocktakeData = [];
     let selectedPhieuId = null;
     
-    // <<< DÒNG MỚI: TAB 3 LỊCH SỬ KHO >>>
+    // Tab 3: Lịch sử kho
     const historyTbody = document.getElementById('history-tbody');
     const historyFilterForm = document.getElementById('history-filter-form');
     const historyNhanVienSelect = document.getElementById('history-nhan-vien');
-    
     let allStaffs = [];
 
     // --- HÀM TIỆN ÍCH ---
@@ -241,13 +249,19 @@ document.addEventListener('DOMContentLoaded', function() {
         return date.toLocaleTimeString('vi-VN') + ' ' + date.toLocaleDateString('vi-VN');
     };
     
-    // --- LOGIC CHO TAB 1: TỒN KHO ---
+    const formatCurrency = (val) => {
+        const number = parseFloat(val);
+        if (isNaN(number) || val === null) {
+            return (0).toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+        }
+        return number.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+    };
     
-    // ... (Giữ nguyên các hàm: renderInventory, loadIngredients, xử lý sự kiện cho Tab 1) ...
+    // --- LOGIC CHO TAB 1: TỒN KHO ---
     function renderInventory() {
         inventoryTbody.innerHTML = '';
         if (allIngredients.length === 0) {
-            inventoryTbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Chưa có nguyên liệu nào.</td></tr>';
+            inventoryTbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Chưa có nguyên liệu nào.</td></tr>';
             return;
         }
         allIngredients.forEach(item => {
@@ -256,6 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <td>${item.ten_nguyen_lieu}</td>
                     <td>${item.don_vi_tinh}</td>
                     <td class="text-end fw-bold">${item.so_luong_ton}</td>
+                    <td class="text-end">${formatCurrency(item.gia_von)}</td>
                     <td class="text-center">
                         <button class="btn btn-sm btn-success import-btn" data-id="${item.id}" data-name="${item.ten_nguyen_lieu}">Nhập kho</button>
                         <button class="btn btn-sm btn-outline-primary edit-btn" data-id="${item.id}">Sửa</button>
@@ -266,18 +281,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     async function loadIngredients() {
-        inventoryTbody.innerHTML = '<tr><td colspan="4" class="text-center"><div class="spinner-border spinner-border-sm"></div></td></tr>';
+        inventoryTbody.innerHTML = '<tr><td colspan="5" class="text-center"><div class="spinner-border spinner-border-sm"></div></td></tr>';
         try {
             allIngredients = await apiClient('/api/dashboard/inventory/items/');
             renderInventory();
         } catch (error) {
-            inventoryTbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger">Lỗi: ${error.message}</td></tr>`;
+            inventoryTbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger">Lỗi: ${error.message}</td></tr>`;
         }
     }
     
     addNewIngredientBtn.addEventListener('click', () => {
         currentIngredientId = null;
         ingredientForm.reset();
+        document.getElementById('ingredientGiaVon').value = 0; // Reset giá vốn
         document.getElementById('ingredientModalLabel').textContent = 'Thêm Nguyên Liệu Mới';
         ingredientModal.show();
     });
@@ -291,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('ingredientId').value = item.id;
             document.getElementById('ingredientName').value = item.ten_nguyen_lieu;
             document.getElementById('ingredientUnit').value = item.don_vi_tinh;
+            document.getElementById('ingredientGiaVon').value = item.gia_von; 
             ingredientModal.show();
         }
 
@@ -307,10 +324,13 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         const url = currentIngredientId ? `/api/dashboard/inventory/items/${currentIngredientId}/` : '/api/dashboard/inventory/items/';
         const method = currentIngredientId ? 'PUT' : 'POST';
+        
         const payload = {
             ten_nguyen_lieu: document.getElementById('ingredientName').value,
-            don_vi_tinh: document.getElementById('ingredientUnit').value
+            don_vi_tinh: document.getElementById('ingredientUnit').value,
+            gia_von: document.getElementById('ingredientGiaVon').value 
         };
+        
         try {
             await apiClient(url, { method: method, body: JSON.stringify(payload) });
             ingredientModal.hide();
@@ -338,8 +358,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     // --- LOGIC CHO TAB 2: KIỂM KÊ ---
-    
-    // ... (Giữ nguyên các hàm: loadStocktakes, xử lý sự kiện cho Tab 2) ...
     async function loadStocktakes() {
         stocktakeListDiv.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-primary"></div></div>';
         try {
@@ -436,15 +454,11 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // --- LOGIC CHO TAB 3: LỊCH SỬ KHO ---
-    
-    // Hàm tải danh sách nhân viên để lọc
     async function loadStaffsForFilter() {
          try {
-            // Sử dụng API list users (chỉ lấy NhanVien/Admin)
             const users = await apiClient('/api/dashboard/users/');
             allStaffs = users.filter(u => u.loai_tai_khoan === 'Nhân viên' || u.loai_tai_khoan === 'Admin');
             
-            // Xóa nội dung cũ và thêm option 'Tất cả'
             historyNhanVienSelect.innerHTML = '<option value="all">Tất cả</option>';
             
             allStaffs.forEach(user => {
@@ -455,7 +469,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Hàm render lịch sử kho
     function renderInventoryHistory(data) {
         historyTbody.innerHTML = '';
         if (data.length === 0) {
@@ -479,7 +492,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Hàm tải và áp dụng bộ lọc cho lịch sử kho
     async function loadInventoryHistory() {
         historyTbody.innerHTML = '<tr><td colspan="6" class="text-center p-4"><div class="spinner-border spinner-border-sm"></div></td></tr>';
         
@@ -490,7 +502,6 @@ document.addEventListener('DOMContentLoaded', function() {
             nhan_vien_id: document.getElementById('history-nhan-vien').value,
         };
         
-        // Loại bỏ các tham số rỗng để API query sạch hơn
         const queryString = Object.keys(params)
             .filter(key => params[key] && params[key] !== 'all')
             .map(key => `${key}=${params[key]}`)
@@ -504,12 +515,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Gắn sự kiện thay đổi cho form lọc lịch sử kho
     historyFilterForm.addEventListener('change', loadInventoryHistory);
     
-    // Gắn sự kiện để tải lịch sử kho khi tab được click/hiển thị lần đầu
     document.getElementById('lich-su-tab').addEventListener('shown.bs.tab', async () => {
-         // Chỉ tải dữ liệu nếu chưa có (hoặc nếu bạn muốn luôn tải lại)
          await loadInventoryHistory(); 
     });
 
@@ -517,8 +525,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // --- KHỞI CHẠY BAN ĐẦU ---
     loadIngredients(); 
     loadStocktakes();
-    loadStaffsForFilter(); // Tải danh sách nhân viên
-    // loadInventoryHistory() sẽ được gọi khi người dùng chuyển sang tab
+    loadStaffsForFilter();
 });
 </script>
 {% endblock %}

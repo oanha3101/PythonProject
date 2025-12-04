@@ -172,8 +172,7 @@ class NguyenLieuSerializer(serializers.ModelSerializer):
     """Serializer chi tiết cho Nguyên Liệu để quản lý kho."""
     class Meta:
         model = NguyenLieu
-        fields = ['id', 'ten_nguyen_lieu', 'don_vi_tinh', 'so_luong_ton']
-
+        fields = ['id', 'ten_nguyen_lieu', 'don_vi_tinh', 'so_luong_ton', 'gia_von'] # <<< THÊM 'gia_von' VÀO ĐÂY
 class ChiTietKiemKeSerializer(serializers.ModelSerializer):
     """Serializer dùng trong API tạo phiếu kiểm kê của nhân viên."""
     nguyen_lieu_id = serializers.IntegerField()
@@ -199,7 +198,8 @@ class CaLamViecSerializer(serializers.ModelSerializer):
             'id', 'nhan_vien', 'loai_ca', 'thoi_gian_bat_dau_thuc_te',
             'thoi_gian_ket_thuc_thuc_te', 'ngay_lam_viec', 'tien_mat_ban_dau',
             'trang_thai', 'tong_thu_hien_tai',
-            'tien_mat_cuoi_ca', 'tong_doanh_thu_he_thong', 'chenh_lech'
+            'tien_mat_cuoi_ca', 'tong_doanh_thu_he_thong', 'chenh_lech',
+            'tong_tien_chi', 'ghi_chu_ca'
         ]
 
     def get_tong_thu_hien_tai(self, obj):
@@ -225,7 +225,8 @@ class ChiTietCaLamViecSerializer(serializers.ModelSerializer):
             'id', 'ngay_lam_viec', 'nhan_vien', 'loai_ca', 
             'thoi_gian_bat_dau_thuc_te', 'thoi_gian_ket_thuc_thuc_te',
             'tien_mat_ban_dau', 'tien_mat_cuoi_ca', 'tong_doanh_thu_he_thong', 'chenh_lech',
-            'tong_tien_gio', 'tong_tien_dich_vu', 'chi_tiet_dich_vu'
+            'tong_tien_gio', 'tong_tien_dich_vu', 'chi_tiet_dich_vu',
+            'tong_tien_chi', 'ghi_chu_ca'
         ]
 
     def get_tong_tien_gio(self, obj):

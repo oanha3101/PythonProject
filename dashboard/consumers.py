@@ -40,14 +40,15 @@ class DashboardConsumer(AsyncWebsocketConsumer):
             from quanly.models import CaLamViec, ChiTietDonHang, May, NguyenLieu, PhieuKiemKe
 
             today = timezone.now().date()
-            seven_days_ago = today - timedelta(days=6) # Lấy mốc 7 ngày trước
+            seven_days_ago = today - timedelta(days=6)
             
-            # 1. TÍNH TOÁN TỔNG QUAN (Vẫn giữ HÔM NAY để check chỉ số tức thời)
-            doanh_thu = CaLamViec.objects.filter(ngay_lam_viec=today).aggregate(Sum('tong_doanh_thu_he_thong'))['tong_doanh_thu_he_thong__sum'] or 0
+            # 1. TÍNH TOÁN TỔNG QUAN
+            doanh_thu_decimal = CaLamViec.objects.filter(ngay_lam_viec=today).aggregate(Sum('tong_doanh_thu_he_thong'))['tong_doanh_thu_he_thong__sum'] or 0
+            doanh_thu = float(doanh_thu_decimal) # <<< SỬA Ở ĐÂY
+
             may_dang_chay = May.objects.filter(trang_thai='DANG_SU_DUNG').count()
             tong_so_may = May.objects.count()
             
-            # Kho
             low_stock = NguyenLieu.objects.filter(so_luong_ton__lte=10)[:5]
             inventory_warnings = [{'ten': i.ten_nguyen_lieu, 'ton_kho': i.so_luong_ton, 'don_vi': i.don_vi_tinh} for i in low_stock]
             kiem_ke_cho = PhieuKiemKe.objects.filter(da_xac_nhan=False).count()
@@ -57,12 +58,11 @@ class DashboardConsumer(AsyncWebsocketConsumer):
             rev_data = []
             for i in range(6, -1, -1):
                 d = today - timedelta(days=i)
-                val = CaLamViec.objects.filter(ngay_lam_viec=d).aggregate(Sum('tong_doanh_thu_he_thong'))['tong_doanh_thu_he_thong__sum'] or 0
+                val_decimal = CaLamViec.objects.filter(ngay_lam_viec=d).aggregate(Sum('tong_doanh_thu_he_thong'))['tong_doanh_thu_he_thong__sum'] or 0
                 days.append(d.strftime('%d/%m'))
-                rev_data.append(float(val))
+                rev_data.append(float(val_decimal)) # <<< SỬA Ở ĐÂY
 
             # 3. TOP MÓN (7 NGÀY GẦN NHẤT)
-            # Sửa: Lọc theo ngày làm việc >= 7 ngày trước
             top_items = ChiTietDonHang.objects.filter(
                 don_hang__ca_lam_viec__ngay_lam_viec__gte=seven_days_ago, 
                 don_hang__ca_lam_viec__ngay_lam_viec__lte=today,
@@ -73,7 +73,6 @@ class DashboardConsumer(AsyncWebsocketConsumer):
             top_data = [x['qty'] for x in top_items]
 
             # 4. DANH MỤC (7 NGÀY GẦN NHẤT)
-            # Sửa: Lọc theo ngày làm việc >= 7 ngày trước
             cat_items = ChiTietDonHang.objects.filter(
                 don_hang__ca_lam_viec__ngay_lam_viec__gte=seven_days_ago,
                 don_hang__ca_lam_viec__ngay_lam_viec__lte=today,
@@ -81,7 +80,8 @@ class DashboardConsumer(AsyncWebsocketConsumer):
             ).values('mon__danh_muc__ten_danh_muc').annotate(rev=Sum(F('so_luong') * F('thanh_tien'))).order_by('-rev')
 
             cat_labels = [x.get('mon__danh_muc__ten_danh_muc') or 'Tiền giờ' for x in cat_items]
-            cat_data = [float(x['rev']) for x in cat_items]
+            # Sửa ở đây, đảm bảo `rev` được chuyển thành float
+            cat_data = [float(x['rev']) for x in cat_items] # <<< SỬA Ở ĐÂY
 
             return {
                 'summary_today': {
@@ -97,5 +97,5 @@ class DashboardConsumer(AsyncWebsocketConsumer):
             }
 
         except Exception as e:
-            print(f"\n❌ LỖI DASHBOARD: {e}\n")
+            print(f"\n❌ LỖI DASHBOARD CONSUMER: {e}\n")
             return default_data

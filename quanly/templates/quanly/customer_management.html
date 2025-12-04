@@ -8,9 +8,7 @@
 <link rel="stylesheet" href="{% static 'css/customer.css' %}">
 {% endblock %}
 
-
 {% block content %}
-
 <video autoplay muted loop id="bg-video">
     <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
 </video>
@@ -22,7 +20,7 @@
       <!-- HEADER -->
       <div class="customer-page-header">
         <div class="customer-page-title">
-            <div>
+          <div>
             <h2>Danh Sách Khách Hàng</h2>
             <p>Quản lý tài khoản, số dư và trạng thái.</p>
           </div>
@@ -36,9 +34,9 @@
       <!-- FILTERS -->
       <div class="customer-filters">
         <div class="search-container">
-            <i class="bi bi-search"></i>
-            <input type="text" id="customer-search-input" class="search-input"
-                   placeholder="Tìm theo tên, ID, email...">
+          <i class="bi bi-search"></i>
+          <input type="text" id="customer-search-input" class="search-input"
+                 placeholder="Tìm theo tên, ID...">
         </div>
 
         <select id="status-filter" class="filter-select">
@@ -52,8 +50,8 @@
           <option value="name">Tên</option>
           <option value="balance_desc">Số dư ↓</option>
           <option value="balance_asc">Số dư ↑</option>
-          <option value="revenue_desc">Doanh thu ↓</option>
-          <option value="revenue_asc">Doanh thu ↑</option>
+          <option value="revenue_desc">Tổng Nạp ↓</option>
+          <option value="revenue_asc">Tổng Nạp ↑</option>
         </select>
       </div>
 
@@ -62,7 +60,6 @@
 
         <!-- TABLE -->
         <section class="customer-table-wrapper">
-
           <div class="table-meta">
             <span id="customer-count-text">Tìm thấy 0 khách hàng</span>
           </div>
@@ -72,6 +69,7 @@
               <thead>
                 <tr>
                   <th>Tên</th>
+                  <th class="text-right">Tổng Nạp</th>
                   <th class="text-right">Tổng Chi</th>
                   <th class="text-right">Số Dư</th>
                   <th>Lần cuối</th>
@@ -79,36 +77,35 @@
                   <th class="text-right">Hành động</th>
                 </tr>
               </thead>
-
               <tbody id="customer-table-body">
                 <tr>
-                  <td colspan="6">
-                    <div class="loading-spinner"><div class="spinner"></div></div>
+                  <td colspan="7">
+                    <div class="loading-spinner">
+                      <div class="spinner"></div>
+                    </div>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-
         </section>
 
         <!-- DETAIL PANEL -->
         <aside class="detail-panel" id="detail-panel">
-
           <!-- Placeholder -->
           <div id="detail-placeholder" class="detail-placeholder">
-            <div class="placeholder-icon"><i class="bi bi-person-bounding-box"></i></div>
+            <div class="placeholder-icon">
+              <i class="bi bi-person-bounding-box"></i>
+            </div>
             <h3>Chọn khách hàng</h3>
             <p>Chọn từ bảng để xem chi tiết.</p>
           </div>
 
           <!-- DETAIL VIEW -->
           <div id="detail-view" class="detail-view hidden">
-
             <div class="detail-header">
               <h2 id="detail-username"></h2>
             </div>
-
             <div class="detail-stats">
               <div class="stat-card">
                 <div class="stat-content">
@@ -117,25 +114,18 @@
                 </div>
               </div>
             </div>
-
             <div class="detail-actions">
-
               <button class="action-btn btn-deposit" id="deposit-btn">
                 <i class="bi bi-wallet-fill"></i> Nạp tiền
               </button>
-
               <button class="action-btn btn-password" id="change-password-btn">
                 <i class="bi bi-key-fill"></i> Đổi mật khẩu
               </button>
-
               <button class="action-btn btn-delete" id="delete-customer-btn">
                 <i class="bi bi-trash3-fill"></i> Xóa khách hàng
               </button>
-
             </div>
-
           </div>
-
         </aside>
 
       </div>
@@ -149,55 +139,37 @@
 
 {% endblock %}
 
-
-
 {% block extra_js %}
 <script>
-
-/* ============================= JS FULL HANDLING ============================= */
-
 document.addEventListener("DOMContentLoaded", () => {
-
-    /* DOM */
+    // --- DOM ---
     const tableBody = document.getElementById("customer-table-body");
     const searchInput = document.getElementById("customer-search-input");
     const statusFilter = document.getElementById("status-filter");
     const sortSelect  = document.getElementById("sort-select");
     const countText   = document.getElementById("customer-count-text");
-
     const detailView = document.getElementById("detail-view");
     const detailPlaceholder = document.getElementById("detail-placeholder");
-
     const depositBtn = document.getElementById("deposit-btn");
     const changePwBtn = document.getElementById("change-password-btn");
     const deleteBtn = document.getElementById("delete-customer-btn");
-
     const addCustomerBtn = document.getElementById("add-customer-btn");
-
     const addCustomerModal = new bootstrap.Modal(document.getElementById("addCustomerModal"));
     const depositModal = new bootstrap.Modal(document.getElementById("depositModal"));
     const changePwModal = new bootstrap.Modal(document.getElementById("changePasswordModal"));
-
     const addCustomerForm = document.getElementById("addCustomerForm");
     const depositForm = document.getElementById("depositForm");
     const changePwForm = document.getElementById("changePasswordForm");
 
-    /* STATE */
+    // --- STATE ---
     let customers = [];
     let selectedId = null;
-
     const API = "/pos/api";
 
-    /* UTILS */
+    // --- UTILS ---
     const currency = num => Number(num || 0).toLocaleString("vi-VN") + " đ";
-
-    const getCSRF = (name = "csrftoken") => {
-        return document.cookie
-            .split(";")
-            .map(x => x.trim())
-            .find(x => x.startsWith(name + "="))
-            ?.split("=")[1];
-    };
+    const getCSRF = (name = "csrftoken") =>
+        document.cookie.split(";").map(x => x.trim()).find(x => x.startsWith(name + "="))?.split("=")[1];
 
     const api = async (url, opt = {}) => {
         opt.headers = {
@@ -212,76 +184,44 @@ document.addEventListener("DOMContentLoaded", () => {
         return json;
     };
 
-    /* ================ RENDER TABLE ================ */
+    // --- RENDER & FILTER ---
     function renderTable(data) {
         if (!data.length) {
-            tableBody.innerHTML = `
-                <tr><td colspan="6" style="text-align:center; padding:20px; color:#94a3b8;">
-                    Không tìm thấy khách hàng
-                </td></tr>`;
+            tableBody.innerHTML =
+                `<tr><td colspan="7" style="text-align:center; padding:20px; color:#94a3b8;">Không tìm thấy khách hàng</td></tr>`;
             return;
         }
-
         tableBody.innerHTML = data.map(c => {
-
             const id = c.tai_khoan_id || c.id;
             const status =
-                c.is_active === false ? 
-                    `<span class='status-pill' style='color:#ef4444;'>Đã khóa</span>` :
-                c.is_online ?
-                    `<span class='status-pill' style='color:#10b981;'>Đang chơi</span>` :
-                    `<span class='status-pill' style='color:#94a3b8;'>Offline</span>`;
-
+                c.is_active === false
+                    ? `<span class="status-pill" style="color:#ef4444;">Đã khóa</span>`
+                    : c.is_online
+                        ? `<span class="status-pill" style="color:#10b981;">Đang chơi</span>`
+                        : `<span class="status-pill" style="color:#94a3b8;">Offline</span>`;
             return `
             <tr data-id="${id}">
                 <td>
-                    <div class="customer-name-cell">
-                        <div class="customer-avatar">${c.username[0]}</div>
-                        <div>
-                            <div class="customer-name-main">${c.username}</div>
-                            <div class="customer-name-sub">ID: ${id}</div>
-                        </div>
+                  <div class="customer-name-cell">
+                    <div class="customer-avatar">${c.username[0].toUpperCase()}</div>
+                    <div>
+                      <div class="customer-name-main">${c.username}</div>
+                      <div class="customer-name-sub">ID: ${id}</div>
                     </div>
+                  </div>
                 </td>
-
-                <td class="text-right">${currency(c.tong_doanh_thu || 0)}</td>
-                <td class="text-right" style="color:#10b981;">${currency(c.so_du)}</td>
+                <td class="text-right" style="color:#a5b4fc;">${currency(c.tong_nap || 0)}</td>
+                <td class="text-right" style="color:#fb7185;">${currency(c.tong_chi_tieu || 0)}</td>
+                <td class="text-right" style="color:#4ade80;">${currency(c.so_du)}</td>
                 <td>${c.lan_cuoi || "--"}</td>
                 <td>${status}</td>
-
                 <td class="text-right">
-                    <button class="table-detail-btn" data-id="${id}">Chi tiết</button>
+                  <button class="table-detail-btn" data-id="${id}">Chi tiết</button>
                 </td>
             </tr>`;
         }).join("");
     }
 
-    /* ================ CLICK HANDLER ================ */
-    tableBody.addEventListener("click", (e) => {
-        const btn = e.target.closest(".table-detail-btn");
-        if (!btn) return;
-        let id = btn.dataset.id;
-        selectCustomer(id);
-    });
-
-    function selectCustomer(id) {
-        selectedId = id;
-        renderDetail();
-    }
-
-    /* ================ DETAIL VIEW ================ */
-    function renderDetail() {
-        const c = customers.find(x => (x.tai_khoan_id || x.id) == selectedId);
-        if (!c) return;
-
-        detailPlaceholder.classList.add("hidden");
-        detailView.classList.remove("hidden");
-
-        document.getElementById("detail-username").textContent = c.username;
-        document.getElementById("detail-balance").textContent = currency(c.so_du);
-    }
-
-    /* ================ FILTERS ================ */
     function applyFilters() {
         let t = searchInput.value.toLowerCase();
         let st = statusFilter.value;
@@ -291,132 +231,158 @@ document.addEventListener("DOMContentLoaded", () => {
             let id = c.tai_khoan_id || c.id;
             let hay = `${c.username} ${id}`.toLowerCase();
             if (t && !hay.includes(t)) return false;
-
-            if (st === "online"  && !c.is_online) return false;
+            if (st === "online" && !c.is_online) return false;
             if (st === "offline" && c.is_online) return false;
-            if (st === "locked"  && c.is_active !== false) return false;
-
+            if (st === "locked" && c.is_active !== false) return false;
             return true;
         });
 
-        /* sort */
-        data.sort((a,b)=>{
+        data.sort((a, b) => {
             if (sortKey === "name") return a.username.localeCompare(b.username);
             if (sortKey === "balance_desc") return b.so_du - a.so_du;
-            if (sortKey === "balance_asc")  return a.so_du - b.so_du;
-            if (sortKey === "revenue_desc") return b.tong_doanh_thu - a.tong_doanh_thu;
-            if (sortKey === "revenue_asc")  return a.tong_doanh_thu - b.tong_doanh_thu;
+            if (sortKey === "balance_asc") return a.so_du - b.so_du;
+            if (sortKey === "revenue_desc") return (b.tong_nap || 0) - (a.tong_nap || 0);
+            if (sortKey === "revenue_asc") return (a.tong_nap || 0) - (b.tong_nap || 0);
+            return 0;
         });
 
         countText.textContent = `Tìm thấy ${data.length} khách hàng`;
         renderTable(data);
     }
 
-    searchInput.addEventListener("input", applyFilters);
-    statusFilter.addEventListener("change", applyFilters);
-    sortSelect.addEventListener("change", applyFilters);
+    function selectCustomer(id) {
+        selectedId = id;
+        renderDetail();
+    }
 
-    /* ================ LOAD DATA ================ */
+    function renderDetail() {
+        const c = customers.find(x => (x.tai_khoan_id || x.id) == selectedId);
+        if (!c) {
+            detailPlaceholder.classList.remove("hidden");
+            detailView.classList.add("hidden");
+            return;
+        }
+        detailPlaceholder.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        document.getElementById("detail-username").textContent = c.username;
+        document.getElementById("detail-balance").textContent = currency(c.so_du);
+    }
+
+    // --- LOAD DATA ---
+    async function loadFresh() {
+        const raw = await api("/khach-hang/");
+        customers = raw.map(c => ({ ...c, tai_khoan_id: c.tai_khoan_id || c.id }));
+        applyFilters();
+        if (selectedId) renderDetail();
+    }
+
     function loadInitial() {
         try {
             const raw = document.getElementById("customer-json-data").textContent;
-            customers = JSON.parse(raw).map(c => ({
-                ...c,
-                tai_khoan_id: c.tai_khoan_id || c.id
-            }));
+            customers = JSON.parse(raw).map(c => ({ ...c, tai_khoan_id: c.tai_khoan_id || c.id }));
             applyFilters();
         } catch (err) {
             console.error("JSON error", err);
         }
     }
 
-    /* ================ ACTION BUTTONS ================ */
+    // --- EVENT LISTENERS ---
+    tableBody.addEventListener("click", (e) => {
+        const btn = e.target.closest(".table-detail-btn");
+        if (btn) selectCustomer(btn.dataset.id);
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    statusFilter.addEventListener("change", applyFilters);
+    sortSelect.addEventListener("change", applyFilters);
+
     addCustomerBtn.addEventListener("click", () => {
         addCustomerForm.reset();
         addCustomerModal.show();
     });
 
     depositBtn.addEventListener("click", () => {
-        let c = customers.find(x=>x.tai_khoan_id==selectedId);
+        if (!selectedId) return;
+        let c = customers.find(x => x.tai_khoan_id == selectedId);
         document.getElementById("deposit-customer-name").textContent = c.username;
         depositForm.reset();
         depositModal.show();
     });
 
     changePwBtn.addEventListener("click", () => {
-        let c = customers.find(x=>x.tai_khoan_id==selectedId);
+        if (!selectedId) return;
+        let c = customers.find(x => x.tai_khoan_id == selectedId);
         document.getElementById("change-password-customer-name").textContent = c.username;
         changePwForm.reset();
         changePwModal.show();
     });
 
     deleteBtn.addEventListener("click", async () => {
+        if (!selectedId) return;
         if (!confirm("Xóa khách hàng này?")) return;
         try {
-            await api(`/khach-hang/${selectedId}/`, { method:"DELETE" });
+            await api(`/khach-hang/${selectedId}/`, { method: "DELETE" });
             alert("Đã xóa!");
             selectedId = null;
-            detailView.classList.add("hidden");
-            detailPlaceholder.classList.remove("hidden");
-            loadFresh();
-        } catch (err) { alert(err.message); }
+            renderDetail();
+            await loadFresh();
+        } catch (err) {
+            alert(err.message);
+        }
     });
 
-    /* SUBMIT FORMS */
-    addCustomerForm.addEventListener("submit", async (e)=>{
+    // --- FORM SUBMISSIONS ---
+    addCustomerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        try{
-            await api("/khach-hang/",{
-                method:"POST",
-                body:JSON.stringify({
-                    username:document.getElementById("new-username").value,
-                    password:document.getElementById("new-password").value
+        try {
+            await api("/khach-hang/", {
+                method: "POST",
+                body: JSON.stringify({
+                    username: document.getElementById("new-username").value,
+                    password: document.getElementById("new-password").value
                 })
             });
             addCustomerModal.hide();
-            loadFresh();
-        }catch(err){ alert(err.message); }
+            await loadFresh();
+        } catch (err) {
+            alert(err.message);
+        }
     });
 
-    depositForm.addEventListener("submit", async (e)=>{
+    depositForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        try{
+        try {
             await api(`/khach-hang/${selectedId}/nap-tien/`, {
-                method:"POST",
-                body:JSON.stringify({
-                    so_tien:document.getElementById("deposit-amount").value
+                method: "POST",
+                body: JSON.stringify({
+                    so_tien: document.getElementById("deposit-amount").value
                 })
             });
             depositModal.hide();
-            loadFresh();
-        } catch(err){ alert(err.message); }
+            await loadFresh();
+        } catch (err) {
+            alert(err.message);
+        }
     });
 
-    changePwForm.addEventListener("submit", async (e)=>{
+    changePwForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        try{
-            await api(`/khach-hang/${selectedId}/`,{
-                method:"PATCH",
-                body:JSON.stringify({
-                    new_password:document.getElementById("change-password-new").value
+        try {
+            await api(`/khach-hang/${selectedId}/`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                    new_password: document.getElementById("change-password-new").value
                 })
             });
             changePwModal.hide();
             alert("Đổi mật khẩu thành công");
-        } catch(err){ alert(err.message); }
+        } catch (err) {
+            alert(err.message);
+        }
     });
 
-    async function loadFresh(){
-        const raw = await api("/khach-hang/");
-        customers = raw.map(c=>({
-            ...c,
-            tai_khoan_id: c.tai_khoan_id || c.id
-        }));
-        applyFilters();
-    }
-
+    // --- INITIALIZATION ---
     loadInitial();
 });
-
 </script>
 {% endblock %}

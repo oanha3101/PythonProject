@@ -32,43 +32,49 @@
     </div>
 </div>
 
-<!-- 2. Modal Nạp Tiền (ĐÃ SỬA GIAO DIỆN) -->
+<!-- 2. Modal Nạp Tiền (ĐÃ THIẾT KẾ LẠI HOÀN TOÀN) -->
 <div class="modal fade" id="depositModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg">
-            <!-- Header màu xanh lá -->
-            <div class="modal-header bg-success text-white">
-                <h5 class="modal-title"><i class="bi bi-cash-coin me-2"></i>Nạp Tiền Tài Khoản</h5>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-wallet2 me-2"></i>Nạp Tiền Tài Khoản</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body p-4">
+            <div class="modal-body">
                 <form id="depositForm">
-                    <div class="text-center mb-4">
+                    <div class="text-center mb-3">
                         <p class="text-muted mb-1">Khách hàng</p>
-                        <h3 class="fw-bold text-primary" id="deposit-customer-name">...</h3>
+                        <h3 class="fw-bold" id="deposit-customer-name" style="color: var(--cyan);">...</h3>
                     </div>
 
-                    <div class="mb-4">
-                        <label class="form-label fw-bold">Số tiền muốn nạp</label>
-                        <div class="input-group input-group-lg">
-                            <input type="number" id="deposit-amount" class="form-control fw-bold text-success" placeholder="0" min="1000" step="1000" required>
-                            <span class="input-group-text fw-bold">VNĐ</span>
+                    <div class="mb-3">
+                        <label class="form-label">Số tiền muốn nạp</label>
+                        <div class="input-group">
+                            <input type="number" id="deposit-amount" class="form-control" placeholder="0" min="1000" step="1000" required>
+                            <span class="input-group-text">VNĐ</span>
                         </div>
-                        <div class="form-text">Nhập số tiền (VD: 50000)</div>
+                    </div>
+                    
+                    <!-- <<< KHUNG NHẬP MÃ KHUYẾN MÃI MỚI >>> -->
+                    <div class="mb-3">
+                        <label class="form-label">Mã khuyến mãi (nếu có)</label>
+                        <div class="input-group">
+                            <input type="text" id="deposit-promo-code" class="form-control" placeholder="VD: NAP50K">
+                            <button class="btn btn-outline-info" type="button" id="check-promo-btn">Kiểm tra</button>
+                        </div>
                     </div>
 
-                    <!-- Gợi ý nhanh -->
-                    <div class="d-flex gap-2 mb-4 justify-content-center">
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=10000">10k</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=20000">20k</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=50000">50k</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('deposit-amount').value=100000">100k</button>
+                    <!-- <<< KHUNG HIỂN THỊ KẾT QUẢ KHUYẾN MÃI >>> -->
+                    <div id="deposit-bonus-details" class="p-3 rounded mb-3 d-none" style="background: rgba(34, 211, 238, 0.1); border: 1px solid var(--cyan);">
+                        <div class="d-flex justify-content-between"><span>Tiền thưởng:</span> <strong id="deposit-bonus-amount" class="text-success"></strong></div>
+                        <div class="d-flex justify-content-between mt-1"><span>Thực nhận:</span> <strong id="deposit-final-amount" class="text-info"></strong></div>
+                        <small id="deposit-promo-message" class="d-block text-muted mt-2"></small>
                     </div>
 
                     <div id="deposit-error" class="alert alert-danger d-none"></div>
 
                     <div class="d-grid">
-                        <button type="submit" class="btn btn-success btn-lg fw-bold">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold" id="confirm-deposit-btn">
                             <i class="bi bi-check-circle-fill me-2"></i>Xác Nhận Nạp Tiền
                         </button>
                     </div>
@@ -77,6 +83,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- 3. Modal Đổi Mật Khẩu -->
 <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">

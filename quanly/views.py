@@ -167,8 +167,7 @@ def retail_order_view(request):
 def inventory_view(request):
     """View để hiển thị trang Quản Lý Kho."""
     return render(request, 'quanly/inventory.html')
-
-
+# <<< THAY THẾ TOÀN BỘ HÀM NÀY >>>
 @cashier_access_required
 def customer_management_view(request):
     """View hiển thị danh sách khách hàng với dữ liệu JSON đầy đủ."""
@@ -178,11 +177,20 @@ def customer_management_view(request):
         trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA,
     )
 
+    # Câu query tính toán chính xác Tổng Nạp và Tổng Chi
     customers = KhachHang.objects.select_related('tai_khoan').annotate(
         tong_nap_tinh_toan=Coalesce(
             Sum(
                 'giaodichtaichinh__so_tien',
-                filter=Q(giaodichtaichinh__so_tien__gt=0)
+                filter=Q(giaodichtaichinh__loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.NAP_TIEN)
+            ),
+            Value(0),
+            output_field=DecimalField()
+        ),
+        tong_chi_tieu_tinh_toan=Coalesce(
+            Sum(
+                'giaodichtaichinh__so_tien',
+                filter=Q(giaodichtaichinh__loai_giao_dich=GiaoDichTaiChinh.LoaiGiaoDich.THANH_TOAN_TK)
             ),
             Value(0),
             output_field=DecimalField()
@@ -197,7 +205,8 @@ def customer_management_view(request):
             "tai_khoan_id": c.pk,
             "username": c.username,
             "so_du": float(c.so_du),
-            "tong_doanh_thu": float(c.tong_nap_tinh_toan),
+            "tong_nap": float(c.tong_nap_tinh_toan), 
+            "tong_chi_tieu": float(c.tong_chi_tieu_tinh_toan),
             "lan_cuoi": (
                 c.lan_cuoi_tinh_toan.strftime('%H:%M %d/%m/%Y')
                 if c.lan_cuoi_tinh_toan else "Chưa truy cập"
@@ -210,8 +219,6 @@ def customer_management_view(request):
         'full_customer_data': customer_data,
     }
     return render(request, 'quanly/customer_management.html', context)
-
-
 @cashier_access_required
 def reports_view(request):
     """View để hiển thị trang Báo cáo và Lịch sử."""

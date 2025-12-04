@@ -146,6 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         try {
             const response = await fetch(`${API_BASE_URL}/bao-cao/ca/${shiftId}/`);
+            if (!response.ok) throw new Error("Lỗi tải dữ liệu chi tiết ca.");
             const data = await response.json();
             
             document.getElementById('report-shift-name').textContent = `${data.loai_ca} - ${new Date(data.ngay_lam_viec).toLocaleDateString('vi-VN')}`;
@@ -155,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const serviceTbody = document.getElementById('report-service-details');
             serviceTbody.innerHTML = '';
-            if(data.chi_tiet_dich_vu.length > 0){
+            if(data.chi_tiet_dich_vu && data.chi_tiet_dich_vu.length > 0){
                 data.chi_tiet_dich_vu.forEach(item => {
                     serviceTbody.innerHTML += `
                         <tr>
@@ -167,8 +168,40 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 serviceTbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Không có doanh thu dịch vụ trong ca này.</td></tr>';
             }
+
+            // <<< THÊM CODE ĐỂ HIỂN THỊ TIỀN CHI VÀ GHI CHÚ >>>
+            const summaryContainer = document.querySelector('.revenue-summary');
+            
+            // Xóa các mục cũ nếu có để tránh trùng lặp
+            summaryContainer.querySelector('#report-expense-item')?.remove();
+            const reportViewBody = document.querySelector('#report-view .card-body');
+            reportViewBody.querySelector('#report-notes-item')?.remove();
+
+            // Thêm mục tiền chi
+            if (data.tong_tien_chi && parseFloat(data.tong_tien_chi) > 0) {
+                const expenseHtml = `
+                    <div class="col-md-6 mb-2" id="report-expense-item">
+                        <div class="summary-item text-warning">
+                            <span>Tổng tiền chi:</span>
+                            <strong>- ${formatCurrency(data.tong_tien_chi)}</strong>
+                        </div>
+                    </div>`;
+                // Chèn vào sau mục tiền dịch vụ
+                document.getElementById('report-revenue-service').closest('.col-md-6').insertAdjacentHTML('afterend', expenseHtml);
+            }
+            
+            // Thêm mục ghi chú
+            if (data.ghi_chu_ca) {
+                 const notesHtml = `
+                    <div class="mt-4" id="report-notes-item">
+                        <h6 class="details-title">Ghi chú của nhân viên:</h6>
+                        <p class="text-muted fst-italic bg-light p-2 rounded border" style="white-space: pre-wrap;">${data.ghi_chu_ca}</p>
+                    </div>`;
+                summaryContainer.parentElement.insertAdjacentHTML('beforeend', notesHtml);
+            }
+
         } catch (error) {
-             document.getElementById('report-service-details').innerHTML = `<tr><td colspan="3" class="text-center text-danger">Lỗi tải chi tiết báo cáo.</td></tr>`;
+             document.getElementById('report-service-details').innerHTML = `<tr><td colspan="3" class="text-center text-danger">${error.message}</td></tr>`;
         }
     }
 
@@ -178,15 +211,16 @@ document.addEventListener('DOMContentLoaded', function() {
         const query = new URLSearchParams(params).toString();
         try {
             const response = await fetch(`${API_BASE_URL}/bao-cao/lich-su-ca/?${query}`);
+            if (!response.ok) throw new Error("Lỗi tải lịch sử ca.");
             shifts = await response.json();
             renderShiftList(shifts);
         } catch(error) {
-             shiftList.innerHTML = '<p class="text-danger text-center p-4">Lỗi tải lịch sử ca.</p>';
+             shiftList.innerHTML = `<p class="text-danger text-center p-4">${error.message}</p>`;
         }
     }
 
     // --- SỰ KIỆN ---
-    filterForm.addEventListener('change', () => { // Lọc ngay khi thay đổi ngày
+    filterForm.addEventListener('change', () => {
         const params = {
             start_date: document.getElementById('start_date').value,
             end_date: document.getElementById('end_date').value,
@@ -199,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const item = e.target.closest('.list-group-item');
         if (item) {
             selectedShiftId = parseInt(item.dataset.id);
-            renderShiftList(shifts);
+            renderShiftList(shifts); // Re-render để highlight mục được chọn
             renderReportDetail(selectedShiftId);
         }
     });

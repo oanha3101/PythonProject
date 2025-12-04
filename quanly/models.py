@@ -177,6 +177,10 @@ class CaLamViec(models.Model):
     tien_mat_ban_dau = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     trang_thai = models.CharField(max_length=20, choices=TrangThai.choices, default=TrangThai.DANG_DIEN_RA)
     tien_mat_cuoi_ca = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name="Tiền mặt cuối ca (NV nhập)")
+    # <<< THÊM 2 TRƯỜNG MỚI VÀO ĐÂY >>>
+    tong_tien_chi = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name="Tổng tiền chi trong ca")
+    ghi_chu_ca = models.TextField(blank=True, null=True, verbose_name="Ghi chú cuối ca")
+    # <<< KẾT THÚC THÊM TRƯỜNG MỚI >>>
     tong_doanh_thu_he_thong = models.DecimalField(max_digits=15, decimal_places=2, default=0, verbose_name="Tổng doanh thu (hệ thống)")
     chenh_lech = models.DecimalField(max_digits=15, decimal_places=2, default=0, verbose_name="Chênh lệch")
 
