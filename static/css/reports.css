@@ -1,0 +1,298 @@
+/* ========== REPORTS PAGE - TRANSPARENT DARK THEME ========== */
+
+/* VIDEO BACKGROUND & BODY */
+body {
+    background-color: #0f172a;
+    color: #e5e7eb;
+}
+
+#bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.4) saturate(1.2);
+}
+
+/* ========== CARD TRONG SUỐT - ÁP DỤNG CHO CẢ 2 BÊN ========== */
+.card {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Chiều cao cố định cho cả 2 cột */
+.col-lg-5 .card,
+.col-lg-7 .card {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    background: rgba(30, 41, 59, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin: 0;
+    color: #ffffff;
+}
+
+.card-body {
+    padding: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Thanh cuộn đẹp cho cả 2 cột */
+.card-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.card-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== CỘT TRÁI - LỊCH SỬ CA ========== */
+
+/* Filter ngày */
+#filter-form .form-control {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    color: #e5e7eb;
+}
+
+#filter-form .form-control:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+    background: rgba(15, 23, 42, 0.8);
+}
+
+/* Danh sách ca */
+#shift-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+#shift-list .list-group-item {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: #e5e7eb;
+    transition: all 0.2s ease-in-out;
+}
+
+#shift-list .list-group-item:hover {
+    background: rgba(51, 65, 85, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+#shift-list .list-group-item.active {
+    background: rgba(96, 165, 250, 0.3);
+    border-color: #60a5fa;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#shift-list .list-group-item h6 {
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+#shift-list .list-group-item small {
+    color: #cbd5e1;
+}
+
+/* ========== CỘT PHẢI - BÁO CÁO CHI TIẾT ========== */
+
+/* Placeholder */
+#report-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+}
+
+.placeholder-content {
+    text-align: center;
+    color: #94a3b8;
+}
+
+.placeholder-icon {
+    font-size: 4rem;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.placeholder-content h4 {
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+}
+
+/* Report View */
+#report-view .card-header h5 .text-info {
+    color: #60a5fa !important;
+}
+
+/* Nút Xuất Excel */
+#export-shift-excel-btn {
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+    font-weight: 500;
+}
+
+#export-shift-excel-btn:hover {
+    background: rgba(34, 197, 94, 0.3);
+    border-color: rgba(34, 197, 94, 0.6);
+    color: #86efac;
+}
+
+/* Tổng kết doanh thu */
+.revenue-summary {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-title {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-item span {
+    color: #cbd5e1;
+}
+
+.summary-item strong {
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-total span {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+}
+
+.summary-total .total-amount {
+    color: #60a5fa;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Chi tiết dịch vụ */
+.service-details {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+.details-title {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+/* Bảng chi tiết */
+.table {
+    color: #e5e7eb;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    color: #ffffff;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    background: transparent;
+    padding: 0.75rem 0.5rem;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table tbody td {
+    background: transparent !important;
+    vertical-align: middle;
+    padding: 0.85rem 0.5rem;
+    color: #e5e7eb;
+}
+
+/* Text utilities */
+.text-muted {
+    color: #94a3b8 !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-end {
+    text-align: right;
+}
+
+/* Spinner */
+.spinner-border {
+    color: #60a5fa;
+}

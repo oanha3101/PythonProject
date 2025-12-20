@@ -4,6 +4,7 @@ from asgiref.sync import async_to_sync, sync_to_async
 from channels.layers import get_channel_layer # <<< DÒNG NÀY PHẢI ĐƯỢC THÊM
 from django.contrib.auth import authenticate
 # Cần cho Django Forms (hoặc DRF Validation)
+
 from django.forms import ValidationError # <<< DÒNG NÀY PHẢI ĐƯỢC THÊM
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
@@ -18,7 +19,9 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.authentication import SessionAuthentication, BasicAuthentication
-
+# Thêm 2 dòng này vào ngay dưới các dòng import khác ở đầu file
+from openpyxl import Workbook
+from openpyxl.styles import Font, Alignment
 from rest_framework.permissions import AllowAny 
 from .utils import update_menu_item_availability_by_ingredient # <<< THAY ĐỔI DÒNG IMPORT NÀY
 # Imports từ các app khác
@@ -36,15 +39,14 @@ from .models import (
     NguyenLieu, PhieuKiemKe, ChiTietKiemKe, LichSuThayDoiKho,
     ThongBao, KhachHang, KhuyenMai, KhuyenMaiSuDung
 )
-
-# Import Serializers
 from .serializers import (
-    DonHangDichVuSerializer, KhuyenMaiSerializer, MaySerializer, ChiTietPhienSerializer, CaLamViecSerializer,
+    DonHangDichVuSerializer, KhuyenMaiSerializer, MaySerializer, 
+    ChiTietPhienSerializer, CaLamViecSerializer,
     LoaiCaSerializer, MenuItemSerializer, NguyenLieuSerializer,
     KhachHangSerializer, TaoKhachHangSerializer, DoiMatKhauSerializer,
-    ChiTietCaLamViecSerializer
+    ChiTietCaLamViecSerializer, ThongBaoSerializer,
+    TinNhanSerializer # <<< THÊM DÒNG NÀY VÀO DANH SÁCH IMPORT
 )
-
 # -----------------------------------------------------------------------------
 # 1. HÀM HELPER VÀ DECORATOR (Đã FIX)
 # -----------------------------------------------------------------------------
@@ -1181,30 +1183,55 @@ class XuatBaoCaoChiTietCaAPIView(APIView):
     permission_classes = [IsNhanVien]
     
     def get(self, request, pk, *args, **kwargs):
-        # ... (Sử dụng hàm helper) ...
-        nhan_vien = get_nhan_vien_object(request) # Gọi Helper
+        nhan_vien = get_nhan_vien_object(request)
         try:
             ca = CaLamViec.objects.get(pk=pk, nhan_vien=nhan_vien)
         except CaLamViec.DoesNotExist:
-            return HttpResponse("Không tìm thấy ca làm việc hoặc bạn không có quyền truy cập.", status=404)
-        # ... (Phần còn lại của hàm) ...
+            return HttpResponse("Không tìm thấy ca.", status=404)
         
         serializer = ChiTietCaLamViecSerializer(ca)
         data = serializer.data
         
+        wb = Workbook()
+        ws = wb.active
+        ws.title = f"Ca_{ca.id}"
+        
+        # Style cơ bản
+        bold_font = Font(bold=True)
+        center_align = Alignment(horizontal='center')
+        
+        # Header
+        ws.merge_cells('A1:D1')
+        ws['A1'] = f"BÁO CÁO CHI TIẾT CA LÀM VIỆC #{ca.id}"
+        ws['A1'].font = Font(size=14, bold=True)
+        ws['A1'].alignment = center_align
+
+        # Thông tin chung
+        info = [
+            ["Ngày làm việc:", data['ngay_lam_viec']],
+            ["Nhân viên:", data['nhan_vien']],
+            ["Ca:", data['loai_ca']],
+            ["Tiền mặt đầu ca:", data['tien_mat_ban_dau']],
+            ["Tiền mặt cuối ca (NV nhập):", data['tien_mat_cuoi_ca']],
+            ["Tổng doanh thu hệ thống:", data['tong_doanh_thu_he_thong']],
+            ["Chênh lệch:", data['chenh_lech']],
+            ["Tổng tiền chi:", data.get('tong_tien_chi', 0)],
+            ["Ghi chú:", data.get('ghi_chu_ca', '')]
+        ]
+        for row in info:
+            ws.append(row)
+
+        ws.append([]) # Dòng trống
+        ws.append(["CHI TIẾT DỊCH VỤ ĐÃ BÁN"])
+        ws.append(["Tên món", "Số lượng", "Doanh thu"])
+        
+        for item in data['chi_tiet_dich_vu']:
+            ws.append([item['mon__ten_mon'], item['so_luong_ban'], item['doanh_thu']])
+
         response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        response['Content-Disposition'] = f'attachment; filename="BaoCaoCa_{ca.id}_{ca.ngay_lam_viec.strftime("%d%m%Y")}.xlsx"'
-        
-        try:
-            # ... (Logic tạo Excel giữ nguyên) ...
-            
-            # Trả về response
-            return response
-        except Exception as e:
-            print(f"Lỗi khi tạo file Excel: {e}")
-            return HttpResponse(f"Đã có lỗi xảy ra khi tạo file báo cáo: {e}", status=500)
-        
-        
+        response['Content-Disposition'] = f'attachment; filename="BaoCaoCa_{ca.id}.xlsx"'
+        wb.save(response)
+        return response
         # <<< THÊM MỘT API VIEW ĐỂ KIỂM TRA MÃ KHUYẾN MÃI TỪ FRONTEND MÀ KHÔNG TẠO ĐƠN HÀNG >>>
 class CheckPromotionAPIView(APIView):
     authentication_classes = [SessionAuthentication, BasicAuthentication]
@@ -1283,12 +1310,11 @@ class NhanVienNoDichVuListAPIView(generics.ListAPIView):
 # quanly/api_views.py
 
 # File: quanly/api_views.py
-
 class ClientLoginAPIView(APIView):
     """
     API để khách hàng tự đăng nhập tại máy trạm.
     """
-    permission_classes = [AllowAny] # Không cần đăng nhập trước, vì đang đứng ở màn hình khóa
+    permission_classes = [AllowAny] # Cho phép truy cập từ màn hình khóa
 
     @transaction.atomic
     def post(self, request, pk, format=None): # pk là ID của máy
@@ -1306,7 +1332,7 @@ class ClientLoginAPIView(APIView):
         
         khach_hang = user.khachhang
         
-        # <<< SỬA LỖI TẠI ĐÂY: KIỂM TRA KHÁCH HÀNG CÓ ĐANG ONLINE KHÔNG >>>
+        # 3. KIỂM TRA TRÙNG LẶP: Khách hàng có đang chơi ở máy khác không?
         phien_dang_chay_cua_khach = PhienSuDung.objects.filter(
             khach_hang=khach_hang,
             trang_thai=PhienSuDung.TrangThai.DANG_DIEN_RA
@@ -1315,12 +1341,11 @@ class ClientLoginAPIView(APIView):
         if phien_dang_chay_cua_khach:
             ten_may_dang_dung = phien_dang_chay_cua_khach.may.ten_may
             return Response(
-                {'error': f'Tài khoản này đã đăng nhập tại máy {ten_may_dang_dung}.'}, 
+                {'error': f'Tài khoản này đang được sử dụng tại máy {ten_may_dang_dung}.'}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
-        # <<< KẾT THÚC SỬA LỖI >>>
 
-        # 3. Kiểm tra số dư và Máy
+        # 4. Kiểm tra trạng thái Máy và Số dư
         try:
             may = May.objects.select_for_update().get(pk=pk)
         except May.DoesNotExist:
@@ -1332,37 +1357,44 @@ class ClientLoginAPIView(APIView):
         if khach_hang.so_du <= 0:
             return Response({'error': 'Tài khoản đã hết tiền. Vui lòng nạp thêm.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # 4. Lấy nhân viên mặc định để gán vào 'người mở'
+        # 5. Kiểm tra Ca làm việc
+        current_shift = CaLamViec.objects.filter(trang_thai=CaLamViec.TrangThai.DANG_DIEN_RA).first()
+        if not current_shift:
+             return Response({'error': 'Phòng máy chưa bắt đầu ca làm việc. Vui lòng báo nhân viên.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # 6. Lấy nhân viên mặc định (người chịu trách nhiệm hệ thống)
         nhan_vien_auto = NhanVien.objects.first() 
         if not nhan_vien_auto:
              return Response({'error': 'Lỗi hệ thống: Chưa cấu hình nhân viên quản trị.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-        # 5. TẠO PHIÊN
-        current_shift = CaLamViec.objects.filter(trang_thai=CaLamViec.TrangThai.DANG_DIEN_RA).first()
-        if not current_shift:
-             return Response({'error': 'Phòng máy chưa bắt đầu ca làm việc.'}, status=status.HTTP_400_BAD_REQUEST)
-
+        # 7. TẠO PHIÊN SỬ DỤNG
         phien_moi = PhienSuDung.objects.create(
             may=may,
             nhan_vien_mo_phien=nhan_vien_auto,
             ca_lam_viec=current_shift,
             khach_hang=khach_hang,
-            hinh_thuc=PhienSuDung.HinhThuc.TRA_TRUOC
+            hinh_thuc=PhienSuDung.HinhThuc.TRA_TRUOC # Khách tự đăng nhập luôn là trả trước
         )
 
-        # 6. Cập nhật trạng thái máy
+        # 8. Cập nhật trạng thái máy
         may.trang_thai = May.TrangThai.DANG_SU_DUNG
         may.save()
 
-        # 7. Gửi WebSocket cho Admin (để chuyển máy thành màu xanh)
-        channel_layer = get_channel_layer()
-        new_summary_data = DashboardSummaryAPIView().calculate_summary() 
-        async_to_sync(channel_layer.group_send)(
-            "dashboard_summary",
-            {"type": "send_summary_update", "data": new_summary_data},
-        )
+        # 9. CẬP NHẬT DASHBOARD ADMIN (Fix Circular Import)
+        try:
+            from dashboard.api_views import DashboardSummaryAPIView
+            channel_layer = get_channel_layer()
+            # Gọi hàm tính toán số liệu mới
+            summary_data = DashboardSummaryAPIView().calculate_summary() 
 
-        # 8. Gửi WebSocket chính máy này (để Client tự mở khóa)
+            async_to_sync(channel_layer.group_send)(
+                "dashboard_summary",
+                {"type": "send_summary_update", "data": summary_data},
+            )
+        except Exception as e:
+            print(f"Lỗi gửi tin nhắn Dashboard: {e}")
+
+        # 10. GỬI TÍN HIỆU MỞ KHÓA CHO MÁY TRẠM
         async_to_sync(channel_layer.group_send)(
             f"machine_{may.id}", 
             {
@@ -1376,8 +1408,11 @@ class ClientLoginAPIView(APIView):
             }
         )
 
-        return Response({'success': 'Đăng nhập thành công!', 'phien_id': phien_moi.id})
-    
+        return Response({
+            'success': 'Đăng nhập thành công!', 
+            'phien_id': phien_moi.id,
+            'username': khach_hang.username
+        }, status=status.HTTP_200_OK)
 class ClientLogoutAPIView(APIView):
     """
     API để máy trạm tự yêu cầu kết thúc phiên (Đăng xuất / Trả máy).
@@ -1478,4 +1513,13 @@ class ClientLogoutAPIView(APIView):
         except Exception as e:
             return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         
-        
+ 
+class ChatHistoryAPIView(generics.ListAPIView):
+    """API lấy lịch sử chat của một máy cụ thể."""
+    serializer_class = TinNhanSerializer # <<< SỬA LẠI THÀNH TinNhanSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        may_id = self.kwargs['pk']
+        from .models import TinNhan
+        return TinNhan.objects.filter(may_id=may_id).order_by('thoi_gian')

@@ -346,49 +346,57 @@ body, html {
                 0 0 60px var(--primary-neon);
     border-color: var(--secondary-neon);
 }
+/* --- SỬA LỖI HIỂN THỊ TÊN NGƯỜI DÙNG --- */
 
 .user-card {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.3) 0%, rgba(0, 242, 255, 0.2) 100%);
-    border: 2px solid var(--accent-gaming);
-    padding: 25px;
-    border-radius: 0;
-    text-align: center;
-    box-shadow: 0 0 30px rgba(124, 58, 237, 0.3),
-                inset 0 0 15px rgba(0, 242, 255, 0.05);
-}
-
-.user-avatar {
-    width: 90px;
-    height: 90px;
-    border-radius: 0;
-    background: linear-gradient(135deg, var(--primary-neon), var(--accent-gaming));
-    margin: 0 auto 15px;
+    /* Tăng padding dưới để tên không bị sát mép */
+    padding: 25px 15px 30px 15px !important; 
+    
+    /* Đảm bảo chiều cao linh hoạt để chứa được cả avatar và tên */
+    height: auto !important;
+    min-height: 190px; 
+    
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 45px;
-    color: var(--dark-bg);
-    border: 3px solid var(--primary-neon);
-    box-shadow: 0 0 20px var(--primary-neon),
-                inset 0 0 10px rgba(0, 242, 255, 0.2);
+    
+    /* Nếu bạn có dùng clip-path cũ, hãy cập nhật lại thông số cuối (100% thành 105%) 
+       để nó không cắt mất phần dưới cùng của chữ */
+    clip-path: polygon(
+        10px 0, 100% 0, 
+        100% calc(100% - 15px), calc(100% - 15px) 100%, 
+        0 100%, 0 10px
+    ) !important;
+    
+    margin-bottom: 25px !important;
 }
 
-.user-card h5 {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--primary-neon);
+/* Khoảng cách dưới Avatar */
+.user-avatar, .user-avatar-container {
+    margin-bottom: 15px !important;
+}
+
+/* Tùy chỉnh riêng cho phần chữ tên người dùng */
+#user-name {
+    font-size: 1.4rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.6) !important;
+    margin-top: 5px !important;
+    margin-bottom: 8px !important;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 700;
+    
+    /* Đảm bảo chữ không bị giới hạn chiều cao */
+    line-height: 1.2 !important; 
+    display: block !important;
 }
 
+/* Badge loại tài khoản (Thường/Vip) */
 .user-card .badge {
-    background: linear-gradient(135deg, var(--secondary-neon), var(--accent-gaming)) !important;
-    color: white !important;
-    font-size: 0.85rem;
-    padding: 6px 12px !important;
-    border-radius: 0 !important;
+    margin-top: 5px !important;
 }
-
 /* Info box */
 .info-box {
     background: rgba(30, 41, 59, 0.4);

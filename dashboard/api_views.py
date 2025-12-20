@@ -25,8 +25,7 @@ from django.db.models.functions import TruncMonth
 from django.db.models.functions import ExtractHour
 from django.db.models.expressions import OuterRef, Subquery
 from django.db.models import Sum, F, DecimalField, OuterRef, Subquery, Prefetch # Cần thêm Prefetch
-
-from quanly.utils import update_menu_item_availability_by_ingredient
+from quanly.utils import update_menu_item_availability_by_ingredient # ĐÚNG
 # Import models từ các app khác
 from accounts.models import TaiKhoan
 from quanly.models import (

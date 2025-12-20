@@ -1,0 +1,23 @@
+[33me5f8643[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32m412[m[33m, [m[1;31morigin/412[m[33m, [m[1;32mbranch-3-12[m[33m)[m 4/12
+[33m7279c09[m[33m ([m[1;31morigin/branch-3-12[m[33m, [m[1;32m29/11[m[33m)[m version hoan thanh 1
+[33m7242d61[m fix các lỗi lặt vặt và giao diện trang dashboard sáng 1/12
+[33m29786c6[m[33m ([m[1;31morigin/29/11[m[33m)[m gộp giao diện, cần sữa lại trang máy, cho cái máy nó sau tổng quan với giao diện bị bể, sữa trang pos/client, sử dụng file settings vs file tasks.js cũ để tránh bị lỗi, file đó đang đc sữa
+[33m4f6570c[m[33m ([m[1;32mnew2511[m[33m)[m commit 2611
+[33m1ed2401[m[33m ([m[1;31morigin/new2511[m[33m, [m[1;32m2511[m[33m)[m ban new 2511
+[33m3d8b88f[m[33m ([m[1;31morigin/2511[m[33m, [m[1;32m6_11[m[33m)[m máy trạm, giả lập, nút ting ting thông báo
+[33mcf9a6d9[m them trường ảnh vào menu
+[33md36ca2c[m[33m ([m[1;31morigin/6_11[m[33m)[m loi ket ca
+[33m787d754[m[33m ([m[1;31morigin/30_10[m[33m, [m[1;32m30_10[m[33m)[m cap nhap tu dong ngat, tach logic xu ly dich vu
+[33m2868347[m[33m ([m[1;31morigin/Oanh0109[m[33m, [m[1;32mOanh0109[m[33m)[m hoan thanh deadline ngay 0109
+[33m155f6a9[m[33m ([m[1;31morigin/Oanh3009[m[33m, [m[1;32mOanh3009[m[33m)[m riel time, danphe, redis, phải tải redis và cài đặt tùm lum môi trường
+[33mfd5e371[m[33m ([m[1;31morigin/Oanh3109[m[33m, [m[1;32mOanh3109[m[33m)[m Oanh3109
+[33m3bfdfec[m[33m ([m[1;31morigin/Oanhh2809[m[33m, [m[1;32mOanhh2809[m[33m)[m phien ban chuan bi
+[33m31e2176[m[33m ([m[1;31morigin/Oanh2809[m[33m, [m[1;32mOanh2809[m[33m)[m quan ly kho kiem ke va quan ly menu
+[33m4fdf28b[m[33m ([m[1;31morigin/Oanh[m[33m, [m[1;32mOanh[m[33m)[m 12/9
+[33m661692f[m[33m ([m[1;31morigin/mainnn[m[33m, [m[1;32mmainnn[m[33m)[m chinh sua 12/9
+[33m196b99d[m[33m ([m[1;31morigin/mainn[m[33m, [m[1;32mmainn[m[33m)[m 3 trang
+[33m9ed2618[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Oanh1[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Trang Pos NV
+[33me70c92e[m Update .gitignore to ignore __pycache__ and pyc files
+[33m18b44e5[m chỉnh sữa
+[33m19ff611[m Ban demo t2
+[33m64d0757[m First commit

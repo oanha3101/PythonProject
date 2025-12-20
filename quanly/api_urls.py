@@ -16,6 +16,8 @@ urlpatterns = [
     path('promotions/active-topup-list/', api_views.GetActiveTopupPromotionsAPIView.as_view(), name='api_active_topup_promotions'),
     # <<< KẾT THÚC THÊM URL MỚI >>>
     # APIs cho Máy và Phiên
+    # Thêm dòng này vào quanly/api_urls.py
+    path('chat/history/<int:pk>/', api_views.ChatHistoryAPIView.as_view(), name='api_chat_history'),
     path('may/', api_views.DanhSachMayAPIView.as_view(), name='api_danh_sach_may'),
     path('may/<int:pk>/mo-may/', api_views.MoMayAPIView.as_view(), name='api_mo_may'),
     path('phien/<int:pk>/', api_views.ChiTietPhienAPIView.as_view(), name='api_chi_tiet_phien'),

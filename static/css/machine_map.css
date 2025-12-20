@@ -1,0 +1,320 @@
+/* ==== VIDEO BACKGROUND ==== */ #bg-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(0.5) saturate(1.4) blur(0.8px); } /* Lớp phủ gradient sáng hơn */ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient( 180deg, rgba(59, 130, 246, 0.12) 0%, rgba(139, 92, 246, 0.15) 50%, rgba(20, 30, 48, 0.25) 100% ); z-index: -1; } /* Hiệu ứng ánh sáng động */ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient( circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50% ); animation: pulse 4s ease-in-out infinite; z-index: -1; pointer-events: none; } @keyframes pulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } } * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } /* ==== PAGE HEADER ==== */ .page-header { margin-bottom: 2rem; backdrop-filter: blur(10px); background: rgba(15, 23, 42, 0.4); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(99, 102, 241, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1); } .page-header h3 { color: #fff; font-weight: 700; font-size: 1.75rem; margin-bottom: 1.5rem; text-shadow: 0 0 20px rgba(99, 102, 241, 0.8), 0 0 40px rgba(99, 102, 241, 0.4); letter-spacing: 0.5px; } /* ==== FILTER TABS ==== */ .filter-tabs { display: flex; gap: 0.75rem; flex-wrap: wrap; } 
+.btn-outline-secondary, .btn-outline-success, .btn-outline-primary, .btn-outline-danger { padding: 0.7rem 1.5rem; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(10px); border: 1.5px solid rgba(148, 163, 184, 0.2); color: #cbd5e1; border-radius: 0.75rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.875rem; font-weight: 600; cursor: pointer; position: relative; overflow: hidden; } .btn-outline-secondary::before, .btn-outline-success::before, .btn-outline-primary::before, .btn-outline-danger::before { content: ""; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); transform: translate(-50%, -50%); transition: width 0.5s, height 0.5s; } .btn-outline-secondary:hover::before, .btn-outline-success:hover::before, .btn-outline-primary:hover::before, .btn-outline-danger:hover::before { width: 300px; height: 300px; } .btn-outline-secondary:hover, .btn-outline-success:hover, .btn-outline-primary:hover, .btn-outline-danger:hover { background: rgba(30, 41, 59, 0.8); border-color: rgba(148, 163, 184, 0.4); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3); } .btn-outline-secondary.active { background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(79, 70, 229, 0.9) 100%); backdrop-filter: blur(10px); border-color: rgba(99, 102, 241, 0.5); color: #fff; box-shadow: 0 0 30px rgba(99, 102, 241, 0.6), 0 8px 24px rgba(99, 102, 241, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); } .btn-outline-success.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%); backdrop-filter: blur(10px); border-color: rgba(16, 185, 129, 0.5); color: #fff; box-shadow: 0 0 30px rgba(16, 185, 129, 0.6), 0 8px 24px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); } .btn-outline-primary.active { background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(29, 78, 216, 0.9) 100%); backdrop-filter: blur(10px); border-color: rgba(37, 99, 235, 0.5); color: #fff; box-shadow: 0 0 30px rgba(37, 99, 235, 0.6), 0 8px 24px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); } .btn-outline-danger.active { background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(220, 38, 38, 0.9) 100%); backdrop-filter: blur(10px); border-color: rgba(239, 68, 68, 0.5); color: #fff; box-shadow: 0 0 30px rgba(239, 68, 68, 0.6), 0 8px 24px rgba(239, 68, 68, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); } /* ==== MACHINE GRID ==== */ .may-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; } .may-card { background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%); backdrop-filter: blur(16px); border: 2px solid rgba(148, 163, 184, 0.15); border-radius: 1rem; padding: 1.5rem; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05); } /* Hiệu ứng shine khi hover */ .may-card::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient( 45deg, transparent, rgba(255, 255, 255, 0.05), transparent ); transform: rotate(45deg); transition: all 0.6s; } .may-card:hover::before { left: 100%; } .may-card:hover { transform: translateY(-6px) scale(1.02); border-color: rgba(99, 102, 241, 0.4); box-shadow: 0 0 40px rgba(99, 102, 241, 0.4), 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1); } .may-card.selected { border-color: rgba(99, 102, 241, 0.8); background: linear-gradient(135deg, rgba(30, 58, 138, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%); box-shadow: 0 0 50px rgba(99, 102, 241, 0.6), 0 0 100px rgba(99, 102, 241, 0.3), 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(99, 102, 241, 0.2); animation: selectedGlow 2s ease-in-out infinite; } @keyframes selectedGlow { 0%, 100% { box-shadow: 0 0 50px rgba(99, 102, 241, 0.6), 0 0 100px rgba(99, 102, 241, 0.3), 0 12px 32px rgba(0, 0, 0, 0.5); } 50% { box-shadow: 0 0 60px rgba(99, 102, 241, 0.8), 0 0 120px rgba(99, 102, 241, 0.4), 0 12px 32px rgba(0, 0, 0, 0.5); } } /* Status indicators với neon glow */ .may-card.status-used { border-left: 4px solid #10b981; box-shadow: -4px 0 20px rgba(16, 185, 129, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3); } .may-card.status-empty { border-left: 4px solid #6366f1; box-shadow: -4px 0 20px rgba(99, 102, 241, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3); } .may-card.status-broken { border-left: 4px solid #ef4444; box-shadow: -4px 0 20px rgba(239, 68, 68, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3); } .may-card .card-header { font-weight: 700; color: #fff; font-size: 1.1rem; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2)); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.2); padding: 0.875rem; margin: -1.5rem -1.5rem 1rem -1.5rem; border-radius: 0.875rem 0.875rem 0 0; text-shadow: 0 0 10px rgba(99, 102, 241, 0.5); } .may-card .card-body { padding: 0.5rem 0 0 0; } .card-text { font-size: 0.85rem; color: #94a3b8 !important; margin-bottom: 0.875rem; font-weight: 500; } /* ==== BADGES ==== */ .badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.75rem; border-radius: 0.6rem; font-size: 0.8rem; font-weight: 600; backdrop-filter: blur(10px); border: 1px solid; } .text-bg-success { background: rgba(16, 185, 129, 0.25) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.3) !important; box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); } .text-bg-primary { background: rgba(99, 102, 241, 0.25) !important; color: #a5b4fc !important; border-color: rgba(99, 102, 241, 0.3) !important; box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); } .text-bg-danger { background: rgba(239, 68, 68, 0.25) !important; color: #fca5a5 !important; border-color: rgba(239, 68, 68, 0.3) !important; box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); } /* ==== TIME DISPLAY ==== */ .time-used { font-family: 'Courier New', 'Consolas', monospace; font-size: 1.5rem; font-weight: 700; color: #fff; display: block; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid rgba(99, 102, 241, 0.3); text-shadow: 0 0 20px rgba(99, 102, 241, 0.8), 0 0 40px rgba(99, 102, 241, 0.4); letter-spacing: 2px; } /* ==== TASK PANEL ==== */ .task-panel { position: sticky; top: 1.5rem; } .task-panel .card { background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%); backdrop-filter: blur(20px); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 1rem; box-shadow: 0 0 40px rgba(99, 102, 241, 0.3), 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); } .task-panel .card-header { background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(79, 70, 229, 0.9) 100%) !important; backdrop-filter: blur(10px); padding: 1.3rem; color: #fff; font-weight: 700; font-size: 1.2rem; border: none !important; box-shadow: 0 0 30px rgba(99, 102, 241, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); } .task-panel .card-body { padding: 1.75rem; color: #e2e8f0; } /* ==== INFO ROWS ==== */ .info-row { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.2); } .info-row:last-child { border-bottom: none; } .info-label { color: #94a3b8; font-size: 0.9rem; font-weight: 600; min-width: 120px; } .info-value { color: #e2e8f0; font-weight: 600; font-size: 0.9rem; text-align: right; flex: 1; } /* ==== COST SECTION ==== */ .cost-section { margin: 1.75rem 0; padding: 1.5rem; background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%); backdrop-filter: blur(10px); border-radius: 0.875rem; border: 1.5px solid rgba(99, 102, 241, 0.3); box-shadow: inset 0 0 20px rgba(99, 102, 241, 0.1); } .cost-row { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.9rem; color: #cbd5e1; } .total-cost { display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 700; color: #6ee7b7; margin-top: 1rem; padding-top: 1rem; border-top: 1.5px solid rgba(99, 102, 241, 0.4); text-shadow: 0 0 20px rgba(16, 185, 129, 0.6); } /* ==== BUTTONS ==== */ .btn { padding: 0.9rem 1.2rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.9rem; position: relative; overflow: hidden; } .btn::before { content: ""; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.2); transform: translate(-50%, -50%); transition: width 0.5s, height 0.5s; } .btn:hover::before { width: 400px; height: 400px; } .btn-primary { background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(29, 78, 216, 0.9) 100%); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(37, 99, 235, 0.5); box-shadow: 0 0 20px rgba(37, 99, 235, 0.5), 0 8px 16px rgba(37, 99, 235, 0.3); } .btn-primary:hover { background: linear-gradient(135deg, rgba(29, 78, 216, 1) 0%, rgba(30, 64, 175, 1) 100%); transform: translateY(-2px); box-shadow: 0 0 30px rgba(37, 99, 235, 0.7), 0 12px 24px rgba(37, 99, 235, 0.4); } .btn-success { background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(16, 185, 129, 0.5); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5), 0 8px 16px rgba(16, 185, 129, 0.3); } .btn-success:hover { background: linear-gradient(135deg, rgba(5, 150, 105, 1) 0%, rgba(4, 120, 87, 1) 100%); transform: translateY(-2px); box-shadow: 0 0 30px rgba(16, 185, 129, 0.7), 0 12px 24px rgba(16, 185, 129, 0.4); } .btn-info { background: linear-gradient(135deg, rgba(6, 182, 212, 0.9) 0%, rgba(8, 145, 178, 0.9) 100%); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(6, 182, 212, 0.5); box-shadow: 0 0 20px rgba(6, 182, 212, 0.5), 0 8px 16px rgba(6, 182, 212, 0.3); } .btn-info:hover { background: linear-gradient(135deg, rgba(8, 145, 178, 1) 0%, rgba(14, 116, 144, 1) 100%); transform: translateY(-2px); box-shadow: 0 0 30px rgba(6, 182, 212, 0.7), 0 12px 24px rgba(6, 182, 212, 0.4); } .btn-danger { background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(220, 38, 38, 0.9) 100%); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(239, 68, 68, 0.5); box-shadow: 0 0 20px rgba(239, 68, 68, 0.5), 0 8px 16px rgba(239, 68, 68, 0.3); } .btn-danger:hover { background: linear-gradient(135deg, rgba(220, 38, 38, 1) 0%, rgba(185, 28, 28, 1) 100%); transform: translateY(-2px); box-shadow: 0 0 30px rgba(239, 68, 68, 0.7), 0 12px 24px rgba(239, 68, 68, 0.4); } /* ==== UTILITIES ==== */ .d-grid { display: flex; flex-direction: column; gap: 1rem; } .spinner-border { border-color: rgba(99, 102, 241, 0.2); border-right-color: #6366f1; } .text-center { text-align: center; } .text-muted { color: #64748b !important; } .text-success { color: #6ee7b7 !important; } .text-danger { color: #fca5a5 !important; } .fw-bold { font-weight: 700 !important; } .fs-1 { font-size: 3rem; } .mt-2 { margin-top: 0.5rem; } .mt-3 { margin-top: 1rem; } .mb-0 { margin-bottom: 0; } .mb-1 { margin-bottom: 0.25rem; } .mb-3 { margin-bottom: 1rem; } .py-5 { padding-top: 3rem; padding-bottom: 3rem; } .small { font-size: 0.875rem; } hr { border-color: rgba(148, 163, 184, 0.2); opacity: 0.5; margin: 1rem 0; } h5, h6 { color: #e2e8f0; font-weight: 700; margin-bottom: 1rem; } /* ==== MODALS ==== */ .modal-content { background: linear-gradient(135deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%); backdrop-filter: blur(20px); border: 2px solid rgba(99, 102, 241, 0.3); color: #e2e8f0; border-radius: 1rem; box-shadow: 0 0 60px rgba(99, 102, 241, 0.4), 0 20px 60px rgba(0, 0, 0, 0.6); } .modal-header { border-bottom: 2px solid rgba(148, 163, 184, 0.2); background: linear-gradient(135deg, rgba(99, 102, 241, 0.8) 0%, rgba(79, 70, 229, 0.8) 100%); backdrop-filter: blur(10px); padding: 1.3rem; } .modal-header .btn-close { filter: brightness(0) invert(1); opacity: 0.8; } .modal-header .btn-close:hover { opacity: 1; } .modal-footer { border-top: 2px solid rgba(148, 163, 184, 0.2); } /* ==== FORM ELEMENTS ==== */ .form-control, .input-group-text { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(10px); border: 1.5px solid rgba(148, 163, 184, 0.2); color: #e2e8f0; border-radius: 0.6rem; } .form-control::placeholder { color: #64748b; } .form-control:focus { background: rgba(30, 41, 59, 0.8); border-color: rgba(99, 102, 241, 0.6); color: #fff; box-shadow: 0 0 0 0.3rem rgba(99, 102, 241, 0.25), 0 0 20px rgba(99, 102, 241, 0.3); } .form-label { color: #cbd5e1; font-weight: 600; } /* ==== LIST ITEMS ==== */ .list-group-item { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(148, 163, 184, 0.2); color: #e2e8f0; transition: all 0.3s ease; } .list-group-item:hover { background: rgba(30, 58, 138, 0.4); border-color: rgba(99, 102, 241, 0.4); transform: translateX(6px); box-shadow: -4px 0 15px rgba(99, 102, 241, 0.3); } /* ==== ALERTS ==== */ .alert-danger { background: rgba(239, 68, 68, 0.2); backdrop-filter: blur(10px); border: 1.5px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 0.75rem; box-shadow: 0 0 20px rgba(239, 68, 68, 0.2); } /* ==== RESPONSIVE ==== */ @media (max-width: 1024px) { .task-panel { position: relative; top: 0; margin-top: 2rem; } .may-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.25rem; } } @media (max-width: 768px) { .page-header h3 { font-size: 1.5rem; } .may-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; } .may-card { padding: 1rem; } } /* ==== SCROLLBAR STYLING ==== */ ::-webkit-scrollbar { width: 12px; height: 12px; } ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px; } /* Máy thường - cyan */ .type-normal { border-left: 4px solid #22d3ee !important; box-shadow: -4px 0 20px rgba(34, 211, 238, 0.4) !important; } /* Máy VIP - tím neon */ .type-vip { border-left: 4px solid #a855f7 !important; box-shadow: -4px 0 20px rgba(168, 85, 247, 0.5) !important; } /* Máy couple - hồng neon */ .type-couple { border-left: 4px solid #f472b6 !important; box-shadow: -4px 0 20px rgba(244, 114, 182, 0.5) !important; } /* PANEL DETAIL - border + glow theo loại máy */ #task-panel-machine-view.type-normal { border-color: #22d3ee !important; box-shadow: 0 0 40px rgba(34,211,238,0.4) !important; } #task-panel-machine-view.type-vip { border-color: #a855f7 !important; box-shadow: 0 0 40px rgba(168,85,247,0.4) !important; } #task-panel-machine-view.type-couple { border-color: #f472b6 !important; box-shadow: 0 0 40px rgba(244,114,182,0.4) !important; } /* Header đổi màu */ #task-panel-machine-view.type-normal .card-header { background: linear-gradient(135deg,#22d3ee,#0891b2) !important; } #task-panel-machine-view.type-vip .card-header { background: linear-gradient(135deg,#a855f7,#7e22ce) !important; } #task-panel-machine-view.type-couple .card-header { background: linear-gradient(135deg,#f472b6,#be185d) !important; }
+/* ====== TOOLBAR & SEARCH ====== */
+.machine-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.machine-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.machine-search {
+    position: relative;
+    min-width: 260px;
+}
+
+.machine-search i {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: #9ca3af;
+}
+
+.machine-search-input {
+    width: 100%;
+    padding: 0.55rem 0.9rem 0.55rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.5);
+    background: rgba(15,23,42,0.95);
+    color: #e5e7eb;
+    font-size: 0.9rem;
+}
+
+.machine-search-input::placeholder {
+    color: #6b7280;
+}
+
+.machine-search-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px rgba(99,102,241,.4);
+}
+
+.machine-filter-select {
+    border-radius: 999px;
+    padding: 0.45rem 1.8rem 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    background: rgba(15,23,42,0.95);
+    color: #e5e7eb;
+    border: 1px solid rgba(148,163,184,0.5);
+}
+
+/* ====== MACHINE TABLE ====== */
+.machine-table-wrapper {
+    margin-top: 0.5rem;
+    background: rgba(15,23,42,0.96);
+    border-radius: 1rem;
+    border: 1px solid rgba(148,163,184,0.3);
+    box-shadow: 0 18px 45px rgba(15,23,42,0.8);
+    overflow: hidden;
+}
+
+.machine-table-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(148,163,184,0.25);
+}
+
+.machine-table-header h5 {
+    color: #f9fafb;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+}
+
+.machine-table-subtitle {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.machine-count-text {
+    font-size: 0.85rem;
+    color: #e5e7eb;
+    opacity: 0.85;
+}
+
+.machine-table {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+}
+
+.machine-table thead th {
+    border-color: rgba(30,64,175,0.4);
+    background: rgba(15,23,42,0.98);
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.machine-table tbody td {
+    border-color: rgba(17,24,39,0.9);
+}
+
+.machine-table tbody tr {
+    background: rgba(15,23,42,0.94);
+}
+
+.machine-table tbody tr:nth-child(even) {
+    background: rgba(15,23,42,0.9);
+}
+
+.machine-table tbody tr:hover {
+    background: rgba(55,65,81,0.95);
+    cursor: pointer;
+}
+/* Đảm bảo nút trong group không bị dính border radius sai */
+.btn-group .btn {
+    border-radius: 0;
+}
+.btn-group .btn:first-child {
+    border-top-left-radius: 0.75rem;
+    border-bottom-left-radius: 0.75rem;
+}
+.btn-group .btn:last-child {
+    border-top-right-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+}
+/* =========================================
+   FIX TABLE LAYOUT & COLORS
+   Thêm vào cuối file machine_map.css
+   ========================================= */
+
+/* 1. Ép buộc hiển thị dạng bảng (Khắc phục lỗi vỡ dòng) */
+.machine-table {
+    width: 100%;
+    border-collapse: collapse;
+    display: table !important; /* Đảm bảo table hoạt động như table */
+}
+
+.machine-table thead {
+    display: table-header-group !important;
+}
+
+.machine-table tbody {
+    display: table-row-group !important;
+}
+
+.machine-table tr {
+    display: table-row !important; /* Sửa lỗi tr biến thành block */
+    background-color: transparent !important;
+}
+
+.machine-table th, 
+.machine-table td {
+    display: table-cell !important; /* Sửa lỗi td bị rớt dòng */
+    vertical-align: middle;
+    padding: 1rem 0.75rem; /* Tăng khoảng cách cho dễ nhìn */
+    border: none; /* Xóa border mặc định của bootstrap */
+}
+
+/* 2. Ghi đè màu trắng của Bootstrap (Khắc phục lỗi nền trắng) */
+.table.machine-table {
+    --bs-table-bg: transparent;       /* Xóa nền trắng bootstrap */
+    --bs-table-accent-bg: transparent; /* Xóa màu striped mặc định */
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05); /* Màu hover nhẹ */
+    color: #e5e7eb; /* Màu chữ sáng */
+}
+
+/* Định dạng màu nền cho từng dòng */
+.machine-table tbody tr {
+    background: rgba(15, 23, 42, 0.6) !important; /* Nền tối mờ */
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15); /* Đường kẻ mờ */
+    transition: background 0.2s ease;
+}
+
+/* Hiệu ứng hover dòng */
+.machine-table tbody tr:hover {
+    background: rgba(30, 41, 59, 0.9) !important;
+    cursor: pointer;
+}
+
+/* Fix chiều rộng cột để không bị dính */
+.machine-table td:first-child {
+    font-weight: 600;
+    color: #f3f4f6;
+}
+
+.machine-table .text-end {
+    text-align: right !important;
+}
+/* =========================================================
+   FIX LỖI GIAO DIỆN BẢNG (TABLE VIEW) - FINAL FIX
+   ========================================================= */
+
+/* 1. XỬ LÝ CÁI ĐỒNG HỒ KHỔNG LỒ (Quan trọng nhất) */
+.machine-table .time-used {
+    font-size: 0.95rem !important; /* Cho chữ nhỏ lại */
+    font-family: 'Inter', sans-serif !important; /* Bỏ font số điện tử nếu không cần */
+    font-weight: 600;
+    color: #e2e8f0 !important;
+    border-top: none !important; /* Bỏ đường kẻ ngang của card */
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    display: inline-block !important;
+    text-shadow: none !important; /* Bỏ hiệu ứng phát sáng lòe loẹt */
+    letter-spacing: normal !important;
+}
+
+/* 2. LÀM ĐẸP KHUNG BAO NGOÀI (Cho dễ đọc hơn trên nền video) */
+.machine-table-wrapper {
+    background: rgba(15, 23, 42, 0.95) !important; /* Màu nền tối và đục hơn (95%) */
+    backdrop-filter: blur(20px); /* Làm mờ video phía sau mạnh hơn */
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); /* Đổ bóng sâu hơn cho nổi bật */
+    overflow: hidden; /* Bo tròn góc cả bảng */
+    margin-top: 0 !important; /* Sát lên trên */
+}
+
+/* 3. CẤU TRÚC BẢNG CHUẨN (Chống vỡ dòng) */
+.machine-table {
+    display: table !important;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.machine-table thead {
+    background: rgba(30, 41, 59, 0.95); /* Header tối màu */
+    display: table-header-group !important;
+}
+
+.machine-table tbody {
+    display: table-row-group !important;
+}
+
+.machine-table tr {
+    display: table-row !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Đường kẻ mờ giữa các dòng */
+    background: transparent !important;
+}
+
+/* 4. CHỈNH SỬA CÁC Ô (TD/TH) */
+.machine-table th {
+    padding: 1.2rem 1rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    border: none !important;
+    white-space: nowrap; /* Không cho tiêu đề xuống dòng */
+}
+
+.machine-table td {
+    display: table-cell !important;
+    padding: 1rem;
+    vertical-align: middle;
+    color: #cbd5e1; /* Màu chữ xám sáng dễ đọc */
+    border: none !important;
+    font-size: 0.9rem;
+}
+
+/* 5. HIỆU ỨNG HOVER DÒNG (Sang xịn mịn) */
+.machine-table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.15) !important; /* Màu xanh dương nhẹ khi rê chuột */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* 6. CHỈNH MÀU SẮC TRẠNG THÁI TRONG BẢNG (Cho badge nhỏ lại) */
+.machine-table .badge {
+    padding: 0.4em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: none !important; /* Bỏ bóng phát sáng cho đỡ rối */
+    border: 1px solid transparent;
+}
+
+/* Căn chỉnh cột tiền sang phải */
+.machine-table .text-end {
+    text-align: right !important;
+    font-family: 'Consolas', monospace; /* Số tiền dùng font monospace cho đẹp */
+    color: #34d399; /* Màu xanh lá cho tiền */
+}
+/* =========================================
+   FIX TABLE VIEW LAYOUT
+   ========================================= */
+
+/* Reset lại hiển thị của đồng hồ khi nằm trong bảng */
+.machine-table .time-used {
+    display: inline-block !important; /* Quan trọng: để không bị xuống dòng */
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important; /* Bỏ đường kẻ trên đầu */
+    font-size: 0.9rem !important; /* Chữ nhỏ lại cho vừa bảng */
+    font-family: 'Inter', sans-serif !important;
+    color: #e5e7eb !important;
+    text-shadow: none !important;
+    letter-spacing: normal !important;
+}
+
+/* Đảm bảo các dòng trong bảng không bị vỡ */
+.machine-table tr {
+    background: transparent !important;
+}
+
+.machine-table td {
+    vertical-align: middle !important;
+    white-space: nowrap; /* Giữ nội dung trên 1 dòng */
+}

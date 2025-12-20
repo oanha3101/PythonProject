@@ -1,0 +1,344 @@
+/* ======================= DARK SPACE NEON THEME (Shared) ======================= */
+:root {
+    --bg: #050816;
+    --panel: rgba(15, 23, 42, 0.75);
+    --panel-solid: rgba(11, 15, 32, 0.95);
+    --violet: #a855f7;
+    --cyan: #22d3ee;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+}
+
+/* Background video & Overlay */
+#bg-video {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.45) saturate(1.4) blur(0.6px);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(99,102,241,0.18),
+        rgba(168,85,247,0.25),
+        rgba(15,23,42,0.55)
+    );
+    z-index: -1;
+}
+
+/* ======================= PAGE STRUCTURE ======================= */
+.inventory-container {
+    padding: 20px;
+    position: relative;
+    min-height: 100vh;
+}
+
+.inventory-wrapper {
+    max-width: 1600px;
+    margin: auto;
+}
+
+.inventory-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ======================= HEADER ======================= */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel-solid);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 16px;
+    padding: 20px 26px;
+    backdrop-filter: blur(12px);
+}
+
+.title-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.title-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(34, 211, 238, 0.3));
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 28px;
+}
+
+.page-title h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 800;
+    color: var(--text);
+    text-shadow: 0 0 10px rgba(217,70,239,0.7);
+}
+
+.page-title p {
+    color: var(--cyan);
+    margin: 4px 0 0 0;
+    font-size: 0.9rem;
+}
+
+/* Progress Bar Section (Styled to fit header) */
+.progress-container {
+    flex: 1;
+    max-width: 400px;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.progress-track {
+    background: rgba(0,0,0,0.4);
+    border-radius: 99px;
+    height: 12px;
+    border: 1px solid rgba(168,85,247,0.3);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    width: 0%;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px rgba(168,85,247,0.5);
+}
+
+/* ======================= FILTERS ======================= */
+.inventory-filters {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-container {
+    flex: 1;
+    max-width: 500px;
+    position: relative;
+}
+
+.search-container i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cyan);
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 18px 12px 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(0,0,0,0.45);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.search-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+}
+
+/* Submit Button */
+.btn-submit {
+    background: linear-gradient(90deg, #10b981, #059669);
+    border: none;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.6);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(0.8);
+}
+
+/* ======================= TABLE ======================= */
+.inventory-table-wrapper {
+    background: var(--panel-solid);
+    border: 1px solid rgba(168,85,247,0.45);
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(15,23,42,0.8);
+    overflow: hidden;
+}
+
+.table-container {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.inventory-table thead {
+    position: sticky;
+    top: 0;
+    background: rgba(15,23,42,0.98);
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.inventory-table th {
+    padding: 16px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.inventory-table td {
+    padding: 14px 16px;
+    color: var(--text);
+    border-top: 1px solid rgba(168,85,247,0.2);
+    vertical-align: middle;
+}
+
+.inventory-table tr:hover {
+    background: rgba(168,85,247,0.1);
+}
+
+/* Checked Item Styling (Verified) */
+.inventory-table tr.checked-item {
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.inventory-table tr.checked-item td {
+    border-top-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Product Name Cell */
+.product-name {
+    font-weight: 600;
+    color: white;
+    font-size: 1rem;
+}
+
+.product-code {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ====== NÚT ĐƠN VỊ (Giống nút Chi tiết bên Customer) ====== */
+.unit-badge-btn {
+    background: rgba(34,211,238,0.15);
+    border: 1px solid rgba(34,211,238,0.5);
+    padding: 6px 16px;
+    border-radius: 8px;
+    color: var(--cyan);
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    text-align: center;
+    min-width: 80px;
+    cursor: default; /* Hoặc pointer nếu muốn bấm */
+    transition: all 0.2s;
+}
+
+.unit-badge-btn:hover {
+    background: rgba(34,211,238,0.25);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+/* Input Số lượng thực tế */
+.real-qty-input {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(168,85,247,0.4);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    width: 100px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.real-qty-input:focus {
+    outline: none;
+    border-color: var(--success);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+.real-qty-input:disabled {
+    border-color: #334155;
+    color: #64748b;
+}
+
+/* Checkbox */
+.check-box-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--success);
+    cursor: pointer;
+}
+
+/* Loading */
+.loading-row {
+    text-align: center;
+    padding: 40px;
+}
+.spinner {
+    border: 4px solid rgba(168,85,247,0.25);
+    border-top-color: var(--violet);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin .8s linear infinite;
+    margin: auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

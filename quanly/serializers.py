@@ -390,3 +390,10 @@ class ThongBaoSerializer(serializers.ModelSerializer):
             'id', 'tieu_de', 'noi_dung', 'loai_canh_bao', 'loai_canh_bao_display',
             'thoi_gian_tao', 'da_doc', 'link_xu_ly'
         ]
+
+class TinNhanSerializer(serializers.ModelSerializer):
+    """Serializer dành riêng cho lịch sử chat tại máy trạm."""
+    class Meta:
+        from .models import TinNhan
+        model = TinNhan
+        fields = ['noi_dung', 'is_tu_nhan_vien', 'thoi_gian']
