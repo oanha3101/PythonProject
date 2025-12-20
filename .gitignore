@@ -6,3 +6,6 @@ db.sqlite3
 *.log
 media/
 staticfiles/
+*.zip
+quanly/static/videos/*.zip
+static/videos/*.zip
